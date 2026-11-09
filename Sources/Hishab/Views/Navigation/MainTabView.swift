@@ -46,7 +46,7 @@ public struct MainTabView: View {
             .tag(AppTab.budget)
 
             NavigationStack {
-                AnalyticsPlaceholderView()
+                AnalyticsView()
             }
             .tabItem {
                 Label(
@@ -122,21 +122,5 @@ public struct MainTabView: View {
             .padding()
             .presentationDetents([.medium])
         }
-    }
-}
-
-// MARK: - Placeholder views for subsequent phases
-struct AnalyticsPlaceholderView: View {
-    var body: some View {
-        VStack(spacing: 8) {
-            Text("Spending Intelligence & Charts")
-                .font(HishabFont.headline)
-            Text("Ready for Phase 5")
-                .font(HishabFont.footnote)
-                .foregroundColor(HishabColor.textSecondary)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(HishabColor.background.ignoresSafeArea())
-        .navigationTitle("Analytics")
     }
 }
