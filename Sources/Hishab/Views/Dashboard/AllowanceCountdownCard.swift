@@ -135,3 +135,4 @@ public struct AllowanceCountdownCard: View {
         .hishabCard()
     }
 }
+

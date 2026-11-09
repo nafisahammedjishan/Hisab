@@ -111,3 +111,4 @@ public struct RecentTransactionsList: View {
         }
     }
 }
+

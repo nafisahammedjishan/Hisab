@@ -183,3 +183,4 @@ public struct TransactionsView: View {
         try? modelContext.save()
     }
 }
+

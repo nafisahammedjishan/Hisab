@@ -151,3 +151,4 @@ public struct DailySafeToSpendCard: View {
         )
     }
 }
+

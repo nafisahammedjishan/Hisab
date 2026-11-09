@@ -62,3 +62,4 @@ public struct CategoryManagementView: View {
         }
     }
 }
+

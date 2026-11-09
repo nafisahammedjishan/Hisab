@@ -35,7 +35,7 @@ public struct MainTabView: View {
             .tag(AppTab.transactions)
 
             NavigationStack {
-                BudgetPlaceholderView()
+                BudgetView()
             }
             .tabItem {
                 Label(
@@ -78,6 +78,10 @@ public struct MainTabView: View {
         switch sheet {
         case .addExpense(let amount):
             AddExpenseView(initialAmount: amount)
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+        case .addIncome:
+            AddIncomeView()
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
         case .addIncome, .addTransfer, .addSharedExpense, .roommateManager, .editProfile:
