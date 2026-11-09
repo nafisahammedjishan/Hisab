@@ -771,42 +771,61 @@
       </div>
 
       <nav class="sidebar-nav">
-        <div class="nav-label">Core Modules</div>
+        <div class="nav-label">Financial Management</div>
         <a class="nav-item active" onclick="switchView('dashboard')">
           <span class="icon">📊</span>
-          <span class="nav-text" data-en="Dashboard & Safe-to-Spend" data-bn="ড্যাশবোর্ড ও সেফ-স্পেন্ড">Dashboard</span>
-        </a>
-        <a class="nav-item" onclick="switchView('wallets')">
-          <span class="icon">💳</span>
-          <span class="nav-text" data-en="Wallets & Accounts" data-bn="ওয়ালেট ও ব্যাংক">Wallets & Accounts</span>
+          <span class="nav-text" data-en="Dashboard" data-bn="ড্যাশবোর্ড">Dashboard</span>
         </a>
         <a class="nav-item" onclick="switchView('transactions')">
           <span class="icon">📝</span>
-          <span class="nav-text" data-en="Transactions" data-bn="সকল লেনদেন">Transactions</span>
+          <span class="nav-text" data-en="All Transactions" data-bn="সকল লেনদেন">Transactions</span>
+        </a>
+        <a class="nav-item" onclick="switchView('income')">
+          <span class="icon">💰</span>
+          <span class="nav-text" data-en="Income" data-bn="আয় ও জমা">Income</span>
+        </a>
+        <a class="nav-item" onclick="switchView('expenses')">
+          <span class="icon">💸</span>
+          <span class="nav-text" data-en="Expenses" data-bn="সকল খরচ">Expenses</span>
+        </a>
+        <a class="nav-item" onclick="switchView('monthlySummary')">
+          <span class="icon">📅</span>
+          <span class="nav-text" data-en="Monthly Summary" data-bn="মাসিক সারসংক্ষেপ">Monthly Summary</span>
+          <span class="badge-count" style="background: var(--soft-blue); font-size: 9px;">PRO</span>
+        </a>
+        <a class="nav-item" onclick="switchView('budgets')">
+          <span class="icon">🎯</span>
+          <span class="nav-text" data-en="Budgets" data-bn="মাসিক বাজেট">Budgets</span>
+        </a>
+        <a class="nav-item" onclick="switchView('analytics')">
+          <span class="icon">📈</span>
+          <span class="nav-text" data-en="Analytics" data-bn="অ্যানালিটিক্স">Analytics</span>
+        </a>
+        <a class="nav-item" onclick="switchView('savingsGoals')">
+          <span class="icon">🏆</span>
+          <span class="nav-text" data-en="Savings Goals" data-bn="সঞ্চয় লক্ষ্য">Savings Goals</span>
+        </a>
+
+        <div class="nav-label">Student & Mess OS</div>
+        <a class="nav-item" onclick="switchView('wallets')">
+          <span class="icon">💳</span>
+          <span class="nav-text" data-en="Wallets & Accounts" data-bn="ওয়ালেট ও ব্যাংক">Wallets</span>
         </a>
         <a class="nav-item" onclick="switchView('mess')">
           <span class="icon">🏠</span>
-          <span class="nav-text" data-en="Hostel & Mess Manager" data-bn="মেস ও ডাইনিং ম্যানেজার">Mess & Dining</span>
+          <span class="nav-text" data-en="Hostel & Mess Manager" data-bn="মেস ও ডাইনিং">Mess & Dining</span>
           <span class="badge-count" id="messBadge">3</span>
         </a>
         <a class="nav-item" onclick="switchView('loans')">
           <span class="icon">🤝</span>
-          <span class="nav-text" data-en="Loans & Debts" data-bn="দেনা-পাওনা">Loans & Debts (দেনা-পাওনা)</span>
+          <span class="nav-text" data-en="Loans & Debts" data-bn="দেনা-পাওনা">Loans & Debts</span>
           <span class="badge-count" id="loansBadge" style="background: var(--warning-orange);">2</span>
         </a>
 
-        <div class="nav-label">Intelligence & Planning</div>
-        <a class="nav-item" onclick="switchView('analytics')">
-          <span class="icon">📈</span>
-          <span class="nav-text" data-en="Spending Intelligence" data-bn="খরচের অ্যানালিটিক্স">Analytics & Trends</span>
-        </a>
-        <a class="nav-item" onclick="switchView('budgets')">
-          <span class="icon">🎯</span>
-          <span class="nav-text" data-en="Budgets & Recurring" data-bn="বাজেট ও নিয়মিত বিল">Budgets & Bills</span>
-        </a>
+        <div class="nav-label">System</div>
         <a class="nav-item" onclick="switchView('settings')">
           <span class="icon">⚙️</span>
-          <span class="nav-text" data-en="Settings & Backup" data-bn="সেটিংস ও ব্যাকআপ">Settings & Backup</span>
+          <span class="nav-text" data-en="Settings & Security" data-bn="সেটিংস ও নিরাপত্তা">Settings</span>
         </a>
       </nav>
 
@@ -894,6 +913,20 @@
         <!-- ============================================== -->
         <section id="viewDashboard" class="page-view">
 
+          <!-- WELCOMING FIRST-TIME USER EMPTY STATE -->
+          <div class="card empty-workspace-hero" id="emptyWorkspaceHero" style="display: none; text-align: center; padding: 36px 24px; border: 2px dashed var(--soft-blue); background: var(--bg-surface-elevated); margin-bottom: 24px;">
+            <div style="font-size: 40px; margin-bottom: 10px;">🌱</div>
+            <div style="font-size: 22px; font-weight: 800; color: var(--text-primary);">Welcome to Hishab! (হিসাবে স্বাগতম)</div>
+            <p style="font-size: 13px; color: var(--text-secondary); max-width: 520px; margin: 10px auto 20px; line-height: 1.6;">
+              Your financial workspace is ready and starts from zero. Add your first income or expense to activate your real-time dashboard and safe-to-spend advisor!
+            </p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+              <button class="btn btn-success" onclick="openIncomeModal()">+ Add First Income</button>
+              <button class="btn btn-primary" onclick="openExpenseModal()">+ Add First Expense</button>
+              <button class="btn btn-outline" onclick="openBudgetModal()">🎯 Set Monthly Budget</button>
+            </div>
+          </div>
+
           <!-- FEATURE 1: DAILY SAFE-TO-SPEND HERO CARD -->
           <div class="hero-safe-card" id="safeHeroCard">
             <div class="safe-hero-grid">
@@ -932,6 +965,27 @@
                 <div style="font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 4px 0;" id="daysRemainingHero">10 Days</div>
                 <div style="font-size: 11px; opacity: 0.85;" id="nextAllowanceDateHero">Next: 20 November (৳8,000)</div>
               </div>
+            </div>
+          </div>
+
+          <!-- CURRENT MONTH FINANCIAL OVERVIEW (SECTION 5 OF SPEC) -->
+          <div class="grid-3" style="margin-bottom: 20px;">
+            <div class="card" style="border-left: 4px solid var(--success-green);">
+              <div class="card-title">Current Month Income</div>
+              <div style="font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--success-green);" id="dashMonthIncome">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Earned this calendar month</div>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--danger-red);">
+              <div class="card-title">Current Month Expenses</div>
+              <div style="font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--danger-red);" id="dashMonthExpense">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Spent this calendar month</div>
+            </div>
+
+            <div class="card" style="border-left: 4px solid var(--soft-blue);">
+              <div class="card-title">Current Month Net Savings</div>
+              <div style="font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--soft-blue);" id="dashMonthSavings">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;" id="dashSavingsRateLabel">Savings Rate: 0.0%</div>
             </div>
           </div>
 
@@ -1132,6 +1186,257 @@
                 </tbody>
               </table>
             </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW: INCOME MANAGEMENT (আয় ও জমা)             -->
+        <!-- ============================================== -->
+        <section id="viewIncome" class="page-view" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2 style="font-size: 20px; font-weight: 800;">Income Management (আয় ও জমা)</h2>
+              <p style="font-size: 12px; color: var(--text-muted);">Track family allowances, tuition fees, scholarships, and freelancing deposits.</p>
+            </div>
+            <button class="btn btn-success btn-sm" onclick="openIncomeModal()">+ Record New Income</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="card" style="border-top: 4px solid var(--success-green);">
+              <div class="card-title">This Month's Income</div>
+              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--success-green);" id="incomeViewMonthVal">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Earned in current cycle</div>
+            </div>
+            <div class="card">
+              <div class="card-title">All-Time Total Income</div>
+              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace;" id="incomeViewTotalVal">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Sum of all historical income</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Primary Income Source</div>
+              <div style="font-size: 20px; font-weight: 800; margin-top: 4px;" id="incomePrimarySource">Tuition / Family</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Largest contributor</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-title">Income Transaction Records</div>
+            <div class="txn-table-wrapper">
+              <table class="txn-table">
+                <thead>
+                  <tr>
+                    <th>Source / Description</th>
+                    <th>Account Credited</th>
+                    <th>Date</th>
+                    <th style="text-align: right;">Amount</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="incomeTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW: EXPENSES MANAGEMENT (সকল খরচ)           -->
+        <!-- ============================================== -->
+        <section id="viewExpenses" class="page-view" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2 style="font-size: 20px; font-weight: 800;">Expenses Management (সকল খরচ)</h2>
+              <p style="font-size: 12px; color: var(--text-muted);">Monitor and categorize every expense with instant 3-second rapid log chips.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openExpenseModal()">+ Add New Expense</button>
+          </div>
+
+          <div class="grid-3">
+            <div class="card" style="border-top: 4px solid var(--danger-red);">
+              <div class="card-title">This Month's Spending</div>
+              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--danger-red);" id="expenseViewMonthVal">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Spent in current cycle</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Today's Expenditure</div>
+              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace;" id="expenseViewTodayVal">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Spent since morning</div>
+            </div>
+            <div class="card">
+              <div class="card-title">Top Expense Category</div>
+              <div style="font-size: 20px; font-weight: 800; margin-top: 4px;" id="expenseTopCategory">Food & Dining</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Mess & canteen meals</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-title">Expense History</div>
+            <div class="txn-table-wrapper">
+              <table class="txn-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Paid Via</th>
+                    <th>Date</th>
+                    <th style="text-align: right;">Amount</th>
+                    <th style="text-align: right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="expenseTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW: MONTHLY FINANCIAL SUMMARY (FEATURE 6)    -->
+        <!-- ============================================== -->
+        <section id="viewMonthlySummary" class="page-view" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2 style="font-size: 20px; font-weight: 800;">Monthly Financial Summary & Archive</h2>
+              <p style="font-size: 12px; color: var(--text-muted);">Independent income, expenses, and net savings rate calculated for every month.</p>
+            </div>
+            
+            <!-- Month & Year Pickers -->
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <select class="form-select" id="summaryMonthSelect" style="padding: 6px 12px; font-weight: 700;" onchange="changeSummaryMonth()">
+                <option value="1">January (জানুয়ারি)</option>
+                <option value="2">February (ফেব্রুয়ারি)</option>
+                <option value="3">March (মার্চ)</option>
+                <option value="4">April (এপ্রিল)</option>
+                <option value="5">May (মে)</option>
+                <option value="6">June (জুন)</option>
+                <option value="7">July (জুলাই)</option>
+                <option value="8">August (আগস্ট)</option>
+                <option value="9">September (সেপ্টেম্বর)</option>
+                <option value="10">October (অক্টোবর)</option>
+                <option value="11" selected>November (নভেম্বর)</option>
+                <option value="12">December (ডিসেম্বর)</option>
+              </select>
+              <select class="form-select" id="summaryYearSelect" style="padding: 6px 12px; font-weight: 700;" onchange="changeSummaryMonth()">
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 4 Summary KPI Cards for Selected Month -->
+          <div class="grid-4">
+            <div class="card" style="border-top: 4px solid var(--success-green);">
+              <div class="card-title">Monthly Income</div>
+              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--success-green);" id="sumMonthIncome">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Earned in selected month</div>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--danger-red);">
+              <div class="card-title">Monthly Expenses</div>
+              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--danger-red);" id="sumMonthExpense">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Spent in selected month</div>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--soft-blue);">
+              <div class="card-title">Net Savings</div>
+              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace;" id="sumMonthSavings">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Monthly Income − Expenses</div>
+            </div>
+
+            <div class="card" style="border-top: 4px solid var(--purple-accent);">
+              <div class="card-title">Savings Rate</div>
+              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--purple-accent);" id="sumMonthRate">0.0%</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">(Net Savings ÷ Income) × 100</div>
+            </div>
+          </div>
+
+          <!-- Category Breakdown & Comparison -->
+          <div class="grid-half">
+            <div class="card">
+              <div class="card-title">Category Breakdown for Selected Month</div>
+              <div id="summaryCategoryContainer" style="margin-top: 14px;">
+                <p style="font-size: 12px; color: var(--text-muted);">No expenses recorded in this month.</p>
+              </div>
+            </div>
+
+            <!-- Month-over-Month Comparison -->
+            <div class="card">
+              <div class="card-title">Month-over-Month Comparison</div>
+              <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+                <select class="form-select" id="compareMonthSelect" onchange="runMonthComparison()">
+                  <option value="10">Compare with October 2026</option>
+                  <option value="9">Compare with September 2026</option>
+                  <option value="8">Compare with August 2026</option>
+                </select>
+              </div>
+              <div id="comparisonResultBox" style="padding: 12px; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); font-size: 12px; line-height: 1.6;">
+                Select a month to evaluate your month-over-month financial progress.
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Month Transactions -->
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-title">Transactions in Selected Month</div>
+            <div class="txn-table-wrapper">
+              <table class="txn-table">
+                <thead>
+                  <tr>
+                    <th>Title & Description</th>
+                    <th>Category</th>
+                    <th>Account</th>
+                    <th>Date</th>
+                    <th style="text-align: right;">Amount</th>
+                    <th style="text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="summaryTxnTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Historical Archive Table -->
+          <div class="card" style="margin-top: 20px;">
+            <div class="card-title">All-Time Monthly Financial Archive</div>
+            <div class="txn-table-wrapper">
+              <table class="txn-table">
+                <thead>
+                  <tr>
+                    <th>Month & Year</th>
+                    <th style="text-align: right;">Income</th>
+                    <th style="text-align: right;">Expenses</th>
+                    <th style="text-align: right;">Net Savings</th>
+                    <th style="text-align: right;">Savings Rate</th>
+                    <th style="text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="historicalArchiveTableBody">
+                  <!-- Injected via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- VIEW: SAVINGS GOALS (সঞ্চয়ের লক্ষ্য)           -->
+        <!-- ============================================== -->
+        <section id="viewSavingsGoals" class="page-view" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2 style="font-size: 20px; font-weight: 800;">Savings Goals (সঞ্চয়ের লক্ষ্য)</h2>
+              <p style="font-size: 12px; color: var(--text-muted);">Save for semester fees, laptop, thesis print, or emergency backup fund.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openSavingsGoalModal()">+ Create Savings Goal</button>
+          </div>
+
+          <div class="grid-3" id="savingsGoalsGrid">
+            <!-- Dynamic Goals injected via JS -->
           </div>
         </section>
 
@@ -1683,6 +1988,142 @@
   </div>
 
   <!-- ============================================== -->
+  <!-- MODAL: EDIT TRANSACTION                       -->
+  <!-- ============================================== -->
+  <div class="modal-overlay" id="modalEditTxn">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">✏️ Edit Transaction & Reconcile</div>
+        <button class="modal-close" onclick="closeModal('modalEditTxn')">✕</button>
+      </div>
+
+      <input type="hidden" id="editTxnId">
+
+      <div class="form-group">
+        <label class="form-label">Amount (৳ Taka)</label>
+        <input type="number" class="form-input mono" id="editTxnAmount" placeholder="e.g. 50" style="font-size: 20px; font-weight: 800;">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Title / Note</label>
+        <input type="text" class="form-input" id="editTxnTitle" placeholder="Transaction title">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="editTxnCategory">
+          <option value="Food">🍔 Food & Mess (খাবার)</option>
+          <option value="Accommodation">🏠 Accommodation & Rent (বাসা/হল)</option>
+          <option value="Transportation">🚌 Transportation (যাতায়াত)</option>
+          <option value="Education">📚 Education & Books (পড়াশোনা)</option>
+          <option value="Personal">🛍️ Personal & Entertainment</option>
+          <option value="Income">💰 Income (টাকা প্রাপ্তি)</option>
+          <option value="Mess">🍲 Mess Shared (মেস খরচ)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Payment Account / Wallet</label>
+        <select class="form-select" id="editTxnAccount">
+          <option value="Cash">💵 Cash</option>
+          <option value="bKash">📱 bKash</option>
+          <option value="Nagad">🟠 Nagad</option>
+          <option value="Rocket">🟣 Rocket</option>
+          <option value="Bank">🏦 Bank</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Date (YYYY-MM-DD or Today)</label>
+        <input type="text" class="form-input mono" id="editTxnDate" placeholder="YYYY-MM-DD">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Notes (Optional)</label>
+        <input type="text" class="form-input" id="editTxnNotes" placeholder="Additional details...">
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="submitEditTransaction()">
+        Save Changes & Reconcile Wallet
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: CONFIGURE BUDGETS                      -->
+  <!-- ============================================== -->
+  <div class="modal-overlay" id="modalBudget">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">🎯 Configure Monthly Budget</div>
+        <button class="modal-close" onclick="closeModal('modalBudget')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Total Monthly Budget (৳)</label>
+        <input type="number" class="form-input mono" id="budgetTotalInput" placeholder="e.g. 10000" style="font-size: 20px; font-weight: 800;">
+      </div>
+
+      <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin: 12px 0 6px;">CATEGORY LIMITS (৳)</div>
+      
+      <div class="form-group">
+        <label class="form-label">Food & Mess (খাবার)</label>
+        <input type="number" class="form-input mono" id="budgetFoodInput" placeholder="e.g. 4000">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Accommodation (বাসা/হল)</label>
+        <input type="number" class="form-input mono" id="budgetAccomInput" placeholder="e.g. 2000">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Transportation (যাতায়াত)</label>
+        <input type="number" class="form-input mono" id="budgetTransInput" placeholder="e.g. 1000">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Education (পড়াশোনা)</label>
+        <input type="number" class="form-input mono" id="budgetEduInput" placeholder="e.g. 1000">
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="submitBudgetConfig()">
+        Save Budget Configuration
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL: ADD SAVINGS GOAL                       -->
+  <!-- ============================================== -->
+  <div class="modal-overlay" id="modalSavingsGoal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">🏆 Add New Savings Goal</div>
+        <button class="modal-close" onclick="closeModal('modalSavingsGoal')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Goal Title</label>
+        <input type="text" class="form-input" id="goalTitleInput" placeholder="e.g. Laptop Upgrade, Semester Fee, Emergency Fund">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Target Amount (৳)</label>
+        <input type="number" class="form-input mono" id="goalTargetInput" placeholder="e.g. 15000" style="font-size: 20px; font-weight: 800;">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Target Date</label>
+        <input type="date" class="form-input mono" id="goalDateInput">
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="submitNewSavingsGoal()">
+        Create Savings Goal
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
   <!-- MODAL 7: USER AUTHENTICATION & DATABASE LOGIN  -->
   <!-- ============================================== -->
   <div class="modal-overlay" id="modalAuth">
@@ -1878,13 +2319,17 @@
       const mobileNavLinks = document.querySelectorAll('.mobile-nav-item');
       const mapping = {
         'dashboard': [0, 0],
-        'wallets': [1, 1],
-        'transactions': [2, 4],
-        'mess': [3, 2],
-        'loans': [4, 3],
-        'analytics': [5, 0],
-        'budgets': [6, 0],
-        'settings': [7, 0]
+        'transactions': [1, 4],
+        'income': [2, 0],
+        'expenses': [3, 0],
+        'monthlySummary': [4, 0],
+        'budgets': [5, 0],
+        'analytics': [6, 0],
+        'savingsGoals': [7, 0],
+        'wallets': [8, 1],
+        'mess': [9, 2],
+        'loans': [10, 3],
+        'settings': [11, 0]
       };
       if (mapping[viewName]) {
         if (navLinks[mapping[viewName][0]]) navLinks[mapping[viewName][0]].classList.add('active');
@@ -1899,6 +2344,10 @@
         'dashboard': ['Student Financial Dashboard', 'Smart Safe-to-Spend Engine & Real-time Budgeting'],
         'wallets': ['Multi-Wallet & Payment Tracking', 'Cash, bKash, Nagad, Rocket & Bank Balances'],
         'transactions': ['All Transactions Log', 'Search, filter, and audit every Taka spent or received'],
+        'income': ['Income Management (আয় ও জমা)', 'Track tuition fees, parental allowances & freelance income'],
+        'expenses': ['Expenses Management (সকল খরচ)', 'Real-time category audit and 3-second rapid logs'],
+        'monthlySummary': ['Monthly Financial Summary & Archive', 'Independent monthly balances, savings rate & historical archive'],
+        'savingsGoals': ['Savings Goals (সঞ্চয়ের লক্ষ্য)', 'Target-driven student savings with milestone progress tracking'],
         'mess': ['Hostel & Mess Manager', 'Dining Meal Counter & Meal Rate Engine'],
         'loans': ['Loans & Debts (দেনা-পাওনা)', 'Track money borrowed from or lent to classmates and canteens'],
         'analytics': ['Student Spending Intelligence', '7-Day trends, category distributions & student insights'],
@@ -1908,6 +2357,19 @@
       if (titles[viewName]) {
         document.getElementById('pageTitle').innerText = titles[viewName][0];
         document.getElementById('pageSubtitle').innerText = titles[viewName][1];
+      }
+
+      // View-specific data triggers
+      if (viewName === 'monthlySummary') {
+        const m = document.getElementById('summaryMonthSelect').value;
+        const y = document.getElementById('summaryYearSelect').value;
+        loadMonthlySummary(y, m);
+      } else if (viewName === 'income') {
+        renderIncomeView();
+      } else if (viewName === 'expenses') {
+        renderExpenseView();
+      } else if (viewName === 'savingsGoals') {
+        renderSavingsGoals();
       }
 
       // Re-render view-specific details
@@ -2064,7 +2526,7 @@
       }
     }
 
-    async function checkAuthAndSync() {
+    async function checkAuthAndSync(initSSE = true) {
       if (!API.token) {
         // Auto-login with Demo account if no token exists
         const demoRes = await API.request('/api/auth/demo', 'POST');
@@ -2076,24 +2538,39 @@
 
       const sync = await API.request('/api/sync', 'GET');
       if (sync && sync.user) {
-        state.wallets = sync.wallets || state.wallets;
-        state.transactions = sync.transactions || state.transactions;
-        state.roommates = sync.roommates || state.roommates;
-        state.messExpenses = sync.messExpenses || state.messExpenses;
-        state.messBazaarTotal = sync.messBazaarTotal !== undefined ? sync.messBazaarTotal : state.messBazaarTotal;
-        state.loans = sync.loans || state.loans;
-        state.budgets = sync.budgets || state.budgets;
-        state.recurringBills = sync.recurringBills || state.recurringBills;
-        state.studentName = sync.user.name;
-        state.university = sync.user.university;
-        state.messName = sync.user.mess_name;
-        state.monthlyAllowance = sync.user.monthly_allowance;
-        state.emergencyReserve = sync.user.emergency_reserve;
-        state.todaySpent = sync.todaySpent || 0;
-        saveToStorage();
-        renderAll();
-        updateAuthUI(sync.user);
+        applySyncData(sync);
+        if (initSSE) initRealtimeSync();
       }
+    }
+
+    function applySyncData(sync) {
+      state.isEmptyState = Boolean(sync.isEmptyState);
+      state.wallets = sync.wallets || { Cash: 0, bKash: 0, Nagad: 0, Rocket: 0, Bank: 0 };
+      state.transactions = sync.transactions || [];
+      state.roommates = sync.roommates || [];
+      state.messExpenses = sync.messExpenses || [];
+      state.messBazaarTotal = sync.messBazaarTotal !== undefined ? sync.messBazaarTotal : 0;
+      state.loans = sync.loans || [];
+      state.budgets = sync.budgets || {};
+      state.recurringBills = sync.recurringBills || [];
+      state.savingsGoals = sync.savingsGoals || state.savingsGoals || [];
+      state.studentName = sync.user.name;
+      state.university = sync.user.university || '';
+      state.messName = sync.user.mess_name || '';
+      state.monthlyAllowance = sync.user.monthly_allowance || 0;
+      state.emergencyReserve = sync.user.emergency_reserve || 0;
+      state.todaySpent = sync.todaySpent || 0;
+      state.monthlyTotals = sync.monthlyTotals || null;
+
+      // Handle zero-state empty workspace banner
+      const hero = document.getElementById('emptyWorkspaceHero');
+      if (hero) {
+        hero.style.display = state.isEmptyState ? 'block' : 'none';
+      }
+
+      saveToStorage();
+      renderAll();
+      updateAuthUI(sync.user);
     }
 
     // Modal Control
@@ -2103,6 +2580,20 @@
     function openSplitModal() { document.getElementById('modalSplit').classList.add('active'); }
     function openLoanModal() { document.getElementById('modalLoan').classList.add('active'); }
     function openAddRoommateModal() { document.getElementById('modalRoommate').classList.add('active'); }
+    function openBudgetModal() {
+      const total = state.totalBudget || 10000;
+      document.getElementById('budgetTotalInput').value = total;
+      document.getElementById('budgetFoodInput').value = state.budgets?.Food?.limit || 4000;
+      document.getElementById('budgetAccomInput').value = state.budgets?.Accommodation?.limit || 2000;
+      document.getElementById('budgetTransInput').value = state.budgets?.Transportation?.limit || 1000;
+      document.getElementById('budgetEduInput').value = state.budgets?.Education?.limit || 1000;
+      document.getElementById('modalBudget').classList.add('active');
+    }
+    function openSavingsGoalModal() {
+      document.getElementById('goalTitleInput').value = '';
+      document.getElementById('goalTargetInput').value = '';
+      document.getElementById('modalSavingsGoal').classList.add('active');
+    }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
     async function submitNewRoommate() {
@@ -2186,6 +2677,9 @@
       renderWallets();
       renderRecentTransactions();
       renderFullTransactions();
+      renderIncomeView();
+      renderExpenseView();
+      renderSavingsGoals();
       renderMessSection();
       renderLoansSection();
       renderAnalytics();
@@ -2212,6 +2706,33 @@
       document.getElementById('totalBalanceVal').innerText = formatBDT(totalBalance);
       document.getElementById('emergencyReserveVal').innerText = formatBDT(state.emergencyReserve);
       document.getElementById('daysRemainingHero').innerText = `${state.daysRemainingInCycle} Days`;
+
+      // Calculate current month's totals
+      let monthInc = 0;
+      let monthExp = 0;
+
+      if (state.monthlyTotals) {
+        monthInc = state.monthlyTotals.income || 0;
+        monthExp = state.monthlyTotals.expense || 0;
+      } else {
+        state.transactions.forEach(t => {
+          if (t.type === 'income') monthInc += t.amount;
+          else if (t.type === 'expense') monthExp += t.amount;
+        });
+      }
+
+      const monthSav = monthInc - monthExp;
+      const savRate = monthInc > 0 ? ((monthSav / monthInc) * 100).toFixed(1) : '0.0';
+
+      const elDashInc = document.getElementById('dashMonthIncome');
+      const elDashExp = document.getElementById('dashMonthExpense');
+      const elDashSav = document.getElementById('dashMonthSavings');
+      const elDashRate = document.getElementById('dashSavingsRateLabel');
+
+      if (elDashInc) elDashInc.innerText = formatBDT(monthInc);
+      if (elDashExp) elDashExp.innerText = formatBDT(monthExp);
+      if (elDashSav) elDashSav.innerText = formatBDT(monthSav);
+      if (elDashRate) elDashRate.innerText = `Savings Rate: ${savRate}%`;
 
       // Update Formula Text
       document.getElementById('safeSpendFormulaText').innerText = 
@@ -2337,7 +2858,8 @@
             ${sign}${formatBDT(t.amount)}
           </td>
           <td style="text-align: right;">
-            <button class="btn btn-ghost btn-sm" style="color: var(--danger-red);" onclick="deleteTransaction(${t.id})">🗑️</button>
+            <button class="btn btn-ghost btn-sm" style="color: var(--soft-blue); margin-right: 4px;" onclick="openEditTransactionModal(${t.id})" title="Edit Transaction">✏️</button>
+            <button class="btn btn-ghost btn-sm" style="color: var(--danger-red);" onclick="deleteTransaction(${t.id})" title="Delete Transaction">🗑️</button>
           </td>
         </tr>
       `;
@@ -2961,6 +3483,366 @@
         type: type,
         account: acc
       });
+    }
+
+    // ==========================================
+    // INCOME, EXPENSES & SAVINGS GOALS RENDERERS
+    // ==========================================
+    function renderIncomeView() {
+      const tbody = document.getElementById('incomeTableBody');
+      const incomes = state.transactions.filter(t => t.type === 'income');
+      const totalIncome = incomes.reduce((sum, t) => sum + t.amount, 0);
+
+      const elMonth = document.getElementById('incomeViewMonthVal');
+      const elTotal = document.getElementById('incomeViewTotalVal');
+      if (elMonth) elMonth.innerText = formatBDT(totalIncome);
+      if (elTotal) elTotal.innerText = formatBDT(totalIncome);
+
+      if (tbody) {
+        if (incomes.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 24px;">No income recorded yet. Click "+ Record New Income" to start!</td></tr>';
+        } else {
+          tbody.innerHTML = incomes.map(t => `
+            <tr>
+              <td>
+                <div style="font-weight: 700;">${t.title}</div>
+                <div style="font-size: 11px; color: var(--text-muted);">${t.notes || ''}</div>
+              </td>
+              <td><b>${t.account}</b></td>
+              <td>${t.date}</td>
+              <td style="text-align: right; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--success-green);">
+                +${formatBDT(t.amount)}
+              </td>
+              <td style="text-align: right;">
+                <button class="btn btn-ghost btn-sm" style="color: var(--soft-blue); margin-right: 4px;" onclick="openEditTransactionModal(${t.id})" title="Edit Transaction">✏️</button>
+                <button class="btn btn-ghost btn-sm" style="color: var(--danger-red);" onclick="deleteTransaction(${t.id})" title="Delete Transaction">🗑️</button>
+              </td>
+            </tr>
+          `).join('');
+        }
+      }
+    }
+
+    function renderExpenseView() {
+      const tbody = document.getElementById('expenseTableBody');
+      const expenses = state.transactions.filter(t => t.type === 'expense');
+      const totalExpense = expenses.reduce((sum, t) => sum + t.amount, 0);
+
+      const elMonth = document.getElementById('expenseViewMonthVal');
+      const elToday = document.getElementById('expenseViewTodayVal');
+      if (elMonth) elMonth.innerText = formatBDT(totalExpense);
+      if (elToday) elToday.innerText = formatBDT(state.todaySpent);
+
+      if (tbody) {
+        if (expenses.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">No expenses recorded yet. Use the 3s Quick Log chips or "+ Add New Expense"!</td></tr>';
+        } else {
+          tbody.innerHTML = expenses.map(t => `
+            <tr>
+              <td>
+                <div style="font-weight: 700;">${t.title}</div>
+                <div style="font-size: 11px; color: var(--text-muted);">${t.notes || ''}</div>
+              </td>
+              <td><span class="badge badge-primary">${t.category}</span></td>
+              <td><b>${t.account}</b></td>
+              <td>${t.date}</td>
+              <td style="text-align: right; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--danger-red);">
+                -${formatBDT(t.amount)}
+              </td>
+              <td style="text-align: right;">
+                <button class="btn btn-ghost btn-sm" style="color: var(--soft-blue); margin-right: 4px;" onclick="openEditTransactionModal(${t.id})" title="Edit Transaction">✏️</button>
+                <button class="btn btn-ghost btn-sm" style="color: var(--danger-red);" onclick="deleteTransaction(${t.id})" title="Delete Transaction">🗑️</button>
+              </td>
+            </tr>
+          `).join('');
+        }
+      }
+    }
+
+    function renderSavingsGoals() {
+      const container = document.getElementById('savingsGoalsGrid');
+      if (!container) return;
+
+      if (!state.savingsGoals || state.savingsGoals.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 40px 20px;">
+            <div style="font-size: 36px; margin-bottom: 12px;">🏆</div>
+            <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 6px;">No Savings Goals Created Yet</h3>
+            <p style="font-size: 13px; color: var(--text-muted); max-width: 400px; margin: 0 auto 16px;">
+              Save for semester fees, laptop, tour, or an emergency reserve. Track progress towards every goal in real-time.
+            </p>
+            <button class="btn btn-primary" onclick="openSavingsGoalModal()">+ Create First Savings Goal</button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.savingsGoals.map(g => {
+        const pct = Math.min(100, Math.round(((g.current_amount || 0) / g.target_amount) * 100));
+        return `
+          <div class="card" style="border-top: 4px solid var(--purple-accent);">
+            <div class="card-title">
+              <span>🎯 ${g.title}</span>
+              <span class="badge ${pct >= 100 ? 'badge-success' : 'badge-primary'}">${pct}%</span>
+            </div>
+            <div style="font-size: 24px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 10px 0 4px;">
+              ${formatBDT(g.current_amount || 0)} <span style="font-size: 13px; color: var(--text-muted); font-weight: 500;">/ ${formatBDT(g.target_amount)}</span>
+            </div>
+            <div style="width: 100%; height: 8px; background: var(--bg-surface-elevated); border-radius: 999px; overflow: hidden; margin-bottom: 12px;">
+              <div style="width: ${pct}%; height: 100%; background: var(--purple-accent); border-radius: 999px;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 11px; color: var(--text-muted);">Target: ${g.target_date || 'Ongoing'}</span>
+              <button class="btn btn-outline btn-sm" onclick="contributeSavingsGoal(${g.id})">+ Deposit</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function submitNewSavingsGoal() {
+      const title = document.getElementById('goalTitleInput').value.trim();
+      const target = parseFloat(document.getElementById('goalTargetInput').value);
+      const date = document.getElementById('goalDateInput').value;
+
+      if (!title || !target || target <= 0) {
+        alert('Please enter valid goal title and target amount.');
+        return;
+      }
+
+      if (!state.savingsGoals) state.savingsGoals = [];
+      state.savingsGoals.push({
+        id: Date.now(),
+        title: title,
+        target_amount: target,
+        current_amount: 0,
+        target_date: date || '2026-12-31'
+      });
+
+      closeModal('modalSavingsGoal');
+      saveToStorage();
+      renderSavingsGoals();
+      showToast(`Created savings goal: "${title}"!`);
+    }
+
+    function contributeSavingsGoal(goalId) {
+      const g = (state.savingsGoals || []).find(x => x.id === goalId);
+      if (!g) return;
+      const amtStr = prompt(`Enter deposit amount for "${g.title}" (৳):`, '500');
+      if (amtStr && !isNaN(amtStr) && parseFloat(amtStr) > 0) {
+        const amt = parseFloat(amtStr);
+        g.current_amount = (g.current_amount || 0) + amt;
+        saveToStorage();
+        renderSavingsGoals();
+        showToast(`Deposited ${formatBDT(amt)} towards ${g.title}! 🎉`);
+      }
+    }
+
+    // ==========================================
+    // EDIT TRANSACTION & ATOMIC RECONCILIATION
+    // ==========================================
+    function openEditTransactionModal(txnId) {
+      const t = state.transactions.find(x => x.id === txnId);
+      if (!t) return;
+      document.getElementById('editTxnId').value = t.id;
+      document.getElementById('editTxnAmount').value = t.amount;
+      document.getElementById('editTxnTitle').value = t.title;
+      document.getElementById('editTxnCategory').value = t.category || 'Food';
+      document.getElementById('editTxnAccount').value = t.account || 'Cash';
+      document.getElementById('editTxnDate').value = t.date || new Date().toISOString().slice(0, 10);
+      document.getElementById('editTxnNotes').value = t.notes || '';
+      document.getElementById('modalEditTxn').classList.add('active');
+    }
+
+    async function submitEditTransaction() {
+      const id = parseInt(document.getElementById('editTxnId').value, 10);
+      const amount = parseFloat(document.getElementById('editTxnAmount').value);
+      const title = document.getElementById('editTxnTitle').value.trim();
+      const category = document.getElementById('editTxnCategory').value;
+      const account = document.getElementById('editTxnAccount').value;
+      const date = document.getElementById('editTxnDate').value.trim();
+      const notes = document.getElementById('editTxnNotes').value.trim();
+
+      if (!amount || amount <= 0 || !title) {
+        alert('Please provide valid title and amount.');
+        return;
+      }
+
+      const res = await API.request('/api/transactions/' + id, 'PUT', {
+        title, amount, category, account, date, notes
+      });
+
+      if (res && res.error) {
+        alert(res.error);
+        return;
+      }
+
+      const idx = state.transactions.findIndex(x => x.id === id);
+      if (idx !== -1) {
+        const old = state.transactions[idx];
+        if (old.type === 'expense') {
+          state.wallets[old.account] = (state.wallets[old.account] || 0) + old.amount;
+          state.wallets[account] = (state.wallets[account] || 0) - amount;
+        } else if (old.type === 'income') {
+          state.wallets[old.account] = (state.wallets[old.account] || 0) - old.amount;
+          state.wallets[account] = (state.wallets[account] || 0) + amount;
+        }
+        state.transactions[idx] = { ...old, title, amount, category, account, date, notes };
+      }
+
+      closeModal('modalEditTxn');
+      saveToStorage();
+      renderAll();
+      showToast('Transaction updated and wallet reconciled!');
+    }
+
+    // ==========================================
+    // BUDGET CONFIGURATION
+    // ==========================================
+    async function submitBudgetConfig() {
+      const total = parseFloat(document.getElementById('budgetTotalInput').value) || 10000;
+      const food = parseFloat(document.getElementById('budgetFoodInput').value) || 4000;
+      const accom = parseFloat(document.getElementById('budgetAccomInput').value) || 2000;
+      const trans = parseFloat(document.getElementById('budgetTransInput').value) || 1000;
+      const edu = parseFloat(document.getElementById('budgetEduInput').value) || 1000;
+
+      state.totalBudget = total;
+      state.budgets = {
+        Food: { limit: food, spent: state.budgets?.Food?.spent || 0 },
+        Accommodation: { limit: accom, spent: state.budgets?.Accommodation?.spent || 0 },
+        Transportation: { limit: trans, spent: state.budgets?.Transportation?.spent || 0 },
+        Education: { limit: edu, spent: state.budgets?.Education?.spent || 0 }
+      };
+
+      closeModal('modalBudget');
+      saveToStorage();
+      renderAll();
+      showToast('Monthly budgets saved!');
+
+      await API.request('/api/budgets', 'POST', {
+        total_budget: total,
+        categories: { Food: food, Accommodation: accom, Transportation: trans, Education: edu }
+      });
+    }
+
+    // ==========================================
+    // MONTHLY SUMMARY ENGINE & HISTORICAL ARCHIVE
+    // ==========================================
+    async function loadMonthlySummary(year, month) {
+      const y = year || document.getElementById('summaryYearSelect').value;
+      const m = month || document.getElementById('summaryMonthSelect').value;
+
+      const res = await API.request(`/api/summary/monthly?year=${y}&month=${m}`);
+      if (!res || res.error) return;
+
+      document.getElementById('sumMonthIncome').innerText = formatBDT(res.income || 0);
+      document.getElementById('sumMonthExpense').innerText = formatBDT(res.expenses || 0);
+      document.getElementById('sumMonthSavings').innerText = formatBDT(res.net_savings || 0);
+      document.getElementById('sumMonthRate').innerText = (res.savings_rate !== undefined ? res.savings_rate.toFixed(1) : '0.0') + '%';
+
+      // Category breakdown
+      const catBox = document.getElementById('summaryCategoryContainer');
+      if (catBox) {
+        if (!res.categories || res.categories.length === 0) {
+          catBox.innerHTML = '<p style="font-size: 12px; color: var(--text-muted); padding: 12px 0;">No expenses recorded in this month.</p>';
+        } else {
+          catBox.innerHTML = res.categories.map(c => `
+            <div style="margin-bottom: 12px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px;">
+                <span>${c.category}</span>
+                <span class="mono">${formatBDT(c.amount)} (${c.percentage.toFixed(1)}%)</span>
+              </div>
+              <div style="width: 100%; height: 8px; background: var(--bg-surface-elevated); border-radius: 999px; overflow: hidden;">
+                <div style="width: ${Math.min(100, c.percentage)}%; height: 100%; background: var(--soft-blue); border-radius: 999px;"></div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // Selected Month Transactions
+      const txnTbody = document.getElementById('summaryTxnTableBody');
+      if (txnTbody) {
+        if (!res.transactions || res.transactions.length === 0) {
+          txnTbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">No transactions recorded in this month.</td></tr>';
+        } else {
+          txnTbody.innerHTML = res.transactions.map(t => makeTxnRow(t)).join('');
+        }
+      }
+    }
+
+    function changeSummaryMonth() {
+      const m = document.getElementById('summaryMonthSelect').value;
+      const y = document.getElementById('summaryYearSelect').value;
+      loadMonthlySummary(y, m);
+    }
+
+    async function runMonthComparison() {
+      const y1 = document.getElementById('summaryYearSelect').value;
+      const m1 = document.getElementById('summaryMonthSelect').value;
+      const m2 = document.getElementById('compareMonthSelect').value;
+      const y2 = y1;
+
+      const res = await API.request(`/api/summary/compare?y1=${y1}&m1=${m1}&y2=${y2}&m2=${m2}`);
+      const box = document.getElementById('comparisonResultBox');
+      if (!box) return;
+
+      if (!res || res.error) {
+        box.innerHTML = 'Unable to fetch comparison data for selected months.';
+        return;
+      }
+
+      const dExp = res.comparison.expenses_delta;
+      const dSav = res.comparison.savings_delta;
+      const expSign = dExp >= 0 ? '+' : '';
+      const savSign = dSav >= 0 ? '+' : '';
+
+      box.innerHTML = `
+        <div style="font-weight: 800; margin-bottom: 8px; color: var(--text-primary);">
+          ${res.month1.name} ${res.month1.year} vs ${res.month2.name} ${res.month2.year}
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+          <div style="padding: 8px; background: var(--bg-surface); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+            <div style="font-weight: 700;">${res.month1.name}</div>
+            <div>Income: <b>${formatBDT(res.month1.income)}</b></div>
+            <div>Expense: <b>${formatBDT(res.month1.expenses)}</b></div>
+            <div>Savings: <b>${formatBDT(res.month1.net_savings)}</b> (${res.month1.savings_rate.toFixed(1)}%)</div>
+          </div>
+          <div style="padding: 8px; background: var(--bg-surface); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
+            <div style="font-weight: 700;">${res.month2.name}</div>
+            <div>Income: <b>${formatBDT(res.month2.income)}</b></div>
+            <div>Expense: <b>${formatBDT(res.month2.expenses)}</b></div>
+            <div>Savings: <b>${formatBDT(res.month2.net_savings)}</b> (${res.month2.savings_rate.toFixed(1)}%)</div>
+          </div>
+        </div>
+        <div style="font-size: 11px; color: var(--text-muted); line-height: 1.5;">
+          <b>Delta:</b> Spending changed by <span style="font-weight: 700; color: ${dExp <= 0 ? 'var(--success-green)' : 'var(--danger-red)'};">${expSign}${formatBDT(dExp)}</span> (${res.comparison.expenses_pct_change > 0 ? '+' : ''}${res.comparison.expenses_pct_change}%). Net savings shifted by <span style="font-weight: 700; color: ${dSav >= 0 ? 'var(--success-green)' : 'var(--danger-red)'};">${savSign}${formatBDT(dSav)}</span>.
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // REAL-TIME SERVER-SENT EVENTS (SSE) ENGINE
+    // ==========================================
+    function initRealtimeSync() {
+      if (!window.EventSource) return;
+      if (window._hishabSSE) {
+        try { window._hishabSSE.close(); } catch(e) {}
+      }
+      try {
+        const es = new EventSource('/api/events');
+        window._hishabSSE = es;
+        es.onmessage = function(event) {
+          try {
+            const data = JSON.parse(event.data);
+            if (data && data.type === 'sync' && currentUser && data.user_id === currentUser.id) {
+              checkAuthAndSync(false);
+            }
+          } catch(e) {}
+        };
+      } catch(err) {
+        console.warn('SSE connection skipped in local mode:', err);
+      }
     }
 
     // DELETE TRANSACTION & REVERSE WALLET
