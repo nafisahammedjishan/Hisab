@@ -230,3 +230,4 @@ public struct RecurringPaymentsView: View {
         .presentationDetents([.medium])
     }
 }
+

@@ -251,3 +251,4 @@ public struct AddSharedExpenseView: View {
         dismiss()
     }
 }
+

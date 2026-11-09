@@ -111,6 +111,16 @@ public struct MainTabView: View {
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
 
+        case .loanManager:
+            LoanManagerView()
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+
+        case .addLoan:
+            AddLoanView()
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+
         case .editProfile:
             VStack(spacing: HishabSpacing.lg) {
                 Text("Edit Profile")

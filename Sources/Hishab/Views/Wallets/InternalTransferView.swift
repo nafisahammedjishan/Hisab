@@ -165,3 +165,4 @@ public struct InternalTransferView: View {
         dismiss()
     }
 }
+

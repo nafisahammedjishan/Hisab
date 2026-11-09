@@ -56,3 +56,4 @@ final class AnalyticsAndSavingsTests: XCTestCase {
         XCTAssertEqual(goal.remainingAmount, 25000)
     }
 }
+

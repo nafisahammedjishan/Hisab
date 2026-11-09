@@ -19,7 +19,9 @@ public struct SampleData {
             SavingsGoal.self,
             RecurringPayment.self,
             AllowanceSchedule.self,
-            NotificationPreference.self
+            NotificationPreference.self,
+            StudentLoan.self,
+            LoanRepayment.self
         ])
         
         let config = ModelConfiguration(isStoredInMemoryOnly: true)

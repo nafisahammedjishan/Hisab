@@ -301,3 +301,4 @@ struct AddAccountModalView: View {
         }
     }
 }
+

@@ -807,10 +807,11 @@
             </div>
           </div>
 
-          <!-- Fast Action Buttons (Income, Mess, Transfer) -->
+          <!-- Fast Action Buttons (Income, Mess, Transfer, Loans) -->
           <div style="display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px;">
             <button class="chip-btn" style="background: var(--bg-surface); border-color: var(--success-green); color: var(--success-green);" onclick="openIncomeModal()">+ Add Income</button>
             <button class="chip-btn" style="background: var(--bg-surface); border-color: var(--soft-blue); color: var(--soft-blue);" onclick="switchTab(2)">Mess & Hostel</button>
+            <button class="chip-btn" style="background: var(--bg-surface); border-color: var(--danger-red); color: var(--danger-red);" onclick="openLoanModal()">🤝 Loans (দেনা-পাওনা)</button>
             <button class="chip-btn" style="background: var(--bg-surface); border-color: var(--warning-orange); color: var(--warning-orange);" onclick="openTransferModal()">Transfer</button>
           </div>
 
@@ -864,6 +865,24 @@
               <div>
                 <span style="color: var(--text-muted);">Predicted End Balance:</span>
                 <strong class="currency-mono" style="color: var(--success-green);" id="predictedEndBalVal"> ৳700</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- FEATURE: Student Loans & Debts (Dena-Paona) -->
+          <div class="card" style="border-left: 4px solid var(--danger-red);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">🤝 Loans & Debts (দেনা-পাওনা)</span>
+              <span style="font-size: 11px; color: var(--soft-blue); cursor: pointer; font-weight: 700;" onclick="openLoanModal()">Manage</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 12px; margin-top: 6px;">
+              <div>
+                <span style="color: var(--text-muted);">I Owe (আমার দেনা):</span>
+                <strong class="currency-mono" style="color: var(--danger-red);" id="totalBorrowedVal"> ৳1,000</strong>
+              </div>
+              <div>
+                <span style="color: var(--text-muted);">Owed to Me (পাওনা):</span>
+                <strong class="currency-mono" style="color: var(--success-green);" id="totalLentVal"> ৳500</strong>
               </div>
             </div>
           </div>
@@ -1217,6 +1236,42 @@
       <button class="btn-submit" style="background: var(--success-green);" onclick="submitIncome()">Deposit Income</button>
     </div>
 
+    <!-- LOAN & DEBT MODAL SHEET -->
+    <div class="modal-sheet" id="loanSheet">
+      <div class="sheet-handle"></div>
+      <div style="font-size: 18px; font-weight: 800; color: var(--text-primary); margin-bottom: 6px;">Loans & Debts (দেনা-পাওনা)</div>
+      <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 14px;">Track money borrowed from or lent to friends, seniors, and campus shops.</p>
+
+      <!-- Add Loan Form -->
+      <div style="background: var(--bg-surface-elevated); padding: 12px; border-radius: 14px; margin-bottom: 14px; border: 1px solid var(--border-subtle);">
+        <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;">+ Add New Record</div>
+        <div class="form-group" style="margin-bottom: 8px;">
+          <select class="form-select" id="loanTypeSelect" style="padding: 8px 10px;">
+            <option value="borrowed">I Borrowed (আমার দেনা - ধার নিয়েছি)</option>
+            <option value="lent">I Lent (আমার পাওনা - ধার দিয়েছি)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom: 8px;">
+          <input type="text" class="form-input" id="loanPersonInput" placeholder="Person / Shop Name (e.g. Fahim, Canteen)" style="padding: 8px 10px;">
+        </div>
+        <div style="display: flex; gap: 8px; margin-bottom: 8px;">
+          <input type="number" class="form-input" id="loanAmountInput" placeholder="৳ Amount (e.g. 500)" style="padding: 8px 10px; font-weight: 700;">
+          <select class="form-select" id="loanAccountSelect" style="padding: 8px 10px;">
+            <option value="Cash">Cash</option>
+            <option value="bKash">bKash</option>
+            <option value="Nagad">Nagad</option>
+            <option value="Bank">Bank</option>
+          </select>
+        </div>
+        <button class="btn-submit" style="padding: 10px; font-size: 13px;" onclick="submitLoan()">Save Record</button>
+      </div>
+
+      <div class="section-label">Active Records</div>
+      <div id="loanListContainer">
+        <!-- Dynamic Loan Records -->
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -1250,6 +1305,10 @@
       ],
       messExpenses: [
         { id: 101, title: 'Weekly Bazaar (সদাই)', total: 1200, payer: 'Me (Nafis)', date: '9 Nov' }
+      ],
+      loans: [
+        { id: 1, person: 'Fahim (Classmate)', amount: 1000, repaid: 0, type: 'borrowed', account: 'bKash', date: '5 Nov' },
+        { id: 2, person: 'Sakib (Roommate)', amount: 500, repaid: 0, type: 'lent', account: 'Cash', date: '7 Nov' }
       ]
     };
 
@@ -1315,8 +1374,17 @@
       document.getElementById('walletNagadVal').innerText = formatBDT(state.wallets.Nagad);
       document.getElementById('walletBankVal').innerText = formatBDT(state.wallets.Bank);
 
+      // Loans & Debts (Dena-Paona)
+      const totalBorrowed = state.loans.filter(l => l.type === 'borrowed').reduce((acc, l) => acc + (l.amount - l.repaid), 0);
+      const totalLent = state.loans.filter(l => l.type === 'lent').reduce((acc, l) => acc + (l.amount - l.repaid), 0);
+      const totalBorrowedEl = document.getElementById('totalBorrowedVal');
+      const totalLentEl = document.getElementById('totalLentVal');
+      if (totalBorrowedEl) totalBorrowedEl.innerText = ' ' + formatBDT(totalBorrowed);
+      if (totalLentEl) totalLentEl.innerText = ' ' + formatBDT(totalLent);
+
       renderTransactions();
       renderMess();
+      renderLoans();
     }
 
     // Render Recent & Full Transaction Lists
@@ -1596,12 +1664,121 @@
       document.getElementById('incTitleInput').value = '';
     }
 
+    function openLoanModal() {
+      document.body.classList.add('modal-active');
+      document.getElementById('loanSheet').style.display = 'block';
+      renderLoans();
+    }
+
+    function submitLoan() {
+      const type = document.getElementById('loanTypeSelect').value;
+      const person = document.getElementById('loanPersonInput').value.trim() || 'Person';
+      const amt = parseFloat(document.getElementById('loanAmountInput').value);
+      const acc = document.getElementById('loanAccountSelect').value;
+
+      if (!amt || amt <= 0) {
+        alert('Please enter a valid amount');
+        return;
+      }
+
+      if (type === 'borrowed') {
+        // Borrowed money increases wallet
+        state.wallets[acc] += amt;
+        showToast(`Borrowed ${formatBDT(amt)} from ${person}`);
+      } else {
+        // Lent money decreases wallet
+        if (state.wallets[acc] < amt) {
+          alert(`Insufficient balance in ${acc}`);
+          return;
+        }
+        state.wallets[acc] -= amt;
+        showToast(`Lent ${formatBDT(amt)} to ${person}`);
+      }
+
+      state.loans.unshift({
+        id: Date.now(),
+        person: person,
+        amount: amt,
+        repaid: 0,
+        type: type,
+        account: acc,
+        date: 'Today'
+      });
+
+      closeAllModals();
+      recalculateDashboard();
+      document.getElementById('loanPersonInput').value = '';
+      document.getElementById('loanAmountInput').value = '';
+    }
+
+    function settleLoan(id) {
+      const loan = state.loans.find(l => l.id === id);
+      if (!loan) return;
+      const remaining = loan.amount - loan.repaid;
+
+      if (loan.type === 'borrowed') {
+        // Repaying my debt -> cash leaves my wallet
+        if (state.wallets[loan.account] < remaining) {
+          alert(`Insufficient balance in ${loan.account} to repay`);
+          return;
+        }
+        state.wallets[loan.account] -= remaining;
+        showToast(`Repaid ${formatBDT(remaining)} debt to ${loan.person}`);
+      } else {
+        // Collecting my lent money -> cash enters my wallet
+        state.wallets[loan.account] += remaining;
+        showToast(`Collected ${formatBDT(remaining)} from ${loan.person}`);
+      }
+
+      loan.repaid = loan.amount;
+      recalculateDashboard();
+      renderLoans();
+    }
+
+    function renderLoans() {
+      const container = document.getElementById('loanListContainer');
+      if (!container) return;
+
+      if (state.loans.length === 0) {
+        container.innerHTML = `<div style="font-size: 12px; color: var(--text-muted); text-align: center; padding: 12px;">No active loan records.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.loans.map(l => {
+        const remaining = l.amount - l.repaid;
+        const isSettled = remaining <= 0;
+        const isBorrowed = l.type === 'borrowed';
+        return `
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+              <span style="font-size: 13px; font-weight: 800; color: var(--text-primary);">${l.person}</span>
+              <span class="badge ${isBorrowed ? 'badge-danger' : 'badge-safe'}" style="font-size: 9px;">${isBorrowed ? 'Borrowed (দেনা)' : 'Lent (পাওনা)'}</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px;">
+              <span style="color: var(--text-muted);">${l.account} • ${l.date}</span>
+              <span class="currency-mono" style="font-size: 14px; font-weight: 800; color: ${isBorrowed ? 'var(--danger-red)' : 'var(--success-green)'};">
+                ${isSettled ? 'Settled' : formatBDT(remaining)}
+              </span>
+            </div>
+            ${!isSettled ? `
+              <div style="text-align: right; margin-top: 6px;">
+                <button class="ctrl-btn" style="padding: 3px 10px; font-size: 11px;" onclick="settleLoan(${l.id})">
+                  ${isBorrowed ? 'Repay Debt' : 'Collect Return'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
     function closeAllModals() {
       document.body.classList.remove('modal-active');
       document.getElementById('expenseSheet').style.display = 'none';
       document.getElementById('transferSheet').style.display = 'none';
       document.getElementById('splitSheet').style.display = 'none';
       document.getElementById('incomeSheet').style.display = 'none';
+      document.getElementById('loanSheet').style.display = 'none';
     }
 
     function showToast(msg) {

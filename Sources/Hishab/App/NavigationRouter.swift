@@ -49,6 +49,8 @@ public enum ActiveSheet: Identifiable {
     case messManager
     case walletsManager
     case roommateManager
+    case loanManager
+    case addLoan
     case editProfile
 
     public var id: String {
@@ -60,6 +62,8 @@ public enum ActiveSheet: Identifiable {
         case .messManager: return "messManager"
         case .walletsManager: return "walletsManager"
         case .roommateManager: return "roommateManager"
+        case .loanManager: return "loanManager"
+        case .addLoan: return "addLoan"
         case .editProfile: return "editProfile"
         }
     }
@@ -95,6 +99,14 @@ public final class NavigationRouter {
 
     public func presentWalletsManager() {
         activeSheet = .walletsManager
+    }
+
+    public func presentLoanManager() {
+        activeSheet = .loanManager
+    }
+
+    public func presentAddLoan() {
+        activeSheet = .addLoan
     }
 
     public func dismissSheet() {

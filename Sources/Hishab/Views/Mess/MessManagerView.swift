@@ -348,3 +348,4 @@ public struct MessManagerView: View {
         .presentationDetents([.medium])
     }
 }
+

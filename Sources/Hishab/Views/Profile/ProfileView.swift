@@ -142,6 +142,10 @@ public struct ProfileView: View {
 
                 // Module Links
                 Section(header: Text(useBangla ? "ম্যানেজমেন্ট শর্টকাট" : "Modules")) {
+                    Button(action: { router.presentLoanManager() }) {
+                        Label(useBangla ? "ঋণ ও দেনা-পাওনা" : "Loans & Debts (দেনা-পাওনা)", systemImage: "hands.sparkles.fill")
+                    }
+
                     Button(action: { router.presentMessManager() }) {
                         Label(useBangla ? "মেস ও রুমমেট হিসাব" : "Hostel & Mess Manager", systemImage: "person.3.fill")
                     }
@@ -204,3 +208,4 @@ public struct ProfileView: View {
         }
     }
 }
+

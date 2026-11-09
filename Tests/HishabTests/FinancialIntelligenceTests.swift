@@ -90,3 +90,4 @@ final class FinancialIntelligenceTests: XCTestCase {
         XCTAssertFalse(normal)
     }
 }
+

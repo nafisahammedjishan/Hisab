@@ -290,3 +290,4 @@ public struct AnalyticsView: View {
         .hishabCard()
     }
 }
+

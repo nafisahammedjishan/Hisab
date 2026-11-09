@@ -247,6 +247,20 @@ public struct DashboardView: View {
                 }
                 .buttonStyle(.plain)
 
+                Button(action: { router.presentLoanManager() }) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "hands.sparkles.fill")
+                            .foregroundColor(HishabColor.dangerRed)
+                        Text(useBangla ? "দেনা-পাওনা" : "Loans & Debts")
+                            .font(HishabFont.caption)
+                            .fontWeight(.semibold)
+                    }
+                    .padding(.horizontal, HishabSpacing.md)
+                    .padding(.vertical, HishabSpacing.sm)
+                    .hishabCard()
+                }
+                .buttonStyle(.plain)
+
                 Button(action: { router.presentWalletsManager() }) {
                     HStack(spacing: 6) {
                         Image(systemName: "wallet.pass.fill")

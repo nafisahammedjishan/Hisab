@@ -124,3 +124,4 @@ public struct AddRecurringPaymentView: View {
         dismiss()
     }
 }
+
