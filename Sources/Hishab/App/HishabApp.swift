@@ -47,17 +47,32 @@ public struct HishabApp: App {
 
     public var body: some Scene {
         WindowGroup {
-            Group {
-                if appState.isBiometricsLocked {
-                    BiometricsLockView()
-                } else {
-                    MainTabView()
-                }
+            AppRootView()
+                .environment(router)
+                .environment(appState)
+                .modelContainer(sharedModelContainer)
+                .preferredColorScheme(nil) // Respects system light / dark mode
+        }
+    }
+}
+
+struct AppRootView: View {
+    @Environment(AppState.self) private var appState
+    @Query private var userProfiles: [UserProfile]
+
+    private var hasOnboarded: Bool {
+        appState.hasCompletedOnboarding || (userProfiles.first?.hasCompletedOnboarding ?? false)
+    }
+
+    var body: some View {
+        Group {
+            if appState.isBiometricsLocked {
+                BiometricsLockView()
+            } else if !hasOnboarded {
+                OnboardingView()
+            } else {
+                MainTabView()
             }
-            .environment(router)
-            .environment(appState)
-            .modelContainer(sharedModelContainer)
-            .preferredColorScheme(nil) // Respects system light / dark mode
         }
     }
 }
@@ -90,4 +105,3 @@ struct BiometricsLockView: View {
         .background(HishabColor.background.ignoresSafeArea())
     }
 }
-

@@ -30,3 +30,4 @@ targets:
       - path: Tests/HishabTests
     dependencies:
       - target: Hishab
+

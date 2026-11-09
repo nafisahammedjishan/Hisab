@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hishab (হিসাব) — iOS Simulator Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-indigo: #2E3361;
+      --primary-indigo-light: #444B84;
+      --soft-blue: #3B82F6;
+      --soft-blue-subtle: #EFF6FF;
+      --success-green: #10B981;
+      --success-green-subtle: #ECFDF5;
+      --warning-orange: #F59E0B;
+      --warning-orange-subtle: #FFFBEB;
+      --danger-red: #EF4444;
+      --danger-red-subtle: #FEF2F2;
+
+      /* Light Theme (Default inside phone) */
+      --bg-app: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-surface-elevated: #F1F5F9;
+      --border-subtle: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.05);
+
+      /* Outside desktop container */
+      --desktop-bg: #0B0F19;
+      --desktop-panel: #161F30;
+      --desktop-border: #243048;
+      --desktop-text: #F1F5F9;
+    }
+
+    .dark-mode {
+      --bg-app: #0B0E17;
+      --bg-surface: #141A29;
+      --bg-surface-elevated: #1F273D;
+      --border-subtle: #242E46;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.3);
+      --soft-blue-subtle: #1E293B;
+      --success-green-subtle: #064E3B;
+      --warning-orange-subtle: #78350F;
+      --danger-red-subtle: #7F1D1D;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--desktop-bg);
+      color: var(--desktop-text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Top Control Bar */
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      max-width: 900px;
+      margin-bottom: 20px;
+      background: var(--desktop-panel);
+      padding: 12px 20px;
+      border-radius: 14px;
+      border: 1px solid var(--desktop-border);
+      gap: 12px;
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-badge {
+      background: linear-gradient(135deg, #3B82F6, #2E3361);
+      color: white;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    .control-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      background: #1E293B;
+      color: #E2E8F0;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .ctrl-btn:hover {
+      background: #334155;
+      color: #FFFFFF;
+      border-color: #475569;
+    }
+
+    .ctrl-btn.active {
+      background: var(--soft-blue);
+      border-color: var(--soft-blue);
+      color: white;
+    }
+
+    /* Simulator Chassis (iPhone 16 Pro Frame) */
+    .simulator-container {
+      position: relative;
+      width: 395px;
+      height: 844px;
+      background: #000;
+      border-radius: 54px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8),
+                  0 0 0 12px #262930,
+                  0 0 0 14px #181A20,
+                  inset 0 0 0 2px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Dynamic Island & Notch */
+    .dynamic-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 34px;
+      background: #000000;
+      border-radius: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .camera-lens {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0d131f;
+      border: 1px solid #1a2333;
+    }
+
+    .face-sensor {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #0a0e17;
+    }
+
+    /* iOS Status Bar */
+    .ios-status-bar {
+      height: 50px;
+      padding: 14px 26px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      z-index: 999;
+      background: var(--bg-app);
+    }
+
+    .status-icons {
+      display: flex;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    /* App Viewport */
+    .app-screen {
+      flex: 1;
+      background: var(--bg-app);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .scroll-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 18px 90px;
+      scroll-behavior: smooth;
+    }
+
+    .scroll-content::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Tab Bar */
+    .ios-tab-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 78px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding-bottom: 16px;
+      z-index: 800;
+    }
+
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s;
+      flex: 1;
+    }
+
+    .tab-item.active {
+      color: var(--primary-indigo);
+    }
+    .dark-mode .tab-item.active {
+      color: var(--soft-blue);
+    }
+
+    .tab-icon {
+      font-size: 20px;
+    }
+
+    /* Home Indicator */
+    .home-indicator {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 135px;
+      height: 5px;
+      background: var(--text-primary);
+      opacity: 0.3;
+      border-radius: 4px;
+      z-index: 1001;
+      pointer-events: none;
+    }
+
+    /* UI Cards & Components */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .card:active {
+      transform: scale(0.995);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .badge-safe {
+      background: var(--success-green-subtle);
+      color: var(--success-green);
+    }
+
+    .badge-warning {
+      background: var(--warning-orange-subtle);
+      color: var(--warning-orange);
+    }
+
+    .badge-danger {
+      background: var(--danger-red-subtle);
+      color: var(--danger-red);
+    }
+
+    .badge-info {
+      background: var(--soft-blue-subtle);
+      color: var(--soft-blue);
+    }
+
+    .currency-hero {
+      font-family: 'JetBrains Mono', 'Plus Jakarta Sans', sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--text-primary);
+      margin: 8px 0 4px;
+    }
+
+    .currency-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+    }
+
+    /* Quick Amount Buttons */
+    .quick-chips-wrapper {
+      margin: 14px 0 18px;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+    }
+
+    .chips-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .chip-btn:hover {
+      background: var(--bg-surface-elevated);
+      border-color: var(--primary-indigo);
+    }
+
+    .chip-btn:active {
+      transform: scale(0.93);
+      background: var(--primary-indigo);
+      color: white;
+    }
+
+    /* Wallet Overview Scroll */
+    .wallets-scroll {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .wallets-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wallet-card {
+      min-width: 135px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px 14px;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wallet-pill {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    .wallet-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    .wallet-amount {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Transaction Item */
+    .txn-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .txn-item:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .txn-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      color: white;
+    }
+
+    .txn-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .txn-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .txn-sub {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .txn-amount {
+      font-size: 15px;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      text-align: right;
+    }
+
+    .txn-amount.expense {
+      color: var(--danger-red);
+    }
+
+    .txn-amount.income {
+      color: var(--success-green);
+    }
+
+    /* Action Modal Sheet */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(6px);
+      z-index: 900;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .modal-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--bg-surface);
+      border-radius: 28px 28px 0 0;
+      padding: 20px 20px 30px;
+      z-index: 901;
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+      max-height: 85%;
+      overflow-y: auto;
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      background: var(--border-subtle);
+      border-radius: 4px;
+      margin: 0 auto 16px;
+    }
+
+    .modal-active .modal-backdrop {
+      display: block;
+      opacity: 1;
+    }
+
+    .modal-active .modal-sheet {
+      transform: translateY(0);
+    }
+
+    /* Form Inputs inside Modal */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .form-input:focus, .form-select:focus {
+      border-color: var(--primary-indigo);
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--primary-indigo);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(46, 51, 97, 0.3);
+      transition: transform 0.15s;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    /* Floating Action Button (Quick Add) */
+    .fab-add {
+      position: absolute;
+      right: 20px;
+      bottom: 95px;
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, #3B82F6, #2E3361);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 26px;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.4);
+      cursor: pointer;
+      z-index: 700;
+      border: none;
+      transition: transform 0.2s;
+    }
+
+    .fab-add:hover {
+      transform: scale(1.05);
+    }
+
+    .fab-add:active {
+      transform: scale(0.92);
+    }
+
+    /* Screen Views toggle */
+    .view-screen {
+      display: none;
+    }
+    .view-screen.active {
+      display: block;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--bg-surface-elevated);
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary-indigo);
+      border-radius: 4px;
+      transition: width 0.3s;
+    }
+
+    /* Toast Notification inside Simulator */
+    .sim-toast {
+      position: absolute;
+      top: 60px;
+      left: 20px;
+      right: 20px;
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 1050;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transform: translateY(-80px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .sim-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Desktop Top Control Bar -->
+  <div class="top-controls">
+    <div class="app-brand">
+      <span class="app-badge">iOS SIMULATOR</span>
+      <div>
+        <div class="brand-title">Hishab (হিসাব) — Native iOS Experience</div>
+        <div class="brand-subtitle">Smart Student Expense Tracker • BDT (৳) Precision Engine</div>
+      </div>
+    </div>
+    <div class="control-actions">
+      <button class="ctrl-btn" id="langToggleBtn" onclick="toggleLanguage()">
+        🌐 <span id="langBtnText">বাংলায় দেখুন</span>
+      </button>
+      <button class="ctrl-btn" id="themeToggleBtn" onclick="toggleTheme()">
+        🌙 Dark Mode
+      </button>
+      <button class="ctrl-btn" onclick="toggleSurvivalMode()">
+        🔥 <span id="survivalBtnText">Survival Mode</span>
+      </button>
+      <button class="ctrl-btn" onclick="resetDemoData()">
+        🔄 Reset Data
+      </button>
+    </div>
+  </div>
+
+  <!-- iPhone Chassis -->
+  <div class="simulator-container" id="phoneContainer">
+    
+    <!-- Dynamic Island -->
+    <div class="dynamic-island">
+      <div class="camera-lens"></div>
+      <div class="face-sensor"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="sim-toast" id="simToast">
+      <span>🔔</span> <span id="toastMsg">Transaction recorded successfully</span>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="ios-status-bar">
+      <span id="currentTime">09:41</span>
+      <div class="status-icons">
+        <span>5G</span>
+        <span>􀙇</span>
+        <span>􀛨</span>
+      </div>
+    </div>
+
+    <!-- App Screen Viewport -->
+    <div class="app-screen">
+      
+      <!-- 1. HOME TAB -->
+      <div class="view-screen active" id="tabHome">
+        <div class="scroll-content">
+          
+          <!-- Greeting Header -->
+          <div style="margin-bottom: 14px;">
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-muted);" id="dateLabel">Tuesday, 10 Nov</div>
+            <div style="font-size: 24px; font-weight: 800; color: var(--text-primary);" id="welcomeLabel">Hey Nafis 👋</div>
+            <div style="font-size: 13px; font-weight: 500; color: var(--text-secondary);" id="uniLabel">Dhaka University • Green View Mess</div>
+          </div>
+
+          <!-- FEATURE 1: Daily Safe-to-Spend Advisor Card -->
+          <div class="card" id="safeSpendCard" style="border-width: 1.5px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="badge badge-safe" id="safeBadge">SAFE TO SPEND</span>
+              <span style="font-size: 11px; font-weight: 600; color: var(--text-secondary);" id="cycleRemainingDays">10 days left</span>
+            </div>
+
+            <div class="currency-hero" id="safeDailyAmount">৳350</div>
+            
+            <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.4;" id="safeSpendExplanation">
+              You can safely spend this amount today without depleting your monthly allowance before the next cycle.
+            </div>
+
+            <div style="margin: 12px 0 10px; height: 1px; background: var(--border-subtle);"></div>
+
+            <!-- Today's breakdown -->
+            <div style="display: flex; justify-content: space-between; text-align: left;">
+              <div>
+                <div style="font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Today's Spent</div>
+                <div class="currency-mono" style="font-size: 15px; font-weight: 800; color: var(--text-primary);" id="todaySpentVal">৳0</div>
+              </div>
+              <div>
+                <div style="font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Safe Remaining</div>
+                <div class="currency-mono" style="font-size: 15px; font-weight: 800; color: var(--success-green);" id="todaySafeRemainingVal">৳350</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase;">Total In Wallets</div>
+                <div class="currency-mono" style="font-size: 15px; font-weight: 800; color: var(--text-primary);" id="totalBalanceVal">৳4,800</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Second Quick Expense Entry Chips -->
+          <div class="quick-chips-wrapper">
+            <div class="section-label">
+              <span id="quickSpendLabel">Quick Expense (3-sec log)</span>
+              <span style="font-size: 11px; color: var(--soft-blue); font-weight: 600;">One-Tap Log</span>
+            </div>
+            <div class="chips-scroll">
+              <button class="chip-btn" onclick="quickLogExpense(10, 'Tea & Coffee (টংয়ের চা)', 'Food')">৳10 Tea</button>
+              <button class="chip-btn" onclick="quickLogExpense(20, 'Rickshaw Fare', 'Transportation')">৳20 Rickshaw</button>
+              <button class="chip-btn" onclick="quickLogExpense(50, 'Afternoon Snacks', 'Food')">৳50 Snacks</button>
+              <button class="chip-btn" onclick="quickLogExpense(100, 'Mess Lunch', 'Food')">৳100 Lunch</button>
+              <button class="chip-btn" onclick="quickLogExpense(200, 'Stationery / Print', 'Education')">৳200 Print</button>
+              <button class="chip-btn" onclick="quickLogExpense(500, 'Groceries / Bazaar', 'Food')">৳500 Bazaar</button>
+            </div>
+          </div>
+
+          <!-- FEATURE 4: Multi-Wallet Overview -->
+          <div class="section-label">
+            <span id="walletsLabel">My Wallets & Accounts</span>
+            <span style="font-size: 11px; color: var(--soft-blue); cursor: pointer;" onclick="openTransferModal()">+ Internal Transfer</span>
+          </div>
+          <div class="wallets-scroll">
+            <div class="wallet-card">
+              <div class="wallet-title"><span class="wallet-pill" style="background: #10B981;"></span>Cash</div>
+              <div class="wallet-amount" id="walletCashVal">৳800</div>
+            </div>
+            <div class="wallet-card">
+              <div class="wallet-title"><span class="wallet-pill" style="background: #E2136E;"></span>bKash</div>
+              <div class="wallet-amount" id="walletBkashVal">৳1,500</div>
+            </div>
+            <div class="wallet-card">
+              <div class="wallet-title"><span class="wallet-pill" style="background: #F7941D;"></span>Nagad</div>
+              <div class="wallet-amount" id="walletNagadVal">৳500</div>
+            </div>
+            <div class="wallet-card">
+              <div class="wallet-title"><span class="wallet-pill" style="background: #2563EB;"></span>Bank</div>
+              <div class="wallet-amount" id="walletBankVal">৳2,000</div>
+            </div>
+          </div>
+
+          <!-- FEATURE 3: Allowance Countdown Card -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">⏳ Allowance Countdown</span>
+              <span class="badge badge-info" id="allowanceDaysBadge">8 Days to 20 Nov</span>
+            </div>
+            <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 10px;">
+              Expected from home: <strong style="color: var(--success-green);" id="expectedAmtVal">৳8,000</strong>
+            </div>
+
+            <!-- Survival Mode Alert (if active) -->
+            <div id="survivalBanner" style="display: none; padding: 10px 12px; background: var(--warning-orange-subtle); border-radius: 10px; margin-bottom: 10px;">
+              <div style="font-size: 11px; font-weight: 800; color: var(--warning-orange);">⚠️ FINANCIAL SURVIVAL MODE ACTIVE</div>
+              <div style="font-size: 11px; color: var(--text-secondary); margin-top: 2px;">
+                Prioritizing mess food, university bus & medicine only. Outside eating paused.
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; font-size: 12px;">
+              <div>
+                <span style="color: var(--text-muted);">Avg Daily Spend:</span>
+                <strong class="currency-mono" id="avgDailySpendVal"> ৳280</strong>
+              </div>
+              <div>
+                <span style="color: var(--text-muted);">Predicted End Balance:</span>
+                <strong class="currency-mono" style="color: var(--success-green);" id="predictedEndBalVal"> ৳700</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly Budget Progress -->
+          <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);" id="budgetLabel">Monthly Budget Progress</span>
+              <span style="font-size: 12px; font-weight: 800; color: var(--primary-indigo);" id="budgetPercentVal">56%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="budgetProgressFill" style="width: 56%;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-secondary);">
+              <span>Spent: <strong class="currency-mono" id="totalSpentMonthVal">৳4,500</strong></span>
+              <span>Limit: <strong class="currency-mono">৳8,000</strong></span>
+            </div>
+          </div>
+
+          <!-- Recent Transactions Header -->
+          <div class="section-label">
+            <span id="recentLabel">Recent Transactions</span>
+            <span style="font-size: 11px; color: var(--soft-blue); cursor: pointer;" onclick="switchTab(1)">See All</span>
+          </div>
+
+          <!-- Transaction List -->
+          <div class="card" style="padding: 6px 14px;" id="homeTxnList">
+            <!-- Dynamically populated -->
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. TRANSACTIONS TAB -->
+      <div class="view-screen" id="tabTransactions">
+        <div class="scroll-content">
+          <div style="font-size: 22px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;" id="allTxnTitle">All Transactions</div>
+          
+          <input type="text" class="form-input" placeholder="Search by note, category..." id="txnSearchInput" oninput="filterTransactions()" style="margin-bottom: 12px;">
+
+          <div class="chips-scroll" style="margin-bottom: 12px;">
+            <button class="chip-btn" onclick="filterByWallet('ALL')">All Accounts</button>
+            <button class="chip-btn" onclick="filterByWallet('Cash')">Cash</button>
+            <button class="chip-btn" onclick="filterByWallet('bKash')">bKash</button>
+            <button class="chip-btn" onclick="filterByWallet('Nagad')">Nagad</button>
+            <button class="chip-btn" onclick="filterByWallet('Bank')">Bank</button>
+          </div>
+
+          <div class="card" style="padding: 6px 14px;" id="fullTxnList">
+            <!-- Full transaction list -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. MESS & HOSTEL TAB (FEATURE 2) -->
+      <div class="view-screen" id="tabMess">
+        <div class="scroll-content">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div>
+              <div style="font-size: 22px; font-weight: 800; color: var(--text-primary);" id="messHeader">Hostel & Mess Manager</div>
+              <div style="font-size: 12px; color: var(--text-secondary);">Green View Mess • 4 Roommates</div>
+            </div>
+            <button class="ctrl-btn active" onclick="openSplitModal()" style="font-size: 11px;">+ Split Bill</button>
+          </div>
+
+          <!-- Mess Summary Card -->
+          <div class="card" style="background: linear-gradient(135deg, #2E3361, #1E2348); color: white;">
+            <div style="font-size: 12px; opacity: 0.8;">My Mess Balance</div>
+            <div class="currency-hero" style="color: white; margin: 4px 0 8px;">+৳900</div>
+            <div style="font-size: 11px; opacity: 0.9;">Others owe you ৳900 for recent shared bazaar and utilities.</div>
+          </div>
+
+          <!-- Roommate Balances -->
+          <div class="section-label">Roommate Balances</div>
+          <div class="card" style="padding: 8px 14px;" id="roommateList">
+            <!-- Dynamic roommate list -->
+          </div>
+
+          <!-- Shared Mess Expenses History -->
+          <div class="section-label">Mess Shared History</div>
+          <div class="card" style="padding: 8px 14px;" id="messExpensesList">
+            <!-- Dynamic mess expense list -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. ANALYTICS & INSIGHTS TAB (FEATURE 5) -->
+      <div class="view-screen" id="tabAnalytics">
+        <div class="scroll-content">
+          <div style="font-size: 22px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">Student Spending Intelligence</div>
+
+          <!-- Smart Insights Card -->
+          <div class="card" style="border-left: 4px solid var(--soft-blue);">
+            <div style="font-size: 13px; font-weight: 700; color: var(--soft-blue); margin-bottom: 6px;">💡 Actionable Insights</div>
+            <ul style="font-size: 12px; color: var(--text-secondary); line-height: 1.6; padding-left: 16px;">
+              <li>You spent <strong>৳1,200</strong> on snacks this month (18% of your food expenses).</li>
+              <li>Your average daily spending is <strong>৳280</strong>.</li>
+              <li>Transportation spending is <strong>15% lower</strong> compared to last cycle.</li>
+              <li>Outside restaurant treats exceed regular mess lunch by <strong>৳450</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- Category Breakdown -->
+          <div class="section-label">Category Breakdown</div>
+          <div class="card">
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                <span>🍔 Food & Dining (খাবার)</span>
+                <span class="currency-mono">৳2,100 (46%)</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 46%; background: #F59E0B;"></div></div>
+            </div>
+
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                <span>🏠 Accommodation & Mess (মেস)</span>
+                <span class="currency-mono">৳1,500 (33%)</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 33%; background: #4F46E5;"></div></div>
+            </div>
+
+            <div style="margin-bottom: 10px;">
+              <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                <span> Rickshaw & Transport (ভাড়া)</span>
+                <span class="currency-mono">৳500 (11%)</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 11%; background: #06B6D4;"></div></div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
+                <span>📚 Education & Printing</span>
+                <span class="currency-mono">৳400 (9%)</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" style="width: 9%; background: #3B82F6;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. PROFILE TAB -->
+      <div class="view-screen" id="tabProfile">
+        <div class="scroll-content">
+          <div style="font-size: 22px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">Student Profile & Settings</div>
+
+          <div class="card">
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
+              <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--primary-indigo); color: white; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800;">N</div>
+              <div>
+                <div style="font-size: 16px; font-weight: 800; color: var(--text-primary);">Nafis</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">University of Dhaka (DU)</div>
+              </div>
+            </div>
+            <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.6;">
+              Accommodation: <strong>Student Mess</strong><br>
+              Monthly Allowance Target: <strong>৳8,000</strong><br>
+              Cycle Start Day: <strong>1st of month</strong><br>
+              Emergency Reserve: <strong>৳1,000</strong>
+            </div>
+          </div>
+
+          <div class="section-label">Security & Preferences</div>
+          <div class="card" style="padding: 4px 14px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border-subtle);">
+              <span>Face ID Protection</span>
+              <input type="checkbox" checked style="transform: scale(1.2);">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0;">
+              <span>Daily 9:00 PM Logging Reminder</span>
+              <input type="checkbox" checked style="transform: scale(1.2);">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Action Button: Quick Add -->
+      <button class="fab-add" onclick="openExpenseModal()">+</button>
+
+      <!-- Bottom Tab Bar -->
+      <div class="ios-tab-bar">
+        <div class="tab-item active" onclick="switchTab(0)" id="navItem0">
+          <span class="tab-icon">􀎞</span>
+          <span id="tabTitle0">Home</span>
+        </div>
+        <div class="tab-item" onclick="switchTab(1)" id="navItem1">
+          <span class="tab-icon">􀋲</span>
+          <span id="tabTitle1">Transactions</span>
+        </div>
+        <div class="tab-item" onclick="switchTab(2)" id="navItem2">
+          <span class="tab-icon">􀉭</span>
+          <span id="tabTitle2">Mess & Split</span>
+        </div>
+        <div class="tab-item" onclick="switchTab(3)" id="navItem3">
+          <span class="tab-icon">􀙪</span>
+          <span id="tabTitle3">Analytics</span>
+        </div>
+        <div class="tab-item" onclick="switchTab(4)" id="navItem4">
+          <span class="tab-icon">􀉩</span>
+          <span id="tabTitle4">Profile</span>
+        </div>
+      </div>
+
+      <!-- Home Indicator -->
+      <div class="home-indicator"></div>
+
+    </div>
+
+    <!-- ADD EXPENSE MODAL SHEET -->
+    <div class="modal-backdrop" id="modalBackdrop" onclick="closeAllModals()"></div>
+    <div class="modal-sheet" id="expenseSheet">
+      <div class="sheet-handle"></div>
+      <div style="font-size: 18px; font-weight: 800; color: var(--text-primary); margin-bottom: 14px;">Record Expense</div>
+
+      <div class="form-group">
+        <label class="form-label">Amount (৳)</label>
+        <input type="number" class="form-input" id="expAmountInput" placeholder="৳ Amount (e.g. 50)" style="font-size: 22px; font-weight: 800; font-family: 'JetBrains Mono', monospace;">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Title / Note</label>
+        <input type="text" class="form-input" id="expTitleInput" placeholder="e.g. Afternoon Tea, Rickshaw to Campus">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select" id="expCategorySelect">
+          <option value="Food">Food & Dining (খাবার ও নাস্তা)</option>
+          <option value="Transportation">Transportation (রিকশা / বাস)</option>
+          <option value="Accommodation">Accommodation (মেস বিল / সিট ভাড়া)</option>
+          <option value="Education">Education (বই / ফটোকপি)</option>
+          <option value="Personal">Personal & Mobile Recharge</option>
+          <option value="Social">Social & Friends Treat</option>
+          <option value="Other">Other Expenses</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Pay From Account</label>
+        <select class="form-select" id="expAccountSelect">
+          <option value="Cash">Cash (নগদ টাকা)</option>
+          <option value="bKash">bKash (বিকাশ)</option>
+          <option value="Nagad">Nagad (নগদ)</option>
+          <option value="Bank">Bank Account</option>
+        </select>
+      </div>
+
+      <button class="btn-submit" onclick="submitExpense()">Save Expense (3-sec)</button>
+    </div>
+
+    <!-- INTERNAL TRANSFER MODAL SHEET -->
+    <div class="modal-sheet" id="transferSheet">
+      <div class="sheet-handle"></div>
+      <div style="font-size: 18px; font-weight: 800; color: var(--text-primary); margin-bottom: 14px;">Transfer Between Accounts</div>
+      <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">Internal transfers never count as expenses or income in your budget.</p>
+
+      <div class="form-group">
+        <label class="form-label">From Account</label>
+        <select class="form-select" id="trFromSelect">
+          <option value="Bank">Bank Account</option>
+          <option value="bKash">bKash</option>
+          <option value="Cash">Cash</option>
+          <option value="Nagad">Nagad</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">To Account</label>
+        <select class="form-select" id="trToSelect">
+          <option value="bKash">bKash</option>
+          <option value="Cash">Cash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Bank">Bank Account</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Transfer Amount (৳)</label>
+        <input type="number" class="form-input" id="trAmountInput" placeholder="৳ Amount (e.g. 1000)">
+      </div>
+
+      <button class="btn-submit" onclick="submitTransfer()">Transfer Funds</button>
+    </div>
+
+    <!-- MESS SPLIT MODAL SHEET -->
+    <div class="modal-sheet" id="splitSheet">
+      <div class="sheet-handle"></div>
+      <div style="font-size: 18px; font-weight: 800; color: var(--text-primary); margin-bottom: 14px;">Split Mess Expense</div>
+
+      <div class="form-group">
+        <label class="form-label">Expense Title</label>
+        <input type="text" class="form-input" id="splitTitleInput" placeholder="e.g. Weekly Mess Bazaar, Wi-Fi Bill">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Total Amount (৳)</label>
+        <input type="number" class="form-input" id="splitAmountInput" placeholder="৳ 1200">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Paid By</label>
+        <select class="form-select" id="splitPayerSelect">
+          <option value="Me">Me (Nafis)</option>
+          <option value="Tanvir">Tanvir</option>
+          <option value="Sakib">Sakib</option>
+          <option value="Rahim">Rahim</option>
+        </select>
+      </div>
+
+      <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 12px;">Will be split equally among 4 roommates (৳300 each). Your personal share only will be recorded in personal analytics.</p>
+
+      <button class="btn-submit" onclick="submitMessSplit()">Record & Split</button>
+    </div>
+
+  </div>
+
+  <script>
+    // State
+    const state = {
+      isBangla: false,
+      isDark: false,
+      isSurvivalMode: false,
+      monthlyAllowance: 8000,
+      emergencyReserve: 1000,
+      unpaidBills: 0,
+      daysRemainingInCycle: 10,
+      todaySpent: 0,
+      wallets: {
+        Cash: 800,
+        bKash: 1500,
+        Nagad: 500,
+        Bank: 2000
+      },
+      transactions: [
+        { id: 1, title: 'Tong-er Cha & Biscuit', category: 'Food', account: 'Cash', amount: 25, type: 'expense', date: 'Today' },
+        { id: 2, title: 'Rickshaw to Campus', category: 'Transportation', account: 'Cash', amount: 40, type: 'expense', date: 'Today' },
+        { id: 3, title: 'Mess Lunch (মিল)', category: 'Food', account: 'bKash', amount: 110, type: 'expense', date: 'Yesterday' },
+        { id: 4, title: 'Tuition Payment Received', category: 'Income', account: 'Bank', amount: 3000, type: 'income', date: '8 Nov' },
+        { id: 5, title: 'Photocopy & Assignment Print', category: 'Education', account: 'Cash', amount: 80, type: 'expense', date: '7 Nov' }
+      ],
+      roommates: [
+        { id: 1, name: 'Tanvir', room: 'Room 3B', balance: -300 }, // owes me 300
+        { id: 2, name: 'Sakib', room: 'Room 3B', balance: -300 },  // owes me 300
+        { id: 3, name: 'Rahim', room: 'Room 3A', balance: -300 }   // owes me 300
+      ],
+      messExpenses: [
+        { id: 101, title: 'Weekly Bazaar (সদাই)', total: 1200, payer: 'Me (Nafis)', date: '9 Nov' }
+      ]
+    };
+
+    // Helper: Format BDT
+    function formatBDT(num) {
+      const formatted = '৳' + Math.round(num).toLocaleString('en-US');
+      if (!state.isBangla) return formatted;
+      const bnMap = { '0':'০', '1':'১', '2':'২', '3':'৩', '4':'৪', '5':'৫', '6':'৬', '7':'৭', '8':'৮', '9':'৯' };
+      return formatted.replace(/[0-9]/g, m => bnMap[m] || m);
+    }
+
+    // Live Calculation: Safe-to-Spend
+    function recalculateDashboard() {
+      const totalBalance = Object.values(state.wallets).reduce((a, b) => a + b, 0);
+      
+      // Feature 1 Formula: Daily Safe-to-Spend = (Available Balance - Emergency Reserve - Unpaid Bills) / Days Remaining
+      const netAvailable = Math.max(0, totalBalance - state.emergencyReserve - state.unpaidBills);
+      const safeDaily = state.daysRemainingInCycle > 0 
+        ? Math.round(netAvailable / state.daysRemainingInCycle) 
+        : 0;
+
+      const safeRemainingToday = Math.max(0, safeDaily - state.todaySpent);
+      const isOver = state.todaySpent > safeDaily;
+
+      // Update UI elements
+      document.getElementById('safeDailyAmount').innerText = formatBDT(safeDaily);
+      document.getElementById('todaySpentVal').innerText = formatBDT(state.todaySpent);
+      document.getElementById('todaySafeRemainingVal').innerText = formatBDT(safeRemainingToday);
+      document.getElementById('totalBalanceVal').innerText = formatBDT(totalBalance);
+
+      // Card Warning styling
+      const safeCard = document.getElementById('safeSpendCard');
+      const safeBadge = document.getElementById('safeBadge');
+      const safeExplanation = document.getElementById('safeSpendExplanation');
+
+      if (state.isSurvivalMode) {
+        safeBadge.className = 'badge badge-danger';
+        safeBadge.innerText = state.isBangla ? 'সারভাইভাল মোড' : 'SURVIVAL MODE ACTIVE';
+        safeExplanation.innerText = state.isBangla 
+          ? 'টাকা খুব কম! শুধু মেসের খাবার ও জরুরি খরচ চালু রাখুন।' 
+          : 'Low balance! Prioritize essential meals, hostel rent, and bus fares.';
+        safeCard.style.borderColor = 'var(--danger-red)';
+      } else if (isOver) {
+        const diff = state.todaySpent - safeDaily;
+        safeBadge.className = 'badge badge-warning';
+        safeBadge.innerText = state.isBangla ? 'আজকের সীমা অতিক্রম' : 'OVER DAILY TARGET';
+        safeExplanation.innerText = state.isBangla
+          ? `আজ নির্ধারিত সীমার চেয়ে ${formatBDT(diff)} বেশি খরচ হয়েছে। বাকি দিনের হিসাব সমন্বয় করা হয়েছে।`
+          : `Exceeded today's target by ${formatBDT(diff)}. Remaining days adjusted.`;
+        safeCard.style.borderColor = 'var(--warning-orange)';
+      } else {
+        safeBadge.className = 'badge badge-safe';
+        safeBadge.innerText = state.isBangla ? 'নিরাপদ খরচ সীমা' : 'SAFE TO SPEND TODAY';
+        safeExplanation.innerText = state.isBangla
+          ? 'পরবর্তী হাতখরচ পাওয়ার আগ পর্যন্ত আজ এই পরিমাণ টাকা নিশ্চিন্তে খরচ করতে পারেন।'
+          : 'You can safely spend this amount today without depleting your monthly allowance.';
+        safeCard.style.borderColor = 'var(--border-subtle)';
+      }
+
+      // Wallets
+      document.getElementById('walletCashVal').innerText = formatBDT(state.wallets.Cash);
+      document.getElementById('walletBkashVal').innerText = formatBDT(state.wallets.bKash);
+      document.getElementById('walletNagadVal').innerText = formatBDT(state.wallets.Nagad);
+      document.getElementById('walletBankVal').innerText = formatBDT(state.wallets.Bank);
+
+      renderTransactions();
+      renderMess();
+    }
+
+    // Render Recent & Full Transaction Lists
+    function renderTransactions() {
+      const homeList = document.getElementById('homeTxnList');
+      const fullList = document.getElementById('fullTxnList');
+      
+      const getCategoryIcon = (cat) => {
+        switch(cat) {
+          case 'Food': return { icon: '🍔', bg: '#F59E0B' };
+          case 'Transportation': return { icon: '🚲', bg: '#06B6D4' };
+          case 'Accommodation': return { icon: '🏠', bg: '#4F46E5' };
+          case 'Education': return { icon: '📚', bg: '#3B82F6' };
+          case 'Income': return { icon: '💰', bg: '#10B981' };
+          default: return { icon: '💳', bg: '#6B7280' };
+        }
+      };
+
+      const html = state.transactions.slice(0, 5).map(t => {
+        const cat = getCategoryIcon(t.category);
+        const sign = t.type === 'expense' ? '-' : '+';
+        const cls = t.type;
+        return `
+          <div class="txn-item">
+            <div class="txn-icon" style="background: ${cat.bg};">${cat.icon}</div>
+            <div class="txn-details">
+              <div class="txn-title">${t.title}</div>
+              <div class="txn-sub">${t.account} • ${t.date}</div>
+            </div>
+            <div class="txn-amount ${cls}">${sign}${formatBDT(t.amount)}</div>
+          </div>
+        `;
+      }).join('');
+
+      homeList.innerHTML = html;
+      fullList.innerHTML = state.transactions.map(t => {
+        const cat = getCategoryIcon(t.category);
+        const sign = t.type === 'expense' ? '-' : '+';
+        return `
+          <div class="txn-item">
+            <div class="txn-icon" style="background: ${cat.bg};">${cat.icon}</div>
+            <div class="txn-details">
+              <div class="txn-title">${t.title}</div>
+              <div class="txn-sub">${t.account} • ${t.date} • ${t.category}</div>
+            </div>
+            <div class="txn-amount ${t.type}">${sign}${formatBDT(t.amount)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Render Mess & Roommates
+    function renderMess() {
+      const rmList = document.getElementById('roommateList');
+      rmList.innerHTML = state.roommates.map(r => `
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-subtle);">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 34px; height: 34px; border-radius: 50%; background: var(--soft-blue); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px;">${r.name[0]}</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${r.name}</div>
+              <div style="font-size: 11px; color: var(--text-muted);">${r.room}</div>
+            </div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-size: 13px; font-weight: 800; color: ${r.balance < 0 ? 'var(--success-green)' : 'var(--danger-red)'}; font-family: 'JetBrains Mono', monospace;">
+              ${r.balance < 0 ? 'Owes you ' + formatBDT(Math.abs(r.balance)) : 'Settled'}
+            </div>
+            <button class="ctrl-btn" style="padding: 2px 8px; font-size: 10px; margin-top: 4px;" onclick="settleRoommate(${r.id})">Mark Settled</button>
+          </div>
+        </div>
+      `).join('');
+
+      const expList = document.getElementById('messExpensesList');
+      expList.innerHTML = state.messExpenses.map(e => `
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-subtle);">
+          <div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${e.title}</div>
+            <div style="font-size: 11px; color: var(--text-muted);">Paid by ${e.payer} • ${e.date}</div>
+          </div>
+          <div style="font-size: 14px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--text-primary);">${formatBDT(e.total)}</div>
+        </div>
+      `).join('');
+    }
+
+    // 3-Second Quick Expense Entry
+    function quickLogExpense(amount, title, category) {
+      if (state.wallets.Cash >= amount) {
+        state.wallets.Cash -= amount;
+        var account = 'Cash';
+      } else if (state.wallets.bKash >= amount) {
+        state.wallets.bKash -= amount;
+        var account = 'bKash';
+      } else {
+        showToast('Insufficient wallet balance!');
+        return;
+      }
+
+      state.todaySpent += amount;
+      state.transactions.unshift({
+        id: Date.now(),
+        title: title,
+        category: category,
+        account: account,
+        amount: amount,
+        type: 'expense',
+        date: 'Just now'
+      });
+
+      showToast(`Logged ${formatBDT(amount)} from ${account}`);
+      recalculateDashboard();
+    }
+
+    // Manual Expense Modal
+    function openExpenseModal() {
+      document.body.classList.add('modal-active');
+      document.getElementById('expenseSheet').style.display = 'block';
+    }
+
+    function submitExpense() {
+      const amt = parseFloat(document.getElementById('expAmountInput').value);
+      const title = document.getElementById('expTitleInput').value || 'Expense';
+      const cat = document.getElementById('expCategorySelect').value;
+      const acc = document.getElementById('expAccountSelect').value;
+
+      if (!amt || amt <= 0) {
+        alert('Please enter a valid amount');
+        return;
+      }
+
+      if (state.wallets[acc] < amt) {
+        alert(`Insufficient balance in ${acc}`);
+        return;
+      }
+
+      state.wallets[acc] -= amt;
+      state.todaySpent += amt;
+      state.transactions.unshift({
+        id: Date.now(),
+        title: title,
+        category: cat,
+        account: acc,
+        amount: amt,
+        type: 'expense',
+        date: 'Today'
+      });
+
+      closeAllModals();
+      showToast(`Added ${formatBDT(amt)} to ${cat}`);
+      recalculateDashboard();
+      document.getElementById('expAmountInput').value = '';
+      document.getElementById('expTitleInput').value = '';
+    }
+
+    // Internal Transfer Modal
+    function openTransferModal() {
+      document.body.classList.add('modal-active');
+      document.getElementById('transferSheet').style.display = 'block';
+    }
+
+    function submitTransfer() {
+      const from = document.getElementById('trFromSelect').value;
+      const to = document.getElementById('trToSelect').value;
+      const amt = parseFloat(document.getElementById('trAmountInput').value);
+
+      if (!amt || amt <= 0 || from === to) {
+        alert('Invalid transfer amount or same account');
+        return;
+      }
+
+      if (state.wallets[from] < amt) {
+        alert(`Insufficient balance in ${from}`);
+        return;
+      }
+
+      state.wallets[from] -= amt;
+      state.wallets[to] += amt;
+
+      closeAllModals();
+      showToast(`Transferred ${formatBDT(amt)} from ${from} to ${to}`);
+      recalculateDashboard();
+    }
+
+    // Mess Split Modal
+    function openSplitModal() {
+      document.body.classList.add('modal-active');
+      document.getElementById('splitSheet').style.display = 'block';
+    }
+
+    function submitMessSplit() {
+      const title = document.getElementById('splitTitleInput').value || 'Mess Bill';
+      const amt = parseFloat(document.getElementById('splitAmountInput').value);
+      const payer = document.getElementById('splitPayerSelect').value;
+
+      if (!amt || amt <= 0) return;
+
+      const perPerson = amt / 4;
+
+      if (payer === 'Me') {
+        // I paid full amount from Cash, others owe me their share
+        if (state.wallets.Cash >= amt) {
+          state.wallets.Cash -= amt;
+        } else {
+          state.wallets.bKash -= amt;
+        }
+
+        // Only MY share counts as personal expense (prevent double counting)
+        state.todaySpent += perPerson;
+        state.transactions.unshift({
+          id: Date.now(),
+          title: `Mess Bazaar (My 25% share)`,
+          category: 'Accommodation',
+          account: 'Cash',
+          amount: perPerson,
+          type: 'expense',
+          date: 'Today'
+        });
+
+        // Each roommate owes me perPerson
+        state.roommates.forEach(r => r.balance -= perPerson);
+      }
+
+      state.messExpenses.unshift({
+        id: Date.now(),
+        title: title,
+        total: amt,
+        payer: payer === 'Me' ? 'Me (Nafis)' : payer,
+        date: 'Today'
+      });
+
+      closeAllModals();
+      showToast(`Mess bill ${formatBDT(amt)} split equally`);
+      recalculateDashboard();
+    }
+
+    function settleRoommate(id) {
+      const rm = state.roommates.find(r => r.id === id);
+      if (rm) {
+        const owed = Math.abs(rm.balance);
+        state.wallets.Cash += owed; // Settled in cash
+        rm.balance = 0;
+        showToast(`${rm.name} paid ${formatBDT(owed)} in cash`);
+        recalculateDashboard();
+      }
+    }
+
+    function closeAllModals() {
+      document.body.classList.remove('modal-active');
+      document.getElementById('expenseSheet').style.display = 'none';
+      document.getElementById('transferSheet').style.display = 'none';
+      document.getElementById('splitSheet').style.display = 'none';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('simToast');
+      document.getElementById('toastMsg').innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    }
+
+    // Navigation Tab Switching
+    function switchTab(index) {
+      document.querySelectorAll('.view-screen').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+      document.querySelectorAll('.tab-item').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+    }
+
+    // Controls: Language Toggle
+    function toggleLanguage() {
+      state.isBangla = !state.isBangla;
+      document.getElementById('langBtnText').innerText = state.isBangla ? 'English' : 'বাংলায় দেখুন';
+      document.getElementById('welcomeLabel').innerText = state.isBangla ? 'স্বাগতম নাফিস 👋' : 'Hey Nafis 👋';
+      document.getElementById('uniLabel').innerText = state.isBangla ? 'ঢাকা বিশ্ববিদ্যালয় • গ্রিন ভিউ মেস' : 'Dhaka University • Green View Mess';
+      document.getElementById('quickSpendLabel').innerText = state.isBangla ? 'দ্রুত খরচ (৩ সেকেন্ড)' : 'Quick Expense (3-sec log)';
+      document.getElementById('walletsLabel').innerText = state.isBangla ? 'আমার ওয়ালেট ও অ্যাকাউন্ট' : 'My Wallets & Accounts';
+      recalculateDashboard();
+    }
+
+    // Controls: Dark Mode Toggle
+    function toggleTheme() {
+      state.isDark = !state.isDark;
+      document.getElementById('phoneContainer').classList.toggle('dark-mode', state.isDark);
+      document.getElementById('themeToggleBtn').innerText = state.isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+    }
+
+    // Controls: Financial Survival Mode Toggle
+    function toggleSurvivalMode() {
+      state.isSurvivalMode = !state.isSurvivalMode;
+      document.getElementById('survivalBanner').style.display = state.isSurvivalMode ? 'block' : 'none';
+      document.getElementById('survivalBtnText').innerText = state.isSurvivalMode ? 'Deactivate Survival' : 'Survival Mode';
+      recalculateDashboard();
+      showToast(state.isSurvivalMode ? 'Survival mode activated' : 'Standard budget mode');
+    }
+
+    // Controls: Reset Demo Data
+    function resetDemoData() {
+      state.todaySpent = 0;
+      state.wallets = { Cash: 800, bKash: 1500, Nagad: 500, Bank: 2000 };
+      state.isSurvivalMode = false;
+      document.getElementById('survivalBanner').style.display = 'none';
+      recalculateDashboard();
+      showToast('Sample data reset to default');
+    }
+
+    // Init Clock & App
+    function updateClock() {
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('currentTime').innerText = `${hrs}:${mins}`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+    recalculateDashboard();
+  </script>
+</body>
+</html>
