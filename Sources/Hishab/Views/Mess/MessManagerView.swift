@@ -82,6 +82,39 @@ public struct MessManagerView: View {
                         .buttonStyle(.plain)
                     }
 
+                    // Mess Meal Rate & Dining Navigation Banner
+                    NavigationLink(destination: MessMealTrackerView()) {
+                        HStack(spacing: HishabSpacing.md) {
+                            ZStack {
+                                Circle()
+                                    .fill(HishabColor.accentAmber.opacity(0.15))
+                                    .frame(width: 44, height: 44)
+                                Image(systemName: "fork.knife")
+                                    .font(.headline)
+                                    .foregroundColor(HishabColor.accentAmber)
+                            }
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(useBangla ? "মেস মিল রেট ও ডাইনিং কাউন্টার" : "Mess Meal Rate & Dining Counter")
+                                    .font(HishabFont.subheadline)
+                                    .fontWeight(.bold)
+                                    .foregroundColor(HishabColor.textPrimary)
+                                Text(useBangla ? "দৈনিক মিল গণনা, বাজার খরচ ও মিল রেট হিসাব" : "Daily meal tracking, bazaar costs & sheet")
+                                    .font(HishabFont.caption)
+                                    .foregroundColor(HishabColor.textSecondary)
+                            }
+
+                            Spacer()
+
+                            Image(systemName: "chevron.right")
+                                .font(HishabFont.footnote)
+                                .foregroundColor(HishabColor.textMuted)
+                        }
+                        .padding(HishabSpacing.md)
+                        .hishabCard()
+                    }
+                    .buttonStyle(.plain)
+
                     // Roommates Balance Ledger
                     VStack(alignment: .leading, spacing: HishabSpacing.sm) {
                         Text(useBangla ? "রুমমেটদের দেনা-পাওনা" : "Roommate Balances")
