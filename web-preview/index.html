@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Hishab">
+  <meta name="theme-color" content="#2E3361">
   <title>Hishab (হিসাব) — iOS Simulator Preview</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -691,6 +695,42 @@
     .sim-toast.show {
       transform: translateY(0);
       opacity: 1;
+    }
+
+    /* Edge-to-Edge Native Experience on Real iPhone Screen */
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        background: var(--bg-app);
+      }
+      .top-controls {
+        display: none !important;
+      }
+      .simulator-container {
+        width: 100vw;
+        height: 100vh;
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+      }
+      .dynamic-island {
+        display: none !important;
+      }
+      .ios-status-bar {
+        padding-top: max(env(safe-area-inset-top), 14px);
+        background: var(--bg-surface);
+      }
+      .ios-tab-bar {
+        padding-bottom: max(env(safe-area-inset-bottom), 16px);
+      }
+      .scroll-content {
+        padding-bottom: 110px;
+      }
+      .home-indicator {
+        display: none;
+      }
     }
   </style>
 </head>

@@ -94,3 +94,4 @@ public final class LoanRepayment {
         self.createdAt = createdAt
     }
 }
+

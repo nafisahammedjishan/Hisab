@@ -54,3 +54,4 @@ final class LoanManagementTests: XCTestCase {
         XCTAssertEqual(cashBalance, 1000)
     }
 }
+

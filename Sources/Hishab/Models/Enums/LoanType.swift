@@ -33,3 +33,4 @@ public enum LoanType: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 }
+

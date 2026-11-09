@@ -273,3 +273,4 @@ public struct LoanManagerView: View {
         .hishabCard()
     }
 }
+

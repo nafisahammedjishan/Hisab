@@ -21,7 +21,8 @@ public struct SampleData {
             AllowanceSchedule.self,
             NotificationPreference.self,
             StudentLoan.self,
-            LoanRepayment.self
+            LoanRepayment.self,
+            MessMealRecord.self
         ])
         
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
