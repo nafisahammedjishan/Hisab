@@ -80,13 +80,40 @@ public struct MainTabView: View {
             AddExpenseView(initialAmount: amount)
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
+
         case .addIncome:
             AddIncomeView()
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
-        case .addIncome, .addTransfer, .addSharedExpense, .roommateManager, .editProfile:
+
+        case .addTransfer:
+            InternalTransferView()
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+
+        case .addSharedExpense:
+            AddSharedExpenseView()
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+
+        case .messManager:
+            MessManagerView()
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+
+        case .walletsManager:
+            WalletsView()
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+
+        case .roommateManager:
+            RoommateManagerView()
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
+
+        case .editProfile:
             VStack(spacing: HishabSpacing.lg) {
-                Text("Action Sheet")
+                Text("Edit Profile")
                     .font(HishabFont.title3)
                 HishabButton("Dismiss") {
                     router.dismissSheet()
@@ -99,21 +126,6 @@ public struct MainTabView: View {
 }
 
 // MARK: - Placeholder views for subsequent phases
-struct BudgetPlaceholderView: View {
-    var body: some View {
-        VStack(spacing: 8) {
-            Text("Budget & Mess Module")
-                .font(HishabFont.headline)
-            Text("Ready for Phase 3 & 4")
-                .font(HishabFont.footnote)
-                .foregroundColor(HishabColor.textSecondary)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(HishabColor.background.ignoresSafeArea())
-        .navigationTitle("Budget")
-    }
-}
-
 struct AnalyticsPlaceholderView: View {
     var body: some View {
         VStack(spacing: 8) {

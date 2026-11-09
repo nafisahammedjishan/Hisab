@@ -46,6 +46,8 @@ public enum ActiveSheet: Identifiable {
     case addIncome
     case addTransfer
     case addSharedExpense
+    case messManager
+    case walletsManager
     case roommateManager
     case editProfile
 
@@ -55,6 +57,8 @@ public enum ActiveSheet: Identifiable {
         case .addIncome: return "addIncome"
         case .addTransfer: return "addTransfer"
         case .addSharedExpense: return "addSharedExpense"
+        case .messManager: return "messManager"
+        case .walletsManager: return "walletsManager"
         case .roommateManager: return "roommateManager"
         case .editProfile: return "editProfile"
         }
@@ -73,8 +77,27 @@ public final class NavigationRouter {
         activeSheet = .addExpense(prefilledAmount: amount)
     }
 
+    public func presentAddIncome() {
+        activeSheet = .addIncome
+    }
+
+    public func presentTransfer() {
+        activeSheet = .addTransfer
+    }
+
+    public func presentSharedExpense() {
+        activeSheet = .addSharedExpense
+    }
+
+    public func presentMessManager() {
+        activeSheet = .messManager
+    }
+
+    public func presentWalletsManager() {
+        activeSheet = .walletsManager
+    }
+
     public func dismissSheet() {
         activeSheet = nil
     }
 }
-

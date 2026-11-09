@@ -95,6 +95,9 @@ public struct DashboardView: View {
                 // 3-Second Quick Expense Entry Chips
                 quickExpenseSection
 
+                // Quick Actions Bar (Income, Mess, Wallets, Transfer)
+                quickActionsBar
+
                 // FEATURE 4: Multi-Wallet Overview
                 walletOverviewSection
 
@@ -195,6 +198,68 @@ public struct DashboardView: View {
 
             QuickAmountBar(useBanglaDigits: useBangla) { amount in
                 router.presentAddExpense(amount: amount)
+            }
+        }
+    }
+
+    private var quickActionsBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: HishabSpacing.sm) {
+                Button(action: { router.presentAddIncome() }) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "plus.circle.fill")
+                            .foregroundColor(HishabColor.successGreen)
+                        Text(useBangla ? "আয় যুক্ত করুন" : "+ Add Income")
+                            .font(HishabFont.caption)
+                            .fontWeight(.semibold)
+                    }
+                    .padding(.horizontal, HishabSpacing.md)
+                    .padding(.vertical, HishabSpacing.sm)
+                    .hishabCard()
+                }
+                .buttonStyle(.plain)
+
+                Button(action: { router.presentMessManager() }) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "person.3.fill")
+                            .foregroundColor(HishabColor.softBlue)
+                        Text(useBangla ? "মেস ও রুমমেট" : "Mess & Hostel")
+                            .font(HishabFont.caption)
+                            .fontWeight(.semibold)
+                    }
+                    .padding(.horizontal, HishabSpacing.md)
+                    .padding(.vertical, HishabSpacing.sm)
+                    .hishabCard()
+                }
+                .buttonStyle(.plain)
+
+                Button(action: { router.presentTransfer() }) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "arrow.left.arrow.right")
+                            .foregroundColor(HishabColor.warningOrange)
+                        Text(useBangla ? "ট্রান্সফার" : "Transfer")
+                            .font(HishabFont.caption)
+                            .fontWeight(.semibold)
+                    }
+                    .padding(.horizontal, HishabSpacing.md)
+                    .padding(.vertical, HishabSpacing.sm)
+                    .hishabCard()
+                }
+                .buttonStyle(.plain)
+
+                Button(action: { router.presentWalletsManager() }) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "wallet.pass.fill")
+                            .foregroundColor(HishabColor.primaryIndigo)
+                        Text(useBangla ? "সব ওয়ালেট" : "All Wallets")
+                            .font(HishabFont.caption)
+                            .fontWeight(.semibold)
+                    }
+                    .padding(.horizontal, HishabSpacing.md)
+                    .padding(.vertical, HishabSpacing.sm)
+                    .hishabCard()
+                }
+                .buttonStyle(.plain)
             }
         }
     }
