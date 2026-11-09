@@ -1610,9 +1610,12 @@
         <!-- VIEW 7: BUDGETS & RECURRING BILLS              -->
         <!-- ============================================== -->
         <section id="viewBudgets" class="page-view" style="display: none;">
-          <div style="margin-bottom: 20px;">
-            <h2 style="font-size: 20px; font-weight: 800;">Monthly Budgets & Recurring Payments</h2>
-            <p style="font-size: 12px; color: var(--text-muted);">Set category-specific spending limits with 50%, 75%, 90%, 100% threshold warnings.</p>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+            <div>
+              <h2 style="font-size: 20px; font-weight: 800;">Monthly Budgets & Recurring Payments</h2>
+              <p style="font-size: 12px; color: var(--text-muted);">Set category-specific spending limits with 50%, 75%, 90%, 100% threshold warnings.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openBudgetModal()">🎯 Configure Monthly Budget</button>
           </div>
 
           <div class="grid-half">
@@ -1692,8 +1695,8 @@
                 <button class="btn btn-outline" onclick="exportTransactionsCSV()">
                   <span>📊</span> Export Transactions to CSV
                 </button>
-                <button class="btn btn-danger btn-sm" style="margin-top: 14px;" onclick="resetDemoData()">
-                  ⚠️ Reset to Sample Student Data
+                <button class="btn btn-danger btn-sm" style="margin-top: 14px;" onclick="resetAllToZero()">
+                  🔄 Reset All Amounts to ৳0 (Clean Slate)
                 </button>
               </div>
             </div>
@@ -2210,60 +2213,40 @@
   <!-- SCRIPT: APPLICATION LOGIC & STATE ENGINE       -->
   <!-- ============================================== -->
   <script>
-    // Initial State Structure
+    // Initial State Structure - Zero State for Clean Manual Entry
     const defaultState = {
       isBangla: false,
       isDark: false,
       isSimulatorMode: false,
       isSurvivalMode: false,
       studentName: 'Nafis Iqbal',
-      university: 'University of Dhaka (DU)',
-      messName: 'Green View Mess (রুম ৩বি)',
-      monthlyAllowance: 8000,
-      emergencyReserve: 1000,
+      university: 'University of Dhaka',
+      messName: 'Hostel / Mess',
+      monthlyAllowance: 0,
+      emergencyReserve: 0,
       unpaidBills: 0,
-      daysRemainingInCycle: 10,
-      todaySpent: 65,
+      daysRemainingInCycle: 30,
+      todaySpent: 0,
       wallets: {
-        Cash: 800,
-        bKash: 1500,
-        Nagad: 500,
+        Cash: 0,
+        bKash: 0,
+        Nagad: 0,
         Rocket: 0,
-        Bank: 2000
+        Bank: 0
       },
-      transactions: [
-        { id: 1, title: 'Tong-er Cha & Biscuit', category: 'Food', account: 'Cash', amount: 25, type: 'expense', date: 'Today' },
-        { id: 2, title: 'Rickshaw to Campus', category: 'Transportation', account: 'Cash', amount: 40, type: 'expense', date: 'Today' },
-        { id: 3, title: 'Mess Lunch (মিল)', category: 'Food', account: 'bKash', amount: 110, type: 'expense', date: 'Yesterday' },
-        { id: 4, title: 'Tuition Payment Received', category: 'Income', account: 'Bank', amount: 3000, type: 'income', date: '8 Nov' },
-        { id: 5, title: 'Photocopy & Assignment Print', category: 'Education', account: 'Cash', amount: 80, type: 'expense', date: '7 Nov' }
-      ],
-      roommates: [
-        { id: 1, name: 'Tanvir', room: 'Room 3B', balance: -300, meals: 32, deposit: 2000 },
-        { id: 2, name: 'Sakib', room: 'Room 3B', balance: -300, meals: 30, deposit: 1800 },
-        { id: 3, name: 'Rahim', room: 'Room 3A', balance: -300, meals: 28, deposit: 1500 },
-        { id: 4, name: 'Nafis (Me)', room: 'Room 3B', balance: 900, meals: 30, deposit: 2500 }
-      ],
-      messExpenses: [
-        { id: 101, title: 'Weekly Bazaar (সদাই)', total: 1200, payer: 'Nafis (Me)', date: '9 Nov' },
-        { id: 102, title: 'Mess Wi-Fi Bill', total: 600, payer: 'Tanvir', date: '5 Nov' }
-      ],
-      messBazaarTotal: 5820,
-      loans: [
-        { id: 1, person: 'Fahim (Classmate)', amount: 1000, repaid: 0, type: 'borrowed', account: 'bKash', date: '5 Nov' },
-        { id: 2, person: 'Sakib (Roommate)', amount: 500, repaid: 0, type: 'lent', account: 'Cash', date: '7 Nov' }
-      ],
+      transactions: [],
+      roommates: [],
+      messExpenses: [],
+      messBazaarTotal: 0,
+      loans: [],
       budgets: {
-        Food: { limit: 4000, spent: 2150 },
-        Accommodation: { limit: 2000, spent: 1500 },
-        Transportation: { limit: 1000, spent: 480 },
-        Education: { limit: 1000, spent: 360 }
+        Food: { limit: 0, spent: 0 },
+        Accommodation: { limit: 0, spent: 0 },
+        Transportation: { limit: 0, spent: 0 },
+        Education: { limit: 0, spent: 0 }
       },
-      recurringBills: [
-        { id: 1, name: 'Mess Wi-Fi Bill', amount: 150, dueDate: '15 Nov' },
-        { id: 2, name: 'Hostel Rent Share', amount: 1800, dueDate: '25 Nov' },
-        { id: 3, name: 'Mobile Data Pack', amount: 198, dueDate: '18 Nov' }
-      ]
+      recurringBills: [],
+      savingsGoals: []
     };
 
     // Load from localStorage or defaults
@@ -2271,7 +2254,7 @@
 
     function loadFromStorage() {
       try {
-        const stored = localStorage.getItem('hishab_state_v1');
+        const stored = localStorage.getItem('hishab_state_v2');
         if (stored) return JSON.parse(stored);
       } catch (e) {
         console.warn('Could not read localStorage', e);
@@ -2281,7 +2264,7 @@
 
     function saveToStorage() {
       try {
-        localStorage.setItem('hishab_state_v1', JSON.stringify(state));
+        localStorage.setItem('hishab_state_v2', JSON.stringify(state));
       } catch (e) {
         console.warn('Could not save to localStorage', e);
       }
@@ -2560,7 +2543,11 @@
       state.monthlyAllowance = sync.user.monthly_allowance || 0;
       state.emergencyReserve = sync.user.emergency_reserve || 0;
       state.todaySpent = sync.todaySpent || 0;
-      state.monthlyTotals = sync.monthlyTotals || null;
+      state.monthlyTotals = {
+        income: sync.monthIncome || 0,
+        expense: sync.monthExpense || 0,
+        netSavings: sync.monthSavings || 0
+      };
 
       // Handle zero-state empty workspace banner
       const hero = document.getElementById('emptyWorkspaceHero');
@@ -2759,21 +2746,19 @@
     function renderWeeklyChart(safeDailyLimit) {
       const barsContainer = document.getElementById('chartBarsContainer');
       const labelsContainer = document.getElementById('chartLabelsContainer');
-      const dayData = [
-        { day: 'Mon', spent: 180 },
-        { day: 'Tue', spent: 310 },
-        { day: 'Wed', spent: 95 },
-        { day: 'Thu', spent: 420 },
-        { day: 'Fri', spent: 250 },
-        { day: 'Sat', spent: 140 },
-        { day: 'Sun', spent: state.todaySpent }
-      ];
+      if (!barsContainer || !labelsContainer) return;
 
-      const maxVal = Math.max(...dayData.map(d => d.spent), safeDailyLimit, 500);
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const dayData = days.map((day, idx) => ({
+        day,
+        spent: idx === 6 ? state.todaySpent : 0
+      }));
+
+      const maxVal = Math.max(...dayData.map(d => d.spent), safeDailyLimit, 100);
 
       barsContainer.innerHTML = dayData.map(d => {
-        const heightPct = Math.min(100, Math.round((d.spent / maxVal) * 100));
-        const isOver = d.spent > safeDailyLimit;
+        const heightPct = d.spent > 0 ? Math.min(100, Math.round((d.spent / maxVal) * 100)) : 4;
+        const isOver = safeDailyLimit > 0 && d.spent > safeDailyLimit;
         const color = isOver ? 'var(--warning-orange)' : 'var(--soft-blue)';
         return `
           <div style="flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; padding: 0 6px;">
@@ -3987,17 +3972,48 @@
       showToast('CSV Exported!');
     }
 
-    function resetDemoData() {
-      if (confirm('Are you sure you want to reset all data to Bangladeshi student demo samples?')) {
-        state = JSON.parse(JSON.stringify(defaultState));
+    async function resetAllToZero() {
+      if (confirm('Reset all amounts to ৳0? All wallets, transactions, loans, and mess records will be set to ৳0 for manual entry.')) {
+        state.monthlyAllowance = 0;
+        state.emergencyReserve = 0;
+        state.unpaidBills = 0;
+        state.todaySpent = 0;
+        state.wallets = { Cash: 0, bKash: 0, Nagad: 0, Rocket: 0, Bank: 0 };
+        state.transactions = [];
+        state.roommates = [];
+        state.messExpenses = [];
+        state.messBazaarTotal = 0;
+        state.loans = [];
+        state.budgets = {
+          Food: { limit: 0, spent: 0 },
+          Accommodation: { limit: 0, spent: 0 },
+          Transportation: { limit: 0, spent: 0 },
+          Education: { limit: 0, spent: 0 }
+        };
+        state.recurringBills = [];
+        state.savingsGoals = [];
+        state.isEmptyState = true;
         saveToStorage();
         renderAll();
-        showToast('Reset to demo sample data.');
+
+        if (API.token) {
+          await API.request('/api/workspace/reset-zero', 'POST');
+        }
+        showToast('All amounts reset to ৳0. Ready for manual entry!');
       }
+    }
+
+    function resetDemoData() {
+      resetAllToZero();
     }
 
     // INITIALIZATION
     window.addEventListener('DOMContentLoaded', async () => {
+      // Clear legacy storage keys with non-zero mock figures
+      try {
+        localStorage.removeItem('hishab_state_v1');
+      } catch(e) {}
+
       applyTheme();
       if (state.isSimulatorMode) {
         document.body.classList.add('simulator-mode');

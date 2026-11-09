@@ -257,98 +257,13 @@ def seed_demo_student(conn):
     pwd_hash, salt = hash_password('demo123')
     cursor.execute("""
         INSERT INTO users (email, password_hash, salt, full_name, university, mess_name, monthly_allowance, emergency_reserve)
-        VALUES ('demo@hishab.app', ?, ?, 'Nafis Iqbal', 'University of Dhaka (DU)', 'Green View Mess (রুম ৩বি)', 8000, 1000)
+        VALUES ('demo@hishab.app', ?, ?, 'Nafis Iqbal', 'University of Dhaka (DU)', 'Green View Mess (রুম ৩বি)', 0, 0)
     """, (pwd_hash, salt))
     user_id = cursor.lastrowid
 
-    # Wallets for demo
-    wallets = [
-        ('Cash', 800.0, 'Cash'),
-        ('bKash', 1500.0, 'MobileWallet'),
-        ('Nagad', 500.0, 'MobileWallet'),
-        ('Rocket', 0.0, 'MobileWallet'),
-        ('Bank', 2000.0, 'BankAccount')
-    ]
-    cursor.executemany("INSERT INTO wallets (user_id, name, balance, account_type) VALUES (?, ?, ?, ?)",
-                       [(user_id, w[0], w[1], w[2]) for w in wallets])
-
-    # Sample demo transactions for current month
-    now = datetime.now()
-    cur_year = now.year
-    cur_month = now.month
-    today_str = now.strftime('%Y-%m-%d')
-    yesterday_str = (now - timedelta(days=1)).strftime('%Y-%m-%d')
-    three_days_ago = (now - timedelta(days=3)).strftime('%Y-%m-%d')
-
-    txns = [
-        ('expense', 25.0, 'Food', 'Cash', 'Tong-er Cha & Biscuit', 'Evening tea at TSC', today_str, cur_year, cur_month),
-        ('expense', 40.0, 'Transportation', 'Cash', 'Rickshaw to Campus', 'Nilkhet to Curzon Hall', today_str, cur_year, cur_month),
-        ('expense', 110.0, 'Food', 'bKash', 'Mess Lunch (মিল)', 'Mess dining meal', yesterday_str, cur_year, cur_month),
-        ('income', 3000.0, 'Income', 'Bank', 'Tuition Payment Received', 'Class 10 Physics Tuition', three_days_ago, cur_year, cur_month),
-        ('expense', 80.0, 'Education', 'Cash', 'Photocopy & Assignment Print', 'Assignment sheet print', three_days_ago, cur_year, cur_month)
-    ]
-    cursor.executemany("""
-        INSERT INTO transactions (user_id, type, amount, category_name, account_name, description, notes, transaction_date, transaction_year, transaction_month)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    """, [(user_id, t[0], t[1], t[2], t[3], t[4], t[5], t[6], t[7], t[8]) for t in txns])
-
-    # Demo Roommates
-    roommates = [
-        ('Tanvir', 'Room 3B', -300.0, 32, 2000.0),
-        ('Sakib', 'Room 3B', -300.0, 30, 1800.0),
-        ('Rahim', 'Room 3A', -300.0, 28, 1500.0),
-        ('Nafis (Me)', 'Room 3B', 900.0, 30, 2500.0)
-    ]
-    cursor.executemany("""
-        INSERT INTO roommates (user_id, name, room, balance, meals, deposit)
-        VALUES (?, ?, ?, ?, ?, ?)
-    """, [(user_id, r[0], r[1], r[2], r[3], r[4]) for r in roommates])
-
-    # Demo Mess Expenses
-    mess_exps = [
-        ('Weekly Bazaar (সদাই)', 1200.0, 'Nafis (Me)', today_str),
-        ('Mess Wi-Fi Bill', 600.0, 'Tanvir', yesterday_str)
-    ]
-    cursor.executemany("""
-        INSERT INTO mess_expenses (user_id, title, total, payer, date_str)
-        VALUES (?, ?, ?, ?, ?)
-    """, [(user_id, m[0], m[1], m[2], m[3]) for m in mess_exps])
-
-    # Demo Loans
-    loans = [
-        ('Fahim (Classmate)', 1000.0, 0.0, 'borrowed', 'bKash', yesterday_str),
-        ('Sakib (Roommate)', 500.0, 0.0, 'lent', 'Cash', three_days_ago)
-    ]
-    cursor.executemany("""
-        INSERT INTO loans (user_id, person, amount, repaid, type, account_name, date_str)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
-    """, [(user_id, l[0], l[1], l[2], l[3], l[4], l[5]) for l in loans])
-
-    # Demo Budgets for current month
-    cursor.execute("INSERT OR IGNORE INTO budgets (user_id, year, month, total_budget) VALUES (?, ?, ?, 8000.0)", (user_id, cur_year, cur_month))
-    b_id = cursor.lastrowid
-    cat_budgets = [
-        ('Food', 4000.0),
-        ('Accommodation', 2000.0),
-        ('Transportation', 1000.0),
-        ('Education', 1000.0)
-    ]
-    cursor.executemany("INSERT OR IGNORE INTO category_budgets (user_id, budget_id, category_name, allocated_amount) VALUES (?, ?, ?, ?)",
-                       [(user_id, b_id, cb[0], cb[1]) for cb in cat_budgets])
-
-    # Demo Recurring Bills
-    bills = [
-        ('Mess Wi-Fi Bill', 150.0, '15 Nov'),
-        ('Hostel Rent Share', 1800.0, '25 Nov'),
-        ('Mobile Data Pack', 198.0, '18 Nov')
-    ]
-    cursor.executemany("""
-        INSERT INTO recurring_bills (user_id, name, amount, due_date)
-        VALUES (?, ?, ?, ?)
-    """, [(user_id, b[0], b[1], b[2]) for b in bills])
-
-    conn.commit()
-    print("✓ Pre-seeded isolated Demo Student profile (demo@hishab.app).")
+    # Initialize clean zero-state workspace with ৳0.00 across all accounts
+    create_zero_state_workspace(conn, user_id)
+    print("✓ Pre-seeded isolated Demo Student profile with ৳0 clean slate (demo@hishab.app).")
     return user_id
 
 def create_zero_state_workspace(conn, user_id):
@@ -1365,6 +1280,25 @@ class HishabRequestHandler(SimpleHTTPRequestHandler):
 
             broadcast_user_update(uid, "profile_updated")
             return self.send_json({'success': True})
+
+        # WORKSPACE RESET TO ZERO AMOUNTS
+        if path == '/api/workspace/reset-zero':
+            conn = get_db()
+            cursor = conn.cursor()
+            cursor.execute("UPDATE wallets SET balance = 0.0 WHERE user_id = ?", (uid,))
+            cursor.execute("DELETE FROM transactions WHERE user_id = ?", (uid,))
+            cursor.execute("DELETE FROM mess_expenses WHERE user_id = ?", (uid,))
+            cursor.execute("DELETE FROM loans WHERE user_id = ?", (uid,))
+            cursor.execute("DELETE FROM savings_goals WHERE user_id = ?", (uid,))
+            cursor.execute("DELETE FROM budgets WHERE user_id = ?", (uid,))
+            cursor.execute("DELETE FROM category_budgets WHERE user_id = ?", (uid,))
+            cursor.execute("UPDATE roommates SET balance = 0.0, meals = 0, deposit = 0.0 WHERE user_id = ?", (uid,))
+            cursor.execute("UPDATE users SET monthly_allowance = 0.0, emergency_reserve = 0.0 WHERE id = ?", (uid,))
+            conn.commit()
+            conn.close()
+
+            broadcast_user_update(uid, "workspace_reset_zero")
+            return self.send_json({'success': True, 'message': 'All amounts reset to 0. You can now manually enter everything.'})
 
         self.send_error(404, "Endpoint not found")
 
