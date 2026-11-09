@@ -1643,6 +1643,37 @@
     </div>
   </div>
 
+  <!-- ============================================== -->
+  <!-- MODAL 6: ADD ROOMMATE MODAL                    -->
+  <!-- ============================================== -->
+  <div class="modal-overlay" id="modalRoommate">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">+ Add New Roommate (রুমমেট যোগ করুন)</div>
+        <button class="modal-close" onclick="closeModal('modalRoommate')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Roommate Name</label>
+        <input type="text" class="form-input" id="rmNameInput" placeholder="e.g. Mahir, Abrar, Farhan">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Room / Bed Identifier</label>
+        <input type="text" class="form-input" id="rmRoomInput" placeholder="e.g. Room 3A, Bed 2">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Initial Dining Deposit (৳ Taka)</label>
+        <input type="number" class="form-input mono" id="rmDepositInput" placeholder="e.g. 2000" style="font-size: 18px; font-weight: 700;">
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="submitNewRoommate()">
+        Add Roommate to Mess
+      </button>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION POPUP -->
   <div class="toast" id="appToast">
     <span id="toastIcon">✓</span>
@@ -1809,7 +1840,36 @@
     function openTransferModal() { document.getElementById('modalTransfer').classList.add('active'); }
     function openSplitModal() { document.getElementById('modalSplit').classList.add('active'); }
     function openLoanModal() { document.getElementById('modalLoan').classList.add('active'); }
+    function openAddRoommateModal() { document.getElementById('modalRoommate').classList.add('active'); }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+    function submitNewRoommate() {
+      const name = document.getElementById('rmNameInput').value.trim();
+      const room = document.getElementById('rmRoomInput').value.trim() || 'Room 3B';
+      const dep = parseFloat(document.getElementById('rmDepositInput').value) || 0;
+
+      if (!name) {
+        alert('Please enter a roommate name.');
+        return;
+      }
+
+      state.roommates.push({
+        id: Date.now(),
+        name: name,
+        room: room,
+        balance: 0,
+        meals: 0,
+        deposit: dep
+      });
+
+      closeModal('modalRoommate');
+      document.getElementById('rmNameInput').value = '';
+      document.getElementById('rmRoomInput').value = '';
+      document.getElementById('rmDepositInput').value = '';
+      saveToStorage();
+      renderAll();
+      showToast(`Added ${name} to mess roommate roster!`);
+    }
 
     // Close modal on click overlay
     document.querySelectorAll('.modal-overlay').forEach(el => {
