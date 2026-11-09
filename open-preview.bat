@@ -1,12 +1,26 @@
 @echo off
-title Hishab Website & Student Financial OS
-echo ========================================================
-echo   Hishab (হিসাব) — Full Web Application & Mobile OS
-echo ========================================================
+title Hishab (হিসাব) — Production SQLite Server & Web App
+echo =================================================================
+echo   Hishab (হিসাব) — Smart Student Expense Tracker & Financial OS
+echo   SQLite 3 Backend Database & Production Web Application
+echo =================================================================
 echo.
-echo Local PC Address:       http://localhost:8080
-echo Mobile / iPhone Wi-Fi:  http://192.168.0.157:8080
+echo Checking database server status on port 8080...
+
+netstat -ano | findstr :8080 >nul 2>&1
+if %errorlevel% equ 0 (
+    echo [OK] Backend server and SQLite database (hishab.db) is already running!
+) else (
+    echo [INFO] Starting Hishab backend server...
+    start /b python server.py
+    timeout /t 2 /nobreak >nul
+)
+
 echo.
-echo Launching full website in default browser...
+echo Local PC URL:      http://localhost:8080
+echo Mobile / iPhone:   http://192.168.0.157:8080
+echo Database File:     %~dp0data\hishab.db
+echo.
+echo Opening Hishab in default browser...
 start http://localhost:8080
 exit

@@ -43,3 +43,4 @@ out_dir = r"d:\Hisab\web-preview"
 create_icon(192, os.path.join(out_dir, "icon-192.png"))
 create_icon(512, os.path.join(out_dir, "icon-512.png"))
 create_icon(180, os.path.join(out_dir, "apple-touch-icon.png"))
+

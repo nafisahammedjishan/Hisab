@@ -21,3 +21,11 @@ fastlane/screenshots
 *.swp
 *~
 
+# Python & Database
+__pycache__/
+*.pyc
+*.pyo
+data/*.db-wal
+data/*.db-shm
+data/*.db
+
