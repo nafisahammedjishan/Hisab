@@ -49,3 +49,4 @@ public final class SavingsGoal {
         max(.zero, targetAmount - currentAmount)
     }
 }
+

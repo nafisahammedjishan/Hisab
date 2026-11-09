@@ -39,3 +39,4 @@ public enum RecurrenceFrequency: String, Codable, CaseIterable, Identifiable, Se
         }
     }
 }
+

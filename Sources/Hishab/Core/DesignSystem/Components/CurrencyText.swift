@@ -55,3 +55,4 @@ public struct CurrencyText: View {
         .foregroundColor(displayColor)
     }
 }
+

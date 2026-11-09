@@ -87,3 +87,4 @@ public enum ExpenseCategoryGroup: String, Codable, CaseIterable, Identifiable, S
         }
     }
 }
+

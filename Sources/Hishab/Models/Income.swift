@@ -38,3 +38,4 @@ public final class Income {
         set { sourceRaw = newValue.rawValue }
     }
 }
+

@@ -78,3 +78,4 @@ public enum IncomeSource: String, Codable, CaseIterable, Identifiable, Sendable 
         }
     }
 }
+

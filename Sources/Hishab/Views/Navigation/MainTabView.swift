@@ -247,3 +247,4 @@ struct ProfilePlaceholderView: View {
         .navigationTitle("Profile")
     }
 }
+

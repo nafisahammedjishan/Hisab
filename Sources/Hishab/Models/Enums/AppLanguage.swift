@@ -58,3 +58,4 @@ public enum TransactionType: String, Codable, CaseIterable, Identifiable, Sendab
         }
     }
 }
+

@@ -33,3 +33,4 @@ public enum HishabFont {
         Font.system(size: size, weight: weight, design: .rounded).monospacedDigit()
     }
 }
+

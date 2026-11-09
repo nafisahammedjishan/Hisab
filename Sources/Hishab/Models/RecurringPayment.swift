@@ -53,3 +53,4 @@ public final class RecurringPayment {
         set { frequencyRaw = newValue.rawValue }
     }
 }
+

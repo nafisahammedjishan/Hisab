@@ -55,3 +55,4 @@ public final class PaymentAccount {
         set { typeRaw = newValue.rawValue }
     }
 }
+

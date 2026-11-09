@@ -33,3 +33,4 @@ public struct HishabCard<Content: View>: View {
         )
     }
 }
+

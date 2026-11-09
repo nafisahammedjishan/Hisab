@@ -82,3 +82,4 @@ public struct QuickAmountBar: View {
         }
     }
 }
+

@@ -40,3 +40,4 @@ public final class AllowanceSchedule {
         set { sourceRaw = newValue.rawValue }
     }
 }
+

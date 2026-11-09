@@ -62,3 +62,4 @@ public final class CategoryBudget {
         self.hasNotified100 = hasNotified100
     }
 }
+

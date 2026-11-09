@@ -46,3 +46,4 @@ public final class ExpenseCategory {
         set { groupRaw = newValue.rawValue }
     }
 }
+

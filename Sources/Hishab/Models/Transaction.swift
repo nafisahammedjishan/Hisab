@@ -57,3 +57,4 @@ public final class Transaction {
         set { typeRaw = newValue.rawValue }
     }
 }
+

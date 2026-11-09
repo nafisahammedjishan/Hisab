@@ -61,3 +61,4 @@ public enum AccommodationType: String, Codable, CaseIterable, Identifiable, Send
         }
     }
 }
+

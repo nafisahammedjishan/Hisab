@@ -33,3 +33,4 @@ public final class AccountTransfer {
         self.createdAt = createdAt
     }
 }
+

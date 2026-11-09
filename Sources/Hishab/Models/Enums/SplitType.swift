@@ -40,3 +40,4 @@ public enum SplitType: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
 }
+

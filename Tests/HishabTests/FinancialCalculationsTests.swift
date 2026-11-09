@@ -65,3 +65,4 @@ final class FinancialCalculationsTests: XCTestCase {
         XCTAssertEqual(share, 300)
     }
 }
+

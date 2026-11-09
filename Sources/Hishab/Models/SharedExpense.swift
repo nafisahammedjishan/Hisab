@@ -86,3 +86,4 @@ public final class SharedExpenseParticipant {
         max(.zero, shareAmount - paidShareAmount)
     }
 }
+

@@ -68,3 +68,4 @@ public final class UserProfile {
         set { preferredLanguageRaw = newValue.rawValue }
     }
 }
+

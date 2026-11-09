@@ -90,3 +90,4 @@ struct BiometricsLockView: View {
         .background(HishabColor.background.ignoresSafeArea())
     }
 }
+

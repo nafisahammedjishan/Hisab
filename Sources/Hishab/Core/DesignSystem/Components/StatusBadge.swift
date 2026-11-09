@@ -60,3 +60,4 @@ public struct StatusBadge: View {
         .clipShape(Capsule())
     }
 }
+
