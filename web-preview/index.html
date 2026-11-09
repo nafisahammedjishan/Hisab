@@ -807,6 +807,13 @@
             </div>
           </div>
 
+          <!-- Fast Action Buttons (Income, Mess, Transfer) -->
+          <div style="display: flex; gap: 8px; margin-bottom: 14px; overflow-x: auto; padding-bottom: 4px;">
+            <button class="chip-btn" style="background: var(--bg-surface); border-color: var(--success-green); color: var(--success-green);" onclick="openIncomeModal()">+ Add Income</button>
+            <button class="chip-btn" style="background: var(--bg-surface); border-color: var(--soft-blue); color: var(--soft-blue);" onclick="switchTab(2)">Mess & Hostel</button>
+            <button class="chip-btn" style="background: var(--bg-surface); border-color: var(--warning-orange); color: var(--warning-orange);" onclick="openTransferModal()">Transfer</button>
+          </div>
+
           <!-- FEATURE 4: Multi-Wallet Overview -->
           <div class="section-label">
             <span id="walletsLabel">My Wallets & Accounts</span>
@@ -1170,6 +1177,46 @@
       <button class="btn-submit" onclick="submitMessSplit()">Record & Split</button>
     </div>
 
+    <!-- ADD INCOME MODAL SHEET -->
+    <div class="modal-sheet" id="incomeSheet">
+      <div class="sheet-handle"></div>
+      <div style="font-size: 18px; font-weight: 800; color: var(--text-primary); margin-bottom: 14px;">Record Income / Allowance</div>
+
+      <div class="form-group">
+        <label class="form-label">Amount (৳)</label>
+        <input type="number" class="form-input" id="incAmountInput" placeholder="৳ Amount (e.g. 5000)" style="font-size: 22px; font-weight: 800; font-family: 'JetBrains Mono', monospace;">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Income Source</label>
+        <select class="form-select" id="incSourceSelect">
+          <option value="Family Allowance">Family Allowance (বাড়ি থেকে পাঠানো)</option>
+          <option value="Tuition">Tuition (টিউশনি)</option>
+          <option value="Freelancing">Freelancing</option>
+          <option value="Scholarship">Scholarship / Stipend</option>
+          <option value="Part-time Job">Part-time Job</option>
+          <option value="Other">Other Income</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Deposit To Account</label>
+        <select class="form-select" id="incAccountSelect">
+          <option value="bKash">bKash (বিকাশ)</option>
+          <option value="Bank">Bank Account</option>
+          <option value="Cash">Cash (নগদ)</option>
+          <option value="Nagad">Nagad (নগদ)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Note / Title</label>
+        <input type="text" class="form-input" id="incTitleInput" placeholder="e.g. Monthly Allowance from Home, Class 10 Tuition">
+      </div>
+
+      <button class="btn-submit" style="background: var(--success-green);" onclick="submitIncome()">Deposit Income</button>
+    </div>
+
   </div>
 
   <script>
@@ -1515,11 +1562,46 @@
       }
     }
 
+    function openIncomeModal() {
+      document.body.classList.add('modal-active');
+      document.getElementById('incomeSheet').style.display = 'block';
+    }
+
+    function submitIncome() {
+      const amt = parseFloat(document.getElementById('incAmountInput').value);
+      const source = document.getElementById('incSourceSelect').value;
+      const acc = document.getElementById('incAccountSelect').value;
+      const title = document.getElementById('incTitleInput').value || source;
+
+      if (!amt || amt <= 0) {
+        alert('Please enter a valid amount');
+        return;
+      }
+
+      state.wallets[acc] += amt;
+      state.transactions.unshift({
+        id: Date.now(),
+        title: title,
+        category: 'Income',
+        account: acc,
+        amount: amt,
+        type: 'income',
+        date: 'Today'
+      });
+
+      closeAllModals();
+      showToast(`Deposited ${formatBDT(amt)} to ${acc}`);
+      recalculateDashboard();
+      document.getElementById('incAmountInput').value = '';
+      document.getElementById('incTitleInput').value = '';
+    }
+
     function closeAllModals() {
       document.body.classList.remove('modal-active');
       document.getElementById('expenseSheet').style.display = 'none';
       document.getElementById('transferSheet').style.display = 'none';
       document.getElementById('splitSheet').style.display = 'none';
+      document.getElementById('incomeSheet').style.display = 'none';
     }
 
     function showToast(msg) {

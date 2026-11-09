@@ -57,7 +57,7 @@ public struct MainTabView: View {
             .tag(AppTab.analytics)
 
             NavigationStack {
-                CategoryManagementView()
+                ProfileView()
             }
             .tabItem {
                 Label(
