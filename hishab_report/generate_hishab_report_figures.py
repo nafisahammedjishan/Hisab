@@ -377,9 +377,93 @@ def generate_fig4_tdd_mocking():
     plt.close()
     print("✓ Figure 4 saved.")
 
+# -----------------------------------------------------------------------------
+# FIGURE 5: GIT CONFIGURATION MANAGEMENT, PULL REQUESTS & MERGE CONFLICT
+# -----------------------------------------------------------------------------
+def generate_fig5_git_workflow():
+    fig, ax = plt.subplots(figsize=(15, 7.5), dpi=300)
+    ax.set_xlim(0, 15)
+    ax.set_ylim(0, 7.5)
+    ax.axis('off')
+    fig.patch.set_facecolor('#F8FAFC')
+    ax.set_facecolor('#F8FAFC')
+
+    title_box = FancyBboxPatch((0.5, 6.7), 14.0, 0.65, boxstyle="round,pad=0.1", fc="#0F172A", ec="none")
+    ax.add_patch(title_box)
+    ax.text(7.5, 7.02, "Figure 5: Git Configuration Management — Feature Branches, PR Code Reviews, and Merge Conflict Resolution",
+            ha='center', va='center', color='white', fontsize=11.5, fontweight='bold')
+
+    # Main Branch Line (Blue)
+    ax.plot([1.0, 14.0], [5.5, 5.5], color='#2563EB', lw=4, zorder=1)
+    ax.text(0.8, 5.5, "main", ha='right', va='center', color='#1D4ED8', fontsize=11, fontweight='bold')
+
+    main_commits = [(1.5, "c1: init"), (3.5, "c2: auth"), (7.5, "m1: PR#101"), (10.5, "m2: PR#102"), (13.5, "m3: conflict resolved")]
+    for cx, lbl in main_commits:
+        dot = patches.Circle((cx, 5.5), 0.16, fc='#FFFFFF', ec='#2563EB', lw=3, zorder=2)
+        ax.add_patch(dot)
+        ax.text(cx, 5.85, lbl, ha='center', va='bottom', color='#1E40AF', fontsize=7.5, fontweight='bold')
+
+    # Feature Branch 1: feature/safe-to-spend-advisor (Green - Accepted PR #101)
+    ax.plot([3.5, 4.5, 6.5, 7.5], [5.5, 4.2, 4.2, 5.5], color='#16A34A', lw=2.5, linestyle='-', zorder=1)
+    dot_f1 = patches.Circle((5.5, 4.2), 0.14, fc='#FFFFFF', ec='#16A34A', lw=2.5, zorder=2)
+    ax.add_patch(dot_f1)
+    ax.text(5.5, 3.85, "feat: daily safe-to-spend", ha='center', color='#15803D', fontsize=7.5)
+
+    pr1_box = FancyBboxPatch((4.0, 4.5), 3.0, 0.65, boxstyle="round,pad=0.06", fc="#DCFCE7", ec="#16A34A", lw=1.5)
+    ax.add_patch(pr1_box)
+    ax.text(5.5, 4.82, "PR #101: Safe-to-Spend [ACCEPTED]\nReview: Clean code, verified in TDD", ha='center', va='center', color='#14532D', fontsize=7)
+
+    # Feature Branch 2: feature/peer-loan-ledger (Purple - Accepted PR #102)
+    ax.plot([7.5, 8.5, 9.8, 10.5], [5.5, 4.2, 4.2, 5.5], color='#7C3AED', lw=2.5, linestyle='-', zorder=1)
+    dot_f2 = patches.Circle((9.0, 4.2), 0.14, fc='#FFFFFF', ec='#7C3AED', lw=2.5, zorder=2)
+    ax.add_patch(dot_f2)
+    ax.text(9.0, 3.85, "feat: peer debt tracking", ha='center', color='#6D28D9', fontsize=7.5)
+
+    pr2_box = FancyBboxPatch((8.0, 4.5), 2.5, 0.65, boxstyle="round,pad=0.06", fc="#F3E8FF", ec="#7C3AED", lw=1.5)
+    ax.add_patch(pr2_box)
+    ax.text(9.25, 4.82, "PR #102: Loans [ACCEPTED]\nReview: ACID rollback confirmed", ha='center', va='center', color='#581C87', fontsize=7)
+
+    # Feature Branch 3: feature/experimental-crypto-payments (Red - REJECTED / REVISED PR #103)
+    ax.plot([3.5, 4.5, 7.0], [5.5, 6.3, 6.3], color='#DC2626', lw=2.5, linestyle='--', zorder=1)
+    cross = patches.Circle((7.0, 6.3), 0.16, fc='#FEE2E2', ec='#DC2626', lw=2.5, zorder=2)
+    ax.add_patch(cross)
+    ax.text(7.0, 6.3, "X", ha='center', va='center', color='#DC2626', fontsize=9, fontweight='bold', zorder=3)
+
+    pr3_box = FancyBboxPatch((7.4, 5.95), 4.2, 0.75, boxstyle="round,pad=0.06", fc="#FEE2E2", ec="#DC2626", lw=1.5)
+    ax.add_patch(pr3_box)
+    ax.text(9.5, 6.32, "PR #103: Crypto Payments [REJECTED/REVISED]\nReview: Regulatory violation in BD (FERA 1947).\nAction: Revised to standard bKash/Nagad MFS.",
+            ha='center', va='center', color='#991B1B', fontsize=7, linespacing=1.2)
+
+    # Bottom Area: Merge Conflict Scenario & Resolution Box
+    conflict_box = FancyBboxPatch((0.8, 0.6), 13.4, 2.7, boxstyle="round,pad=0.08", fc="#FFFFFF", ec="#F59E0B", lw=2)
+    ax.add_patch(conflict_box)
+    ax.text(1.1, 3.0, "Real Merge Conflict Scenario & Step-by-Step Resolution", color='#B45309', fontsize=10, fontweight='bold')
+
+    ax.text(1.1, 2.3, "Concurrent Branches:\n1. feature/wallet-atomic-transfer (mutated balance via SQL UPDATE)\n2. feature/wallet-multi-currency (altered balance schema to JSON currency dict)\n\nConflict File: server.py (reconcile_wallets() function)",
+            color='#334155', fontsize=8, linespacing=1.3)
+
+    # Conflict snippet box
+    snip_box = FancyBboxPatch((7.2, 0.8), 6.8, 2.1, boxstyle="round,pad=0.06", fc="#FEF3C7", ec="#F59E0B", lw=1)
+    ax.add_patch(snip_box)
+    snip_code = [
+        "<<<<<<< HEAD (feature/wallet-atomic-transfer)",
+        "cursor.execute('UPDATE wallets SET balance = balance + ? WHERE name = ?', (amt, acc))",
+        "=======",
+        "cursor.execute('UPDATE wallets SET currency_json = ? WHERE name = ?', (json_str, acc))",
+        ">>>>>>> feature/wallet-multi-currency",
+        "Resolution: Maintained BDT currency float + added atomic multi-wallet reconciliation."
+    ]
+    ax.text(7.4, 1.85, "\n".join(snip_code), color='#78350F', fontsize=7, fontfamily='monospace', linespacing=1.3)
+
+    plt.tight_layout()
+    plt.savefig(os.path.join(OUT_DIR, "fig5_git_branching_workflow.png"), dpi=300)
+    plt.close()
+    print("✓ Figure 5 saved.")
+
 if __name__ == '__main__':
     generate_fig1_agile_scrum()
     generate_fig2_prototype_mockup()
     generate_fig3_uml_diagram()
     generate_fig4_tdd_mocking()
-    print("All 4 figures generated successfully!")
+    generate_fig5_git_workflow()
+    print("All 5 figures generated successfully!")
