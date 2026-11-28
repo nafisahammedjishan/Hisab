@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Hishab">
   <meta name="theme-color" content="#2E3361">
@@ -516,38 +517,6 @@
       background: var(--bg-surface-elevated);
     }
 
-    /* MESS & MEAL TRACKER STYLES */
-    .meal-counter-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin: 16px 0;
-    }
-    .roommate-meal-card {
-      background: var(--bg-surface-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 14px;
-    }
-    .meal-stepper {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .stepper-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
     /* MODAL SHEETS */
     .modal-overlay {
       position: fixed;
@@ -753,6 +722,29 @@
       }
       .safe-main-val { font-size: 32px; }
     }
+    @media (max-width: 640px) {
+      #pageSubtitle { display: none; }
+      #pageTitle { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+      .header-right > .btn:not(.btn-primary):not(#userBtn) { display: none; }
+      .header-right { gap: 6px; }
+    }
+
+    /* iPhone home-screen app: keep content clear of the notch and home bar */
+    .top-header {
+      padding-top: env(safe-area-inset-top);
+      height: calc(var(--header-height) + env(safe-area-inset-top));
+    }
+    .mobile-bottom-nav { height: calc(64px + env(safe-area-inset-bottom)); }
+    #lockScreen { padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+    @media (max-width: 768px) {
+      .main-wrapper { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+      .toast { left: 16px; right: 16px; bottom: calc(80px + env(safe-area-inset-bottom)); justify-content: center; }
+      .form-input, .form-select, input, select, textarea { font-size: 16px; } /* stops iOS zooming into fields */
+    }
+    @media (display-mode: standalone) {
+      body { overscroll-behavior-y: none; }
+      #simToggleBtn { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -806,20 +798,15 @@
           <span class="nav-text" data-en="Savings Goals" data-bn="সঞ্চয় লক্ষ্য">Savings Goals</span>
         </a>
 
-        <div class="nav-label">Student & Mess OS</div>
+        <div class="nav-label">Money</div>
         <a class="nav-item" onclick="switchView('wallets')">
           <span class="icon">💳</span>
           <span class="nav-text" data-en="Wallets & Accounts" data-bn="ওয়ালেট ও ব্যাংক">Wallets</span>
         </a>
-        <a class="nav-item" onclick="switchView('mess')">
-          <span class="icon">🏠</span>
-          <span class="nav-text" data-en="Hostel & Mess Manager" data-bn="মেস ও ডাইনিং">Mess & Dining</span>
-          <span class="badge-count" id="messBadge">3</span>
-        </a>
         <a class="nav-item" onclick="switchView('loans')">
           <span class="icon">🤝</span>
           <span class="nav-text" data-en="Loans & Debts" data-bn="দেনা-পাওনা">Loans & Debts</span>
-          <span class="badge-count" id="loansBadge" style="background: var(--warning-orange);">2</span>
+          <span class="badge-count" id="loansBadge" style="background: var(--warning-orange); display:none;">0</span>
         </a>
 
         <div class="nav-label">System</div>
@@ -833,8 +820,8 @@
         <div class="profile-chip" onclick="switchView('settings')">
           <div class="avatar" id="sidebarAvatar">N</div>
           <div style="flex: 1; min-width: 0;">
-            <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);" id="sidebarStudentName">Nafis Iqbal</div>
-            <div style="font-size: 11px; color: var(--text-muted); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" id="sidebarMessName">Green View Mess</div>
+            <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);" id="sidebarStudentName">Me</div>
+            <div style="font-size: 11px; color: var(--text-muted); text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" id="sidebarSubtitle">Saved on this PC</div>
           </div>
         </div>
       </div>
@@ -902,7 +889,7 @@
             <span style="font-size: 24px;">⚠️</span>
             <div>
               <div style="font-weight: 800; font-size: 14px;">FINANCIAL SURVIVAL MODE ACTIVE (সারভাইভাল মোড)</div>
-              <div style="font-size: 12px; opacity: 0.95;" id="survivalAdvice">Available money is critically low! Cut snacks and luxury outside eating. Focus on mess meals, bus fares, and medical emergencies until next allowance.</div>
+              <div style="font-size: 12px; opacity: 0.95;" id="survivalAdvice">Available money is critically low! Cut snacks and luxury outside eating. Focus on home-cooked meals, bus fares, and medical emergencies until next allowance.</div>
             </div>
           </div>
           <button class="btn btn-outline btn-sm" style="color: white; border-color: rgba(255,255,255,0.4);" onclick="toggleSurvivalMode()">Deactivate</button>
@@ -946,9 +933,9 @@
                   <button class="rapid-chip" onclick="quickLogExpense(10, 'Tong-er Cha (রং চা)', 'Food')">৳10 Cha</button>
                   <button class="rapid-chip" onclick="quickLogExpense(20, 'Snacks / Biscuit', 'Food')">৳20 Singara</button>
                   <button class="rapid-chip" onclick="quickLogExpense(50, 'Rickshaw Fare', 'Transportation')">৳50 Rickshaw</button>
-                  <button class="rapid-chip" onclick="quickLogExpense(100, 'Mess Lunch / Meal', 'Food')">৳100 Meal</button>
+                  <button class="rapid-chip" onclick="quickLogExpense(100, 'Meal', 'Food')">৳100 Meal</button>
                   <button class="rapid-chip" onclick="quickLogExpense(200, 'Print / Photocopy', 'Education')">৳200 Print</button>
-                  <button class="rapid-chip" onclick="quickLogExpense(500, 'Mess Bazaar Share', 'Food')">৳500 Bazaar</button>
+                  <button class="rapid-chip" onclick="quickLogExpense(500, 'Bazaar', 'Food')">৳500 Bazaar</button>
                 </div>
               </div>
 
@@ -961,9 +948,12 @@
 
               <!-- Projected End of Month -->
               <div class="safe-stat-pill">
-                <div style="font-size: 11px; opacity: 0.8; text-transform: uppercase; font-weight: 700;">Allowance Countdown</div>
-                <div style="font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 4px 0;" id="daysRemainingHero">10 Days</div>
-                <div style="font-size: 11px; opacity: 0.85;" id="nextAllowanceDateHero">Next: 20 November (৳8,000)</div>
+                <div style="font-size: 11px; opacity: 0.8; text-transform: uppercase; font-weight: 700; display: flex; justify-content: space-between; gap: 8px;">
+                  <span>Next money in</span>
+                  <a href="#" onclick="switchView('settings'); setTimeout(() => document.getElementById('cfgCycleDay').focus(), 50); return false;" style="color: inherit; text-decoration: underline; text-transform: none; font-weight: 600;">Change day</a>
+                </div>
+                <div style="font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 4px 0;" id="daysRemainingHero">– Days</div>
+                <div style="font-size: 11px; opacity: 0.85;" id="nextAllowanceDateHero"></div>
               </div>
             </div>
           </div>
@@ -971,26 +961,26 @@
           <!-- CURRENT MONTH FINANCIAL OVERVIEW (SECTION 5 OF SPEC) -->
           <div class="grid-3" style="margin-bottom: 20px;">
             <div class="card" style="border-left: 4px solid var(--success-green);">
-              <div class="card-title">Current Month Income</div>
+              <div class="card-title">Income This Cycle</div>
               <div style="font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--success-green);" id="dashMonthIncome">৳0</div>
-              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Earned this calendar month</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;" class="cycle-range-label">Earned this cycle</div>
             </div>
 
             <div class="card" style="border-left: 4px solid var(--danger-red);">
-              <div class="card-title">Current Month Expenses</div>
+              <div class="card-title">Spent This Cycle</div>
               <div style="font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--danger-red);" id="dashMonthExpense">৳0</div>
-              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Spent this calendar month</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;" class="cycle-range-label">Spent this cycle</div>
             </div>
 
             <div class="card" style="border-left: 4px solid var(--soft-blue);">
-              <div class="card-title">Current Month Net Savings</div>
+              <div class="card-title">Saved This Cycle</div>
               <div style="font-size: 26px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--soft-blue);" id="dashMonthSavings">৳0</div>
               <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;" id="dashSavingsRateLabel">Savings Rate: 0.0%</div>
             </div>
           </div>
 
-          <!-- 4 TOP METRIC CARDS -->
-          <div class="grid-4">
+          <!-- TOP METRIC CARDS -->
+          <div class="grid-3">
             <div class="card">
               <div class="card-title">
                 <span>Total Net Balance</span>
@@ -1011,20 +1001,11 @@
 
             <div class="card">
               <div class="card-title">
-                <span>Mess Balance</span>
-                <span class="badge badge-primary" onclick="switchView('mess')">View</span>
-              </div>
-              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--success-green);" id="messBalanceVal">+৳900</div>
-              <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">3 Roommates owe you</div>
-            </div>
-
-            <div class="card">
-              <div class="card-title">
                 <span>Loans & Debts (দেনা-পাওনা)</span>
                 <span class="badge badge-warning" onclick="switchView('loans')">Manage</span>
               </div>
-              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--danger-red);" id="loansNetVal">-৳500</div>
-              <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">Borrow: ৳1,000 • Lent: ৳500</div>
+              <div style="font-size: 28px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--danger-red);" id="loansNetVal">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;" id="loansNetSub">No open loans</div>
             </div>
           </div>
 
@@ -1046,7 +1027,7 @@
               </div>
 
               <div style="margin-top: 16px; padding: 12px; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); font-size: 12px; color: var(--text-secondary);" id="aiInsightDashboard">
-                💡 <b>Insight:</b> You spent ৳1,200 on snacks this month (18% of total food). Eating in the mess saves an average of ৳85 per meal compared to outside dining.
+                💡 <b>Tip:</b> Use the quick-log chips above to record small spends in one tap — they add up fast.
               </div>
             </div>
 
@@ -1266,7 +1247,7 @@
             <div class="card">
               <div class="card-title">Top Expense Category</div>
               <div style="font-size: 20px; font-weight: 800; margin-top: 4px;" id="expenseTopCategory">Food & Dining</div>
-              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Mess & canteen meals</div>
+              <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">Where most of your money goes</div>
             </div>
           </div>
 
@@ -1440,88 +1421,6 @@
           </div>
         </section>
 
-        <!-- ==================================================== -->
-        <!-- VIEW 4: HOSTEL & MESS MANAGER + MEAL COUNTER (FEAT 2) -->
-        <!-- ==================================================== -->
-        <section id="viewMess" class="page-view" style="display: none;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
-            <div>
-              <h2 style="font-size: 20px; font-weight: 800;">Hostel & Mess Manager (মেস ও ডাইনিং)</h2>
-              <p style="font-size: 12px; color: var(--text-muted);">Split bills with zero double-counting, count daily meals, and compute live meal rates.</p>
-            </div>
-            <div style="display: flex; gap: 8px;">
-              <button class="btn btn-primary btn-sm" onclick="openSplitModal()">+ Split Mess Expense</button>
-              <button class="btn btn-outline btn-sm" onclick="openAddRoommateModal()">+ Add Roommate</button>
-            </div>
-          </div>
-
-          <!-- Top Mess KPI Row -->
-          <div class="grid-3">
-            <div class="card" style="background: var(--primary-gradient); color: white;">
-              <div style="font-size: 11px; opacity: 0.8; text-transform: uppercase; font-weight: 700;">My Net Mess Balance</div>
-              <div style="font-size: 32px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 6px 0;" id="messNetHeroVal">+৳900</div>
-              <div style="font-size: 11px; opacity: 0.9;">Others owe you for recent bazaar purchases</div>
-            </div>
-
-            <div class="card">
-              <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Current Mess Meal Rate</div>
-              <div style="font-size: 32px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: var(--soft-blue); margin: 6px 0;" id="messRateHeroVal">৳48.50</div>
-              <div style="font-size: 11px; color: var(--text-muted);" id="messRateDetailHero">Total Bazaar: ৳5,820 ÷ 120 Meals</div>
-            </div>
-
-            <div class="card">
-              <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Total Meals Consumed This Month</div>
-              <div style="font-size: 32px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 6px 0;" id="totalMessMealsHero">120</div>
-              <button class="btn btn-outline btn-sm" style="margin-top: 4px; width: 100%; font-size: 11px;" onclick="copyMessWhatsAppSheet()">
-                📋 Copy Sheet to WhatsApp
-              </button>
-            </div>
-          </div>
-
-          <!-- ROOMMATES LEDGER & EXPENSES -->
-          <div class="grid-half">
-            <!-- Roommates Ledger -->
-            <div class="card">
-              <div class="card-title">
-                <span>Roommate Balances</span>
-                <span class="badge badge-primary">Ledger</span>
-              </div>
-              <div id="roommatesLedgerList" style="margin-top: 10px;">
-                <!-- Injected via JS -->
-              </div>
-            </div>
-
-            <!-- Mess Split History -->
-            <div class="card">
-              <div class="card-title">
-                <span>Recent Shared Mess Purchases</span>
-                <span class="badge badge-primary">Zero Double-Count</span>
-              </div>
-              <div id="messHistoryList" style="margin-top: 10px;">
-                <!-- Injected via JS -->
-              </div>
-            </div>
-          </div>
-
-          <!-- MESS MEAL COUNTER & DINING RATE ENGINE -->
-          <div class="card" style="margin-top: 24px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
-              <div>
-                <div style="font-size: 16px; font-weight: 800;">Dining Meal Counter & Meal Rate Engine (মিল রেট হিসাব)</div>
-                <div style="font-size: 12px; color: var(--text-muted);">Adjust individual meals and monthly bazaar deposit to compute who pays or gets refunded.</div>
-              </div>
-              <div style="display: flex; gap: 8px;">
-                <button class="btn btn-outline btn-sm" onclick="addMessBazaarExpense()">+ Add Bazaar Cost</button>
-                <button class="btn btn-success btn-sm" onclick="copyMessWhatsAppSheet()">📤 Share on Messenger</button>
-              </div>
-            </div>
-
-            <div class="meal-counter-grid" id="mealCounterGrid">
-              <!-- Injected via JS -->
-            </div>
-          </div>
-        </section>
-
         <!-- ============================================== -->
         <!-- VIEW 5: STUDENT LOANS & DEBTS (দেনা-পাওনা)    -->
         <!-- ============================================== -->
@@ -1529,7 +1428,7 @@
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
             <div>
               <h2 style="font-size: 20px; font-weight: 800;">Loans & Debts Management (দেনা-পাওনা)</h2>
-              <p style="font-size: 12px; color: var(--text-muted);">Track money borrowed from classmates, mess manager, or campus canteen, and money lent out.</p>
+              <p style="font-size: 12px; color: var(--text-muted);">Track money borrowed from classmates, friends or the campus canteen, and money lent out.</p>
             </div>
             <button class="btn btn-primary btn-sm" onclick="openLoanModal()">+ Add Loan / Debt</button>
           </div>
@@ -1580,21 +1479,16 @@
           <div class="grid-3">
             <div class="card">
               <div class="card-title">No-Spend Day Streak</div>
-              <div style="font-size: 32px; font-weight: 800; color: var(--success-green); margin: 6px 0;">3 Days 🔥</div>
+              <div style="font-size: 32px; font-weight: 800; color: var(--success-green); margin: 6px 0;" id="noSpendStreakStat">0 Days 🔥</div>
               <div style="font-size: 11px; color: var(--text-muted);">Days where total expenditure was ৳0 or under ৳30</div>
             </div>
 
             <div class="card">
               <div class="card-title">Average Daily Spending</div>
-              <div style="font-size: 32px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 6px 0;" id="avgDailySpendStat">৳265</div>
-              <div style="font-size: 11px; color: var(--text-muted);">Calculated across the past 20 days</div>
+              <div style="font-size: 32px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 6px 0;" id="avgDailySpendStat">৳0</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Calculated across current month</div>
             </div>
 
-            <div class="card">
-              <div class="card-title">Outside Food vs Mess Food</div>
-              <div style="font-size: 32px; font-weight: 800; color: var(--warning-orange); margin: 6px 0;">34% / 66%</div>
-              <div style="font-size: 11px; color: var(--text-muted);">৳1,450 spent on restaurants & fast food this month</div>
-            </div>
           </div>
 
           <!-- Category Spending Breakdown -->
@@ -1630,8 +1524,8 @@
             <!-- Recurring Bills -->
             <div class="card">
               <div class="card-title">
-                <span>Recurring Student Bills</span>
-                <span class="badge badge-warning">Due Soon</span>
+                <span>Recurring Bills</span>
+                <button class="btn btn-outline btn-sm" onclick="addRecurringBill()">+ Add Bill</button>
               </div>
               <div id="recurringBillsList" style="margin-top: 14px;">
                 <!-- Injected via JS -->
@@ -1655,38 +1549,62 @@
               <div class="card-title">Student Profile</div>
               <div class="form-group">
                 <label class="form-label">Student Name</label>
-                <input type="text" class="form-input" id="cfgStudentName" value="Nafis Iqbal">
+                <input type="text" class="form-input" id="cfgStudentName" value="">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cfgLogin">Login name (used to sign in)</label>
+                <input type="text" class="form-input" id="cfgLogin" value="" autocapitalize="none" spellcheck="false">
               </div>
               <div class="form-group">
                 <label class="form-label">University / College</label>
-                <input type="text" class="form-input" id="cfgUniversity" value="University of Dhaka (DU)">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Mess / Hostel / Hall Name</label>
-                <input type="text" class="form-input" id="cfgMessName" value="Green View Mess (রুম ৩বি)">
+                <input type="text" class="form-input" id="cfgUniversity" value="">
               </div>
               <div class="form-group">
                 <label class="form-label">Monthly Expected Allowance (৳)</label>
-                <input type="number" class="form-input" id="cfgMonthlyAllowance" value="8000">
+                <input type="number" class="form-input" id="cfgMonthlyAllowance" value="0">
               </div>
               <div class="form-group">
                 <label class="form-label">Emergency Fund Reserve (৳)</label>
-                <input type="number" class="form-input" id="cfgEmergencyReserve" value="1000">
+                <input type="number" class="form-input" id="cfgEmergencyReserve" value="0">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cfgCycleDay">My 30-day cycle starts on (day my money arrives)</label>
+                <select class="form-select" id="cfgCycleDay" onchange="updateCyclePreview()"></select>
+                <div id="cfgCyclePreview" style="font-size: 12px; color: var(--text-muted); margin-top: 6px;"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Change Password (leave blank to keep)</label>
+                <input type="password" class="form-input" id="cfgNewPassword" placeholder="New password" autocomplete="new-password">
               </div>
               <button class="btn btn-primary" onclick="saveProfileSettings()">Save Profile Changes</button>
             </div>
 
             <!-- Data Management & Backup -->
             <div class="card">
-              <div class="card-title">Data Storage & Backup (Offline-First)</div>
+              <div class="card-title">Your Data &amp; Backups</div>
               <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
-                All your financial entries are safely persisted locally in your browser's encrypted storage. 
-                You can download a complete JSON backup anytime or export your transactions to CSV for Excel.
+                Every entry is saved in the SQLite database on your PC (<span class="mono">data/hishab.db</span>).
+                A backup copy is made automatically every day in <span class="mono">data/backups/</span> (last 30 days kept).
+                You can also download a copy of the database, export to CSV for Excel, or move data in with a JSON backup.
               </p>
 
               <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div id="inviteCard" style="display:none; padding: 14px; border: 1px dashed var(--soft-blue); border-radius: var(--radius-sm); background: var(--bg-surface-elevated);">
+                  <div style="font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Invite a friend</div>
+                  <div style="font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px;">
+                    Send them this site's link and this code. They tap <b>Create an account</b> and get their own private data.
+                  </div>
+                  <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <span class="mono" id="inviteCodeVal" style="font-size: 20px; font-weight: 800; letter-spacing: 0.06em;">—</span>
+                    <button class="btn btn-outline btn-sm" onclick="copyInvite()">Copy invite</button>
+                    <button class="btn btn-ghost btn-sm" onclick="regenerateInvite()">New code</button>
+                  </div>
+                </div>
+                <button class="btn btn-primary" id="dbBackupBtn" onclick="downloadDatabaseBackup()">
+                  <span>🗄️</span> Download Database Backup (.db)
+                </button>
                 <button class="btn btn-outline" onclick="exportDataJSON()">
-                  <span>💾</span> Download Complete JSON Backup
+                  <span>💾</span> Download JSON Backup
                 </button>
                 <label class="btn btn-outline" style="cursor: pointer;">
                   <span>📂</span> Restore from JSON Backup
@@ -1695,7 +1613,10 @@
                 <button class="btn btn-outline" onclick="exportTransactionsCSV()">
                   <span>📊</span> Export Transactions to CSV
                 </button>
-                <button class="btn btn-danger btn-sm" style="margin-top: 14px;" onclick="resetAllToZero()">
+                <button class="btn btn-outline btn-sm" style="margin-top: 14px;" onclick="submitLogout()">
+                  🔒 Lock Hishab on this device
+                </button>
+                <button class="btn btn-danger btn-sm" style="margin-top: 4px;" onclick="resetAllToZero()">
                   🔄 Reset All Amounts to ৳0 (Clean Slate)
                 </button>
               </div>
@@ -1714,10 +1635,6 @@
         <div class="mobile-nav-item" onclick="switchView('wallets')">
           <span class="icon">💳</span>
           <span>Wallets</span>
-        </div>
-        <div class="mobile-nav-item" onclick="switchView('mess')">
-          <span class="icon">🏠</span>
-          <span>Mess</span>
         </div>
         <div class="mobile-nav-item" onclick="switchView('loans')">
           <span class="icon">🤝</span>
@@ -1776,6 +1693,11 @@
         </select>
       </div>
 
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-input mono" id="modalExpDate">
+      </div>
+
       <button class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="submitNewExpense()">
         Log Expense
       </button>
@@ -1809,6 +1731,18 @@
           <option value="Bank">Bank Account</option>
           <option value="Cash">Cash (নগদ টাকা)</option>
           <option value="Nagad">Nagad</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Income Category</label>
+        <select class="form-select" id="modalIncCategory">
+          <option value="Family Allowance">Family Allowance (পারিবারিক ভাতা / হাতখরচ)</option>
+          <option value="Tuition Income">Tuition Income (টিউশন)</option>
+          <option value="Freelancing">Freelancing (ফ্রিল্যান্সিং)</option>
+          <option value="Scholarship">Scholarship (বৃত্তি / স্কলারশিপ)</option>
+          <option value="Part-time Job">Part-time Job (পার্ট-টাইম চাকরি)</option>
+          <option value="Other Income">Other Income (অন্যান্য আয়)</option>
         </select>
       </div>
 
@@ -1869,53 +1803,6 @@
   </div>
 
   <!-- ============================================== -->
-  <!-- MODAL 4: SPLIT MESS EXPENSE MODAL              -->
-  <!-- ============================================== -->
-  <div class="modal-overlay" id="modalSplit">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title">+ Split Hostel / Mess Expense</div>
-        <button class="modal-close" onclick="closeModal('modalSplit')">✕</button>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Item / Purpose</label>
-        <input type="text" class="form-input" id="splitTitleInput" placeholder="e.g. Mess Weekly Bazaar, Wi-Fi Bill, Cook Fee">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Total Amount (৳ Taka)</label>
-        <input type="number" class="form-input mono" id="splitAmountInput" placeholder="e.g. 1200" style="font-size: 18px; font-weight: 700;">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Who Paid?</label>
-        <select class="form-select" id="splitPayerSelect">
-          <option value="Me">I Paid (User pays on behalf of mess)</option>
-          <option value="Tanvir">Tanvir Paid</option>
-          <option value="Sakib">Sakib Paid</option>
-          <option value="Rahim">Rahim Paid</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Split Type</label>
-        <select class="form-select" id="splitTypeSelect">
-          <option value="equal">Equal Split (সমান ভাগে ৪ জন)</option>
-        </select>
-      </div>
-
-      <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 14px;">
-        Zero double-counting: Only your personal 1/4th share (৳300) is logged as your food expense; the remaining ৳900 is recorded as receivable debt from roommates.
-      </p>
-
-      <button class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="submitMessSplit()">
-        Record Split Expense
-      </button>
-    </div>
-  </div>
-
-  <!-- ============================================== -->
   <!-- MODAL 5: ADD STUDENT LOAN / DEBT (দেনা-পাওনা)  -->
   <!-- ============================================== -->
   <div class="modal-overlay" id="modalLoan">
@@ -1935,7 +1822,7 @@
 
       <div class="form-group">
         <label class="form-label">Person / Shop Name</label>
-        <input type="text" class="form-input" id="loanPersonInput" placeholder="e.g. Fahim (Classmate), Hall Canteen, Mess Manager">
+        <input type="text" class="form-input" id="loanPersonInput" placeholder="e.g. Fahim (Classmate), Hall Canteen">
       </div>
 
       <div class="form-group">
@@ -1955,37 +1842,6 @@
 
       <button class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="submitNewLoan()">
         Save Debt Record
-      </button>
-    </div>
-  </div>
-
-  <!-- ============================================== -->
-  <!-- MODAL 6: ADD ROOMMATE MODAL                    -->
-  <!-- ============================================== -->
-  <div class="modal-overlay" id="modalRoommate">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title">+ Add New Roommate (রুমমেট যোগ করুন)</div>
-        <button class="modal-close" onclick="closeModal('modalRoommate')">✕</button>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Roommate Name</label>
-        <input type="text" class="form-input" id="rmNameInput" placeholder="e.g. Mahir, Abrar, Farhan">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Room / Bed Identifier</label>
-        <input type="text" class="form-input" id="rmRoomInput" placeholder="e.g. Room 3A, Bed 2">
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Initial Dining Deposit (৳ Taka)</label>
-        <input type="number" class="form-input mono" id="rmDepositInput" placeholder="e.g. 2000" style="font-size: 18px; font-weight: 700;">
-      </div>
-
-      <button class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="submitNewRoommate()">
-        Add Roommate to Mess
       </button>
     </div>
   </div>
@@ -2015,13 +1871,12 @@
       <div class="form-group">
         <label class="form-label">Category</label>
         <select class="form-select" id="editTxnCategory">
-          <option value="Food">🍔 Food & Mess (খাবার)</option>
+          <option value="Food">🍔 Food (খাবার)</option>
           <option value="Accommodation">🏠 Accommodation & Rent (বাসা/হল)</option>
           <option value="Transportation">🚌 Transportation (যাতায়াত)</option>
           <option value="Education">📚 Education & Books (পড়াশোনা)</option>
           <option value="Personal">🛍️ Personal & Entertainment</option>
           <option value="Income">💰 Income (টাকা প্রাপ্তি)</option>
-          <option value="Mess">🍲 Mess Shared (মেস খরচ)</option>
         </select>
       </div>
 
@@ -2070,7 +1925,7 @@
       <div style="font-size: 12px; font-weight: 700; color: var(--text-muted); margin: 12px 0 6px;">CATEGORY LIMITS (৳)</div>
       
       <div class="form-group">
-        <label class="form-label">Food & Mess (খাবার)</label>
+        <label class="form-label">Food (খাবার)</label>
         <input type="number" class="form-input mono" id="budgetFoodInput" placeholder="e.g. 4000">
       </div>
 
@@ -2132,7 +1987,7 @@
   <div class="modal-overlay" id="modalAuth">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title" id="authModalTitle">Student Account & Database Sync</div>
+        <div class="modal-title" id="authModalTitle">My Account</div>
         <button class="modal-close" onclick="closeModal('modalAuth')">✕</button>
       </div>
 
@@ -2146,18 +2001,16 @@
       <div id="authLoginForm">
         <div class="form-group">
           <label class="form-label">Email or Student ID</label>
-          <input type="email" class="form-input" id="loginEmail" placeholder="demo@hishab.app" value="demo@hishab.app">
+          <input type="email" class="form-input" id="loginEmail" placeholder="(optional)" value="">
         </div>
         <div class="form-group">
           <label class="form-label">Password</label>
-          <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" value="demo123">
+          <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" value="">
         </div>
         <button class="btn btn-primary" style="width: 100%; padding: 12px; margin-bottom: 10px;" onclick="submitLogin()">
           Sign In to Hishab
         </button>
-        <button class="btn btn-outline" style="width: 100%; padding: 10px; font-size: 12px; border-color: var(--soft-blue); color: var(--soft-blue);" onclick="submitDemoLogin()">
-          ⚡ Quick 1-Click Demo Student Sign In
-        </button>
+
       </div>
 
       <!-- Register Form -->
@@ -2169,10 +2022,6 @@
         <div class="form-group">
           <label class="form-label">University / College</label>
           <input type="text" class="form-input" id="regUniversity" placeholder="e.g. University of Dhaka, BUET, RUET">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Mess / Hall / Hostel Name</label>
-          <input type="text" class="form-input" id="regMess" placeholder="e.g. Shahidullah Hall, Green View Mess">
         </div>
         <div class="form-group">
           <label class="form-label">Email</label>
@@ -2190,16 +2039,117 @@
       <!-- Logged In State Box (when authenticated) -->
       <div id="authProfileBox" style="display: none; text-align: center; padding: 10px 0;">
         <div class="avatar" style="width: 56px; height: 56px; margin: 0 auto 10px; font-size: 22px;" id="authAvatarBig">N</div>
-        <div style="font-size: 16px; font-weight: 800;" id="authNameDisplay">Nafis Iqbal</div>
-        <div style="font-size: 12px; color: var(--text-muted);" id="authEmailDisplay">demo@hishab.app</div>
+        <div style="font-size: 16px; font-weight: 800;" id="authNameDisplay"></div>
+        <div style="font-size: 12px; color: var(--text-muted);" id="authEmailDisplay"></div>
         <div style="margin: 14px 0; padding: 10px; background: var(--bg-surface-elevated); border-radius: var(--radius-sm); font-size: 11px; color: var(--success-green); font-weight: 700;">
-          🟢 Connected to SQLite Database (data/hishab.db)
+          🟢 Saving to your database (data/hishab.db)
         </div>
         <button class="btn btn-danger btn-sm" style="width: 100%;" onclick="submitLogout()">
-          Log Out / Switch Account
+          🔒 Lock / Sign Out
         </button>
       </div>
 
+    </div>
+  </div>
+
+  <!-- PERSONAL LOCK SCREEN (first-run setup + unlock) -->
+  <style>
+    #lockScreen { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
+      padding: 16px; background: var(--bg-page, #F8FAFC); overflow-y: auto; }
+    #lockScreen.active { display: flex; }
+    #lockScreen .lock-card { width: 100%; max-width: 400px; background: var(--bg-surface, #fff); border: 1px solid var(--border-subtle);
+      border-radius: 16px; padding: 28px 24px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    #lockScreen .lock-logo { font-size: 30px; font-weight: 800; text-align: center; margin-bottom: 2px; }
+    #lockScreen .lock-sub { font-size: 13px; color: var(--text-muted); text-align: center; margin-bottom: 22px; }
+    #lockScreen .lock-err { color: var(--danger-red); font-size: 12px; min-height: 16px; margin: 4px 0 10px; }
+    #lockScreen .lock-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #offlineBanner { position: fixed; top: 0; left: 0; right: 0; z-index: 9000; display: none; padding: 8px 16px; text-align: center;
+      font-size: 12px; font-weight: 700; background: var(--warning-orange, #F59E0B); color: #111; }
+  </style>
+  <div id="offlineBanner">⚠️ Can't reach Hishab right now (no internet?) — changes won't be saved until it's back. <a href="#" onclick="location.reload();return false;" style="color:#111;text-decoration:underline;">Retry</a></div>
+  <div id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-logo">হিসাব</div>
+      <div class="lock-sub" id="lockSubtitle">Your personal expense tracker</div>
+
+      <div id="lockSetup" style="display:none;">
+        <div class="form-group" id="setupInviteGroup" style="display:none;">
+          <label class="form-label" for="setupInvite">Invite code (ask the person who gave you this link)</label>
+          <input type="text" class="form-input mono" id="setupInvite" placeholder="HSB-XXXXXX" autocomplete="off" autocapitalize="characters" style="text-transform: uppercase;">
+        </div>
+        <div class="lock-row">
+          <div class="form-group">
+            <label class="form-label" for="setupName">Your name</label>
+            <input type="text" class="form-input" id="setupName" placeholder="e.g. Nafis" autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setupLogin">Login name</label>
+            <input type="text" class="form-input" id="setupLogin" placeholder="e.g. nafis" autocomplete="username" autocapitalize="none" spellcheck="false">
+          </div>
+        </div>
+        <div class="lock-row">
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="setupPassword" placeholder="min 8 chars" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm</label>
+            <input type="password" class="form-input" id="setupPassword2" autocomplete="new-password">
+          </div>
+        </div>
+        <div style="font-size: 12px; font-weight: 700; margin: 6px 0 8px; color: var(--text-secondary);">Money you have right now (optional)</div>
+        <div class="lock-row">
+          <div class="form-group"><label class="form-label">Cash ৳</label><input type="number" class="form-input mono" id="setupCash" placeholder="0" min="0"></div>
+          <div class="form-group"><label class="form-label">bKash ৳</label><input type="number" class="form-input mono" id="setupBkash" placeholder="0" min="0"></div>
+          <div class="form-group"><label class="form-label">Nagad ৳</label><input type="number" class="form-input mono" id="setupNagad" placeholder="0" min="0"></div>
+          <div class="form-group"><label class="form-label">Bank ৳</label><input type="number" class="form-input mono" id="setupBank" placeholder="0" min="0"></div>
+        </div>
+        <div class="lock-row">
+          <div class="form-group">
+            <label class="form-label">Monthly money ৳</label>
+            <input type="number" class="form-input mono" id="setupAllowance" placeholder="0" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="setupCycleDay">Arrives on day</label>
+            <select class="form-select" id="setupCycleDay"></select>
+          </div>
+        </div>
+        <div style="font-size: 11px; color: var(--text-muted); margin: -4px 0 8px;">Your budget cycle runs from this day to the day before it next month. You can change it later in Settings.</div>
+        <div class="lock-err" id="setupError"></div>
+        <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="submitOwnerSetup()" id="setupSubmitBtn">Start using Hishab</button>
+        <div style="font-size: 11px; color: var(--text-muted); text-align:center; margin-top: 12px;">Your money data is private to your account.</div>
+        <div id="setupToSignIn" style="display:none; text-align:center; margin-top: 10px; font-size: 13px;">
+          Already have an account? <a href="#" onclick="showLockScreen('unlock'); return false;" style="color: var(--soft-blue); font-weight: 700;">Sign in</a>
+        </div>
+      </div>
+
+      <div id="lockUnlock" style="display:none;">
+        <div class="form-group">
+          <label class="form-label" for="unlockLogin">Login name</label>
+          <input type="text" class="form-input" id="unlockLogin" placeholder="e.g. nafis" autocomplete="username" autocapitalize="none" spellcheck="false"
+                 onkeydown="if(event.key==='Enter') document.getElementById('unlockPassword').focus()">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="unlockPassword">Password</label>
+          <input type="password" class="form-input" id="unlockPassword" placeholder="••••••••" autocomplete="current-password"
+                 onkeydown="if(event.key==='Enter') submitUnlock()">
+        </div>
+        <div class="lock-err" id="unlockError"></div>
+        <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="submitUnlock()">Sign in</button>
+        <div style="text-align:center; margin-top: 12px; font-size: 13px;">
+          New here? <a href="#" onclick="showLockScreen('setup'); return false;" style="color: var(--soft-blue); font-weight: 700;">Create an account</a>
+        </div>
+        <div style="font-size: 11px; color: var(--text-muted); text-align:center; margin-top: 12px;">
+          Forgot your password? Ask the owner of this Hishab to reset it for you.
+        </div>
+      </div>
+
+      <div id="lockOffline" style="display:none; text-align:center;">
+        <div style="font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">
+          Can't reach Hishab right now.<br>Check your internet connection (or, if you run it on your PC, that <b>start-server.bat</b> is open), then try again.
+        </div>
+        <button class="btn btn-primary" style="width:100%; padding:12px;" onclick="location.reload()">Try again</button>
+      </div>
     </div>
   </div>
 
@@ -2219,9 +2169,8 @@
       isDark: false,
       isSimulatorMode: false,
       isSurvivalMode: false,
-      studentName: 'Nafis Iqbal',
-      university: 'University of Dhaka',
-      messName: 'Hostel / Mess',
+      studentName: '',
+      university: '',
       monthlyAllowance: 0,
       emergencyReserve: 0,
       unpaidBills: 0,
@@ -2235,9 +2184,6 @@
         Bank: 0
       },
       transactions: [],
-      roommates: [],
-      messExpenses: [],
-      messBazaarTotal: 0,
       loans: [],
       budgets: {
         Food: { limit: 0, spent: 0 },
@@ -2302,7 +2248,7 @@
       const mobileNavLinks = document.querySelectorAll('.mobile-nav-item');
       const mapping = {
         'dashboard': [0, 0],
-        'transactions': [1, 4],
+        'transactions': [1, 3],
         'income': [2, 0],
         'expenses': [3, 0],
         'monthlySummary': [4, 0],
@@ -2310,9 +2256,8 @@
         'analytics': [6, 0],
         'savingsGoals': [7, 0],
         'wallets': [8, 1],
-        'mess': [9, 2],
-        'loans': [10, 3],
-        'settings': [11, 0]
+        'loans': [9, 2],
+        'settings': [10, 0]
       };
       if (mapping[viewName]) {
         if (navLinks[mapping[viewName][0]]) navLinks[mapping[viewName][0]].classList.add('active');
@@ -2331,7 +2276,6 @@
         'expenses': ['Expenses Management (সকল খরচ)', 'Real-time category audit and 3-second rapid logs'],
         'monthlySummary': ['Monthly Financial Summary & Archive', 'Independent monthly balances, savings rate & historical archive'],
         'savingsGoals': ['Savings Goals (সঞ্চয়ের লক্ষ্য)', 'Target-driven student savings with milestone progress tracking'],
-        'mess': ['Hostel & Mess Manager', 'Dining Meal Counter & Meal Rate Engine'],
         'loans': ['Loans & Debts (দেনা-পাওনা)', 'Track money borrowed from or lent to classmates and canteens'],
         'analytics': ['Student Spending Intelligence', '7-Day trends, category distributions & student insights'],
         'budgets': ['Monthly Budgets & Recurring Bills', 'Category limits & upcoming bill reminders'],
@@ -2378,33 +2322,169 @@
           const opts = { method, headers };
           if (body) opts.body = JSON.stringify(body);
           const res = await fetch(endpoint, opts);
-          if (res.status === 401) {
+          setOffline(false);
+          const isAuthCall = endpoint.startsWith('/api/auth/');
+          if (res.status === 401 && !isAuthCall) {
             this.token = '';
-            localStorage.removeItem('hishab_auth_token');
+            try { localStorage.removeItem('hishab_auth_token'); } catch (e) {}
             updateAuthUI(null);
+            showLockScreen('unlock');
             return { error: 'Unauthorized' };
           }
-          return await res.json();
+          let json = {};
+          try { json = await res.json(); } catch (e) { json = { error: 'Server error (' + res.status + ')' }; }
+          if (!res.ok && !json.error) json.error = 'Server error (' + res.status + ')';
+          if (method !== 'GET' && !isAuthCall) {
+            if (json.error) showToast(json.error, '⚠️');
+            scheduleSync();   // the database is the source of truth: always re-read after a write
+          }
+          return json;
         } catch (err) {
-          console.warn('API fetch error (running in offline/local mode):', err);
-          return { offline: true };
+          console.warn('API fetch error:', err);
+          setOffline(true);
+          return { offline: true, error: 'Hishab server is not reachable' };
         }
       }
     };
 
     let currentUser = null;
+    let _syncTimer = null;
+    function scheduleSync() {
+      clearTimeout(_syncTimer);
+      _syncTimer = setTimeout(() => checkAuthAndSync(false), 120);
+    }
+    function setOffline(isOffline) {
+      const b = document.getElementById('offlineBanner');
+      if (b) b.style.display = isOffline ? 'block' : 'none';
+    }
+
+    // ---------- Personal lock screen ----------
+    function showLockScreen(mode) {
+      const ls = document.getElementById('lockScreen');
+      ['lockSetup', 'lockUnlock', 'lockOffline'].forEach(id => document.getElementById(id).style.display = 'none');
+      const sub = document.getElementById('lockSubtitle');
+      if (mode === 'setup') {
+        const inviting = window._inviteRequired !== false && window._hasOwner !== false;
+        document.getElementById('lockSetup').style.display = 'block';
+        document.getElementById('setupInviteGroup').style.display = inviting ? 'block' : 'none';
+        document.getElementById('setupToSignIn').style.display = inviting ? 'block' : 'none';
+        document.getElementById('setupSubmitBtn').innerText = inviting ? 'Create my account' : 'Start using Hishab';
+        sub.innerText = inviting ? 'Create your own account' : 'Welcome! Set up your personal tracker.';
+      } else if (mode === 'offline') {
+        document.getElementById('lockOffline').style.display = 'block';
+        sub.innerText = 'Not connected';
+      } else {
+        document.getElementById('lockUnlock').style.display = 'block';
+        sub.innerText = 'Welcome back';
+        const ul = document.getElementById('unlockLogin');
+        let last = '';
+        try { last = localStorage.getItem('hishab_last_login') || ''; } catch (e) {}
+        if (ul && !ul.value) ul.value = last;
+        setTimeout(() => document.getElementById(ul && ul.value ? 'unlockPassword' : 'unlockLogin').focus(), 50);
+      }
+      ls.classList.add('active');
+    }
+    function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
+    function fillCycleDaySelect(id, selected) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!el.options.length) {
+        for (let d = 1; d <= 31; d++) {
+          const o = document.createElement('option');
+          o.value = d;
+          o.textContent = ordinal(d) + (d === 1 ? ' (start of month)' : d >= 29 ? ' (or last day)' : '');
+          el.appendChild(o);
+        }
+      }
+      el.value = String(selected || 1);
+    }
+    // Same rule as the server: from the chosen day until the day before it next month
+    function cycleBoundsFor(day, today) {
+      const t = today || new Date();
+      const on = (y, m) => new Date(y, m, Math.min(day, new Date(y, m + 1, 0).getDate()));
+      let start = on(t.getFullYear(), t.getMonth());
+      const t0 = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+      if (t0 < start) start = on(start.getFullYear(), start.getMonth() - 1);
+      const next = on(start.getFullYear(), start.getMonth() + 1);
+      return { start, next, end: new Date(next.getFullYear(), next.getMonth(), next.getDate() - 1) };
+    }
+    function fmtDay(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
+    function updateCyclePreview() {
+      const day = parseInt(document.getElementById('cfgCycleDay').value) || 1;
+      const b = cycleBoundsFor(day);
+      const el = document.getElementById('cfgCyclePreview');
+      if (el) el.innerText = `Current cycle: ${fmtDay(b.start)} – ${fmtDay(b.end)}. Next one starts ${fmtDay(b.next)}.`;
+    }
+    window.addEventListener('DOMContentLoaded', () => fillCycleDaySelect('setupCycleDay', 1));
+
+    function rememberLogin(user) {
+      try { if (user && user.email) localStorage.setItem('hishab_last_login', user.email); } catch (e) {}
+    }
+    function hideLockScreen() { document.getElementById('lockScreen').classList.remove('active'); }
+
+    async function submitOwnerSetup() {
+      const err = document.getElementById('setupError');
+      const name = document.getElementById('setupName').value.trim();
+      const login = document.getElementById('setupLogin').value.trim().toLowerCase();
+      const invite = document.getElementById('setupInvite').value.trim().toUpperCase();
+      const pw = document.getElementById('setupPassword').value;
+      const pw2 = document.getElementById('setupPassword2').value;
+      err.innerText = '';
+      if (!name) { err.innerText = 'Please enter your name.'; return; }
+      if (!/^[a-z0-9][a-z0-9._@+-]{2,59}$/.test(login)) { err.innerText = 'Login name: at least 3 letters or numbers, no spaces.'; return; }
+      if (document.getElementById('setupInviteGroup').style.display !== 'none' && !invite) { err.innerText = 'Enter the invite code you were given.'; return; }
+      const minPw = window._minPassword || 4;
+      if (pw.length < minPw) { err.innerText = `Password must be at least ${minPw} characters.`; return; }
+      if (pw !== pw2) { err.innerText = 'Passwords do not match.'; return; }
+      const num = id => parseFloat(document.getElementById(id).value) || 0;
+      const res = await API.request('/api/auth/register', 'POST', {
+        name, login, invite_code: invite, password: pw, confirm_password: pw2,
+        monthly_allowance: num('setupAllowance'),
+        cycle_day: parseInt(document.getElementById('setupCycleDay').value) || 1,
+        opening_balances: { Cash: num('setupCash'), bKash: num('setupBkash'), Nagad: num('setupNagad'), Bank: num('setupBank') }
+      });
+      if (res && res.token) {
+        API.token = res.token;
+        try { localStorage.setItem('hishab_auth_token', res.token); } catch (e) {}
+        hideLockScreen();
+        await checkAuthAndSync();
+        showToast(`Welcome, ${name}! Everything you add is saved to your database.`);
+      } else {
+        err.innerText = (res && res.error) || 'Setup failed.';
+      }
+    }
+
+    async function submitUnlock() {
+      const err = document.getElementById('unlockError');
+      const pw = document.getElementById('unlockPassword').value;
+      const login = document.getElementById('unlockLogin').value.trim().toLowerCase();
+      err.innerText = '';
+      if (!login) { err.innerText = 'Enter your login name.'; return; }
+      if (!pw) { err.innerText = 'Enter your password.'; return; }
+      const res = await API.request('/api/auth/login', 'POST', { login, password: pw });
+      if (res && res.token) {
+        API.token = res.token;
+        try { localStorage.setItem('hishab_auth_token', res.token); } catch (e) {}
+        document.getElementById('unlockPassword').value = '';
+        hideLockScreen();
+        await checkAuthAndSync();
+      } else {
+        err.innerText = (res && res.error) || 'Could not unlock.';
+      }
+    }
 
     function openAuthModal() {
       if (currentUser) {
         document.getElementById('authProfileBox').style.display = 'block';
         document.getElementById('authLoginForm').style.display = 'none';
         document.getElementById('authRegisterForm').style.display = 'none';
+        document.getElementById('tabSignInBtn').parentElement.style.display = 'none';
         document.getElementById('authNameDisplay').innerText = currentUser.name;
         document.getElementById('authEmailDisplay').innerText = currentUser.email;
         document.getElementById('authAvatarBig').innerText = currentUser.name ? currentUser.name[0].toUpperCase() : 'U';
       } else {
-        document.getElementById('authProfileBox').style.display = 'none';
-        switchAuthTab('login');
+        showLockScreen('unlock');
+        return;
       }
       document.getElementById('modalAuth').classList.add('active');
     }
@@ -2465,7 +2545,6 @@
     async function submitRegister() {
       const name = document.getElementById('regName').value.trim();
       const university = document.getElementById('regUniversity').value.trim();
-      const mess_name = document.getElementById('regMess').value.trim();
       const email = document.getElementById('regEmail').value.trim();
       const password = document.getElementById('regPassword').value.trim();
 
@@ -2474,7 +2553,7 @@
         return;
       }
 
-      const res = await API.request('/api/auth/register', 'POST', { name, university, mess_name, email, password });
+      const res = await API.request('/api/auth/register', 'POST', { name, university, email, password });
       if (res && res.token) {
         API.token = res.token;
         localStorage.setItem('hishab_auth_token', res.token);
@@ -2491,9 +2570,11 @@
       API.token = '';
       localStorage.removeItem('hishab_auth_token');
       currentUser = null;
+      if (window._hishabSSE) { try { window._hishabSSE.close(); } catch (e) {} }
       updateAuthUI(null);
       closeModal('modalAuth');
-      showToast('Logged out. Switched to offline view.');
+      try { localStorage.removeItem('hishab_state_v2'); } catch (e) {}
+      showLockScreen('unlock');
     }
 
     function updateAuthUI(user) {
@@ -2502,7 +2583,7 @@
       if (user) {
         label.innerText = user.name ? user.name.split(' ')[0] : 'Account';
         document.getElementById('sidebarStudentName').innerText = user.name;
-        document.getElementById('sidebarMessName').innerText = user.mess_name || '';
+        document.getElementById('sidebarSubtitle').innerText = user.university || 'Saved on this PC';
         document.getElementById('sidebarAvatar').innerText = user.name ? user.name[0].toUpperCase() : 'U';
       } else {
         label.innerText = 'Sign In';
@@ -2511,38 +2592,64 @@
 
     async function checkAuthAndSync(initSSE = true) {
       if (!API.token) {
-        // Auto-login with Demo account if no token exists
-        const demoRes = await API.request('/api/auth/demo', 'POST');
-        if (demoRes && demoRes.token) {
-          API.token = demoRes.token;
-          localStorage.setItem('hishab_auth_token', demoRes.token);
-        }
+        const st = await API.request('/api/auth/status', 'GET');
+        if (st.offline) { showLockScreen('offline'); return; }
+        window._ownerName = st.ownerName;
+        window._minPassword = st.minPassword || 4;
+        const sp = document.getElementById('setupPassword');
+        if (sp) sp.placeholder = `min ${window._minPassword} chars`;
+        window._hasOwner = !!st.hasOwner;
+        window._inviteRequired = !!st.inviteRequired;
+        showLockScreen(st.hasOwner ? 'unlock' : 'setup');
+        return;
       }
 
       const sync = await API.request('/api/sync', 'GET');
       if (sync && sync.user) {
+        hideLockScreen();
         applySyncData(sync);
         if (initSSE) initRealtimeSync();
+      } else if (sync && sync.offline && !(state.transactions && state.transactions.length) && !state.studentName) {
+        showLockScreen('offline');
       }
     }
 
     function applySyncData(sync) {
       state.isEmptyState = Boolean(sync.isEmptyState);
+      state.isOwner = Boolean(sync.isOwner);
+      state.loginName = sync.user.email || '';
+      rememberLogin(sync.user);
+      const ic = document.getElementById('inviteCard');
+      if (ic) ic.style.display = state.isOwner ? 'block' : 'none';
+      const dbb = document.getElementById('dbBackupBtn');
+      if (dbb) dbb.style.display = state.isOwner ? '' : 'none';
+      if (state.isOwner && !window._inviteLoaded) {
+        window._inviteLoaded = true;
+        API.request('/api/invite', 'GET').then(r => { if (r.code) { window._inviteCode = r.code; document.getElementById('inviteCodeVal').innerText = r.code; } });
+      }
       state.wallets = sync.wallets || { Cash: 0, bKash: 0, Nagad: 0, Rocket: 0, Bank: 0 };
       state.transactions = sync.transactions || [];
-      state.roommates = sync.roommates || [];
-      state.messExpenses = sync.messExpenses || [];
-      state.messBazaarTotal = sync.messBazaarTotal !== undefined ? sync.messBazaarTotal : 0;
       state.loans = sync.loans || [];
       state.budgets = sync.budgets || {};
       state.recurringBills = sync.recurringBills || [];
-      state.savingsGoals = sync.savingsGoals || state.savingsGoals || [];
+      state.savingsGoals = sync.savingsGoals || [];
       state.studentName = sync.user.name;
       state.university = sync.user.university || '';
-      state.messName = sync.user.mess_name || '';
       state.monthlyAllowance = sync.user.monthly_allowance || 0;
       state.emergencyReserve = sync.user.emergency_reserve || 0;
       state.todaySpent = sync.todaySpent || 0;
+      state.cycleDay = Math.min(31, Math.max(1, parseInt(sync.user.budget_cycle_start_day) || 1));
+      (function () {
+        const b = cycleBoundsFor(state.cycleDay);
+        const c = sync.cycle || {};
+        const parse = (iso, fallback) => iso ? new Date(iso + 'T00:00:00') : fallback;
+        const start = parse(c.start, b.start), end = parse(c.end, b.end), next = parse(c.nextStart, b.next);
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        state.daysRemainingInCycle = c.daysLeft || Math.max(1, Math.round((next - today) / 86400000));
+        state.nextAllowanceDate = next.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+        state.cycleLabel = `${fmtDay(start)} – ${fmtDay(end)}`;
+      })();
+      document.querySelectorAll('.cycle-range-label').forEach(el => { el.innerText = state.cycleLabel; });
       state.monthlyTotals = {
         income: sync.monthIncome || 0,
         expense: sync.monthExpense || 0,
@@ -2561,12 +2668,16 @@
     }
 
     // Modal Control
-    function openExpenseModal() { document.getElementById('modalExpense').classList.add('active'); }
+    function todayISO() { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
+    function escapeHtml(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function openExpenseModal() {
+      const d = document.getElementById('modalExpDate');
+      if (d && !d.value) d.value = todayISO();
+      document.getElementById('modalExpense').classList.add('active');
+    }
     function openIncomeModal() { document.getElementById('modalIncome').classList.add('active'); }
     function openTransferModal() { document.getElementById('modalTransfer').classList.add('active'); }
-    function openSplitModal() { document.getElementById('modalSplit').classList.add('active'); }
     function openLoanModal() { document.getElementById('modalLoan').classList.add('active'); }
-    function openAddRoommateModal() { document.getElementById('modalRoommate').classList.add('active'); }
     function openBudgetModal() {
       const total = state.totalBudget || 10000;
       document.getElementById('budgetTotalInput').value = total;
@@ -2583,36 +2694,6 @@
     }
     function closeModal(id) { document.getElementById(id).classList.remove('active'); }
 
-    async function submitNewRoommate() {
-      const name = document.getElementById('rmNameInput').value.trim();
-      const room = document.getElementById('rmRoomInput').value.trim() || 'Room 3B';
-      const dep = parseFloat(document.getElementById('rmDepositInput').value) || 0;
-
-      if (!name) {
-        alert('Please enter a roommate name.');
-        return;
-      }
-
-      state.roommates.push({
-        id: Date.now(),
-        name: name,
-        room: room,
-        balance: 0,
-        meals: 0,
-        deposit: dep
-      });
-
-      closeModal('modalRoommate');
-      document.getElementById('rmNameInput').value = '';
-      document.getElementById('rmRoomInput').value = '';
-      document.getElementById('rmDepositInput').value = '';
-      saveToStorage();
-      renderAll();
-      showToast(`Added ${name} to mess roommate roster!`);
-
-      // Sync to SQLite Database
-      await API.request('/api/roommates', 'POST', { name, room, deposit: dep });
-    }
 
     // Close modal on click overlay
     document.querySelectorAll('.modal-overlay').forEach(el => {
@@ -2667,7 +2748,6 @@
       renderIncomeView();
       renderExpenseView();
       renderSavingsGoals();
-      renderMessSection();
       renderLoansSection();
       renderAnalytics();
       renderBudgets();
@@ -2692,7 +2772,9 @@
 
       document.getElementById('totalBalanceVal').innerText = formatBDT(totalBalance);
       document.getElementById('emergencyReserveVal').innerText = formatBDT(state.emergencyReserve);
-      document.getElementById('daysRemainingHero').innerText = `${state.daysRemainingInCycle} Days`;
+      document.getElementById('daysRemainingHero').innerText = `${state.daysRemainingInCycle} Day${state.daysRemainingInCycle === 1 ? '' : 's'}`;
+      const nah = document.getElementById('nextAllowanceDateHero');
+      if (nah) nah.innerText = state.nextAllowanceDate ? `Next: ${state.nextAllowanceDate}${state.monthlyAllowance ? ' (' + formatBDT(state.monthlyAllowance) + ')' : ''}` : '';
 
       // Calculate current month's totals
       let monthInc = 0;
@@ -2749,9 +2831,31 @@
       if (!barsContainer || !labelsContainer) return;
 
       const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const now = new Date();
+      const currentDay = (now.getDay() + 6) % 7; // 0=Mon, 6=Sun
+      const monday = new Date(now);
+      monday.setDate(now.getDate() - currentDay);
+      monday.setHours(0, 0, 0, 0);
+
+      const weekDaySpent = [0, 0, 0, 0, 0, 0, 0];
+      const expenseTxns = (state.transactions || []).filter(t => t.type === 'expense');
+
+      expenseTxns.forEach(t => {
+        if (!t.date || t.date === 'Today') {
+          weekDaySpent[currentDay] += Number(t.amount || 0);
+          return;
+        }
+        const tDate = new Date(t.date);
+        if (isNaN(tDate.getTime())) return;
+        const diffDays = Math.floor((tDate - monday) / (1000 * 60 * 60 * 24));
+        if (diffDays >= 0 && diffDays < 7) {
+          weekDaySpent[diffDays] += Number(t.amount || 0);
+        }
+      });
+
       const dayData = days.map((day, idx) => ({
         day,
-        spent: idx === 6 ? state.todaySpent : 0
+        spent: weekDaySpent[idx]
       }));
 
       const maxVal = Math.max(...dayData.map(d => d.spent), safeDailyLimit, 100);
@@ -2779,7 +2883,7 @@
       const detailedGrid = document.getElementById('walletsDetailedGrid');
 
       const walletMeta = {
-        Cash: { icon: '💵', color: '#10B981', desc: 'Physical cash in pocket / mess drawer' },
+        Cash: { icon: '💵', color: '#10B981', desc: 'Physical cash in your pocket' },
         bKash: { icon: '📱', color: '#E2136E', desc: 'bKash personal wallet' },
         Nagad: { icon: '🟠', color: '#F7941D', desc: 'Nagad mobile financial service' },
         Rocket: { icon: '🟣', color: '#8C3494', desc: 'DBBL Rocket mobile account' },
@@ -2833,8 +2937,8 @@
       return `
         <tr>
           <td>
-            <div style="font-weight: 700;">${t.title}</div>
-            <div style="font-size: 11px; color: var(--text-muted);">${t.notes || ''}</div>
+            <div style="font-weight: 700;">${escapeHtml(t.title)}</div>
+            <div style="font-size: 11px; color: var(--text-muted);">${escapeHtml(t.notes || '')}</div>
           </td>
           <td><span class="badge badge-primary">${t.category}</span></td>
           <td><b>${t.account}</b></td>
@@ -2866,152 +2970,9 @@
       if (tbody) tbody.innerHTML = filtered.map(t => makeTxnRow(t)).join('');
     }
 
-    // RENDER HOSTEL & MESS MANAGER
-    function renderMessSection() {
-      const ledger = document.getElementById('roommatesLedgerList');
-      const history = document.getElementById('messHistoryList');
-      const mealGrid = document.getElementById('mealCounterGrid');
 
-      // Net mess balance
-      let myCredit = 0;
-      state.roommates.forEach(r => {
-        if (!r.name.includes('(Me)')) myCredit += Math.abs(r.balance);
-      });
-      document.getElementById('messBalanceVal').innerText = '+' + formatBDT(myCredit);
-      document.getElementById('messNetHeroVal').innerText = '+' + formatBDT(myCredit);
 
-      // Meal rate calculation: Total Bazaar / Total Meals
-      const totalMeals = state.roommates.reduce((sum, r) => sum + (r.meals || 0), 0);
-      const mealRate = totalMeals > 0 ? (state.messBazaarTotal / totalMeals) : 0;
-      document.getElementById('messRateHeroVal').innerText = '৳' + mealRate.toFixed(2);
-      document.getElementById('messRateDetailHero').innerText = `Total Bazaar: ${formatBDT(state.messBazaarTotal)} ÷ ${totalMeals} Meals`;
-      document.getElementById('totalMessMealsHero').innerText = totalMeals;
 
-      // Roommate balances ledger
-      if (ledger) {
-        ledger.innerHTML = state.roommates.map(r => `
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-subtle);">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <div class="avatar" style="background: var(--soft-blue);">${r.name[0]}</div>
-              <div>
-                <div style="font-size: 13px; font-weight: 700;">${r.name}</div>
-                <div style="font-size: 11px; color: var(--text-muted);">${r.room} • ${r.meals || 0} Meals</div>
-              </div>
-            </div>
-            <div style="text-align: right;">
-              <div style="font-size: 13px; font-weight: 800; font-family: 'JetBrains Mono', monospace; color: ${r.balance < 0 ? 'var(--success-green)' : 'var(--text-primary)'};">
-                ${r.balance < 0 ? 'Owes ' + formatBDT(Math.abs(r.balance)) : (r.name.includes('(Me)') ? '+' + formatBDT(r.balance) : 'Settled')}
-              </div>
-              ${!r.name.includes('(Me)') ? `<button class="btn btn-ghost btn-sm" style="color: var(--soft-blue); font-size: 11px; padding: 2px 6px;" onclick="settleRoommate(${r.id})">Mark Settled</button>` : ''}
-            </div>
-          </div>
-        `).join('');
-      }
-
-      // Shared expenses history
-      if (history) {
-        history.innerHTML = state.messExpenses.map(e => `
-          <div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border-subtle);">
-            <div>
-              <div style="font-size: 13px; font-weight: 700;">${e.title}</div>
-              <div style="font-size: 11px; color: var(--text-muted);">Paid by ${e.payer} • ${e.date}</div>
-            </div>
-            <div style="font-size: 14px; font-weight: 800; font-family: 'JetBrains Mono', monospace;">${formatBDT(e.total)}</div>
-          </div>
-        `).join('');
-      }
-
-      // Dining Meal Counter cards
-      if (mealGrid) {
-        mealGrid.innerHTML = state.roommates.map(r => {
-          const personalMealCost = Math.round((r.meals || 0) * mealRate);
-          const netDiningBalance = (r.deposit || 0) - personalMealCost;
-          const isDue = netDiningBalance < 0;
-          return `
-            <div class="roommate-meal-card">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <div>
-                  <div style="font-weight: 800; font-size: 14px;">${r.name}</div>
-                  <div style="font-size: 11px; color: var(--text-muted);">Deposit: ${formatBDT(r.deposit || 0)}</div>
-                </div>
-                <div class="badge ${isDue ? 'badge-danger' : 'badge-success'}">
-                  ${isDue ? 'Due: ' + formatBDT(Math.abs(netDiningBalance)) : 'Credit: ' + formatBDT(netDiningBalance)}
-                </div>
-              </div>
-
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px;">
-                <span style="font-size: 12px; font-weight: 600;">Total Meals:</span>
-                <div class="meal-stepper">
-                  <button class="stepper-btn" onclick="stepMeal(${r.id}, -1)">-</button>
-                  <span style="font-size: 16px; font-weight: 800; font-family: 'JetBrains Mono', monospace; width: 32px; text-align: center;">${r.meals || 0}</span>
-                  <button class="stepper-btn" onclick="stepMeal(${r.id}, 1)">+</button>
-                </div>
-              </div>
-
-              <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: right;">
-                Meal Cost: ${formatBDT(personalMealCost)} (@${mealRate.toFixed(1)}/meal)
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    async function stepMeal(roommateId, delta) {
-      const rm = state.roommates.find(r => r.id === roommateId);
-      if (rm) {
-        rm.meals = Math.max(0, (rm.meals || 0) + delta);
-        saveToStorage();
-        renderMessSection();
-
-        // Sync to SQLite Database
-        await API.request('/api/roommates/meal', 'POST', { id: roommateId, delta: delta });
-      }
-    }
-
-    function addMessBazaarExpense() {
-      const amt = prompt('Enter Mess Bazaar Expenditure (৳ Taka):', '1200');
-      if (amt && !isNaN(amt) && parseFloat(amt) > 0) {
-        state.messBazaarTotal += parseFloat(amt);
-        state.messExpenses.unshift({
-          id: Date.now(),
-          title: 'Daily Bazaar (দৈনিক বাজার)',
-          total: parseFloat(amt),
-          payer: 'Nafis (Me)',
-          date: 'Today'
-        });
-        saveToStorage();
-        renderMessSection();
-        showToast(`Added ${formatBDT(parseFloat(amt))} to Mess Bazaar!`);
-      }
-    }
-
-    function copyMessWhatsAppSheet() {
-      const totalMeals = state.roommates.reduce((sum, r) => sum + (r.meals || 0), 0);
-      const mealRate = totalMeals > 0 ? (state.messBazaarTotal / totalMeals).toFixed(2) : '0';
-
-      let text = `📋 *${state.messName} — মিল ও বাজার হিসাব*\n`;
-      text += `📅 তারিখ: ${new Date().toLocaleDateString('bn-BD', { month: 'long', day: 'numeric', year: 'numeric' })}\n`;
-      text += `🛒 মোট বাজার খরচ: ৳${state.messBazaarTotal.toLocaleString()}\n`;
-      text += `🍽️ মোট মিল সংখ্যা: ${totalMeals}\n`;
-      text += `⚡ বর্তমান মিল রেট: ৳${mealRate} / মিল\n\n`;
-      text += `*সদস্যদের মিল ও ব্যালেন্স:* \n`;
-
-      state.roommates.forEach((r, idx) => {
-        const cost = Math.round((r.meals || 0) * parseFloat(mealRate));
-        const net = (r.deposit || 0) - cost;
-        const status = net >= 0 ? `পাবে: ৳${net}` : `দেনা (বকেয়া): ৳${Math.abs(net)}`;
-        text += `${idx + 1}. *${r.name}* — মিল: ${r.meals || 0} টি | খরচ: ৳${cost} | জমা: ৳${r.deposit} (${status})\n`;
-      });
-
-      text += `\n— হিসাব অ্যাপ (Hishab) দ্বারা প্রস্তুতকৃত`;
-
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('Mess sheet copied to clipboard for WhatsApp/Messenger!', '📋');
-      }).catch(() => {
-        alert(text);
-      });
-    }
 
     // RENDER LOANS & DEBTS (দেনা-পাওনা)
     function renderLoansSection() {
@@ -3025,6 +2986,10 @@
       document.getElementById('totalBorrowedVal').innerText = formatBDT(totBorrowed);
       document.getElementById('totalLentVal').innerText = formatBDT(totLent);
       document.getElementById('loansNetVal').innerText = formatBDT(totLent - totBorrowed);
+      document.getElementById('loansNetSub').innerText = (borrowed.length + lent.length) === 0 ? 'No open loans'
+        : `Borrowed: ${formatBDT(totBorrowed)} • Lent: ${formatBDT(totLent)}`;
+      const lb = document.getElementById('loansBadge');
+      if (lb) { lb.innerText = borrowed.length + lent.length; lb.style.display = (borrowed.length + lent.length) ? '' : 'none'; }
 
       if (list) {
         list.innerHTML = state.loans.map(l => {
@@ -3089,32 +3054,87 @@
     // RENDER ANALYTICS & BUDGETS
     function renderAnalytics() {
       const container = document.getElementById('analyticsCategoryBars');
-      if (!container) return;
+      const streakEl = document.getElementById('noSpendStreakStat');
+      const avgEl = document.getElementById('avgDailySpendStat');
 
-      const cats = {
-        'Food': { total: 2450, color: '#F59E0B' },
-        'Accommodation': { total: 1800, color: '#3B82F6' },
-        'Transportation': { total: 680, color: '#10B981' },
-        'Education': { total: 420, color: '#8B5CF6' },
-        'Personal': { total: 350, color: '#EC4899' }
+      const expenseTxns = (state.transactions || []).filter(t => t.type === 'expense');
+
+      const categoryColors = {
+        'Food': '#F59E0B',
+        'Accommodation': '#3B82F6',
+        'Transportation': '#10B981',
+        'Education': '#8B5CF6',
+        'Personal': '#EC4899',
+        'Bills': '#EF4444',
+        'Medical': '#06B6D4',
+        'Other': '#6B7280'
       };
+
+      const cats = {};
+      expenseTxns.forEach(t => {
+        const cat = t.category || 'Other';
+        if (!cats[cat]) {
+          cats[cat] = { total: 0, color: categoryColors[cat] || '#8B5CF6' };
+        }
+        cats[cat].total += Number(t.amount || 0);
+      });
 
       const grandTotal = Object.values(cats).reduce((sum, c) => sum + c.total, 0);
 
-      container.innerHTML = Object.entries(cats).map(([name, data]) => {
-        const pct = Math.round((data.total / grandTotal) * 100);
-        return `
-          <div style="margin-bottom: 14px;">
-            <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px;">
-              <span>${name}</span>
-              <span class="mono">${formatBDT(data.total)} (${pct}%)</span>
-            </div>
-            <div style="width: 100%; height: 8px; background: var(--bg-surface-elevated); border-radius: 999px; overflow: hidden;">
-              <div style="width: ${pct}%; height: 100%; background: ${data.color}; border-radius: 999px;"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      if (container) {
+        if (grandTotal === 0) {
+          container.innerHTML = '<div style="text-align: center; padding: 24px 0; color: var(--text-muted); font-size: 13px;">No expense transactions recorded yet. Add your first expense to see the visual breakdown.</div>';
+        } else {
+          container.innerHTML = Object.entries(cats).sort((a,b) => b[1].total - a[1].total).map(([name, data]) => {
+            const pct = Math.round((data.total / grandTotal) * 100);
+            return `
+              <div style="margin-bottom: 14px;">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px;">
+                  <span>${escapeHtml(name)}</span>
+                  <span class="mono">${formatBDT(data.total)} (${pct}%)</span>
+                </div>
+                <div style="width: 100%; height: 8px; background: var(--bg-surface-elevated); border-radius: 999px; overflow: hidden;">
+                  <div style="width: ${pct}%; height: 100%; background: ${data.color}; border-radius: 999px;"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // Average Daily Spending & Streak Calculation
+      if (avgEl) {
+        const now = new Date();
+        const currentMonthPrefix = now.toISOString().slice(0, 7);
+        const monthExpenses = expenseTxns.filter(t => (t.date || '').startsWith(currentMonthPrefix));
+        const monthSpent = monthExpenses.reduce((sum, t) => sum + Number(t.amount || 0), 0);
+        const dayOfMonth = Math.max(1, now.getDate());
+        const avgDaily = Math.round(monthSpent / dayOfMonth);
+        avgEl.textContent = formatBDT(avgDaily);
+      }
+
+      if (streakEl) {
+        let streak = 0;
+        const today = new Date();
+        const dailySpendMap = {};
+        expenseTxns.forEach(t => {
+          const d = (t.date || '').slice(0, 10);
+          dailySpendMap[d] = (dailySpendMap[d] || 0) + Number(t.amount || 0);
+        });
+
+        for (let i = 0; i < 30; i++) {
+          const checkDate = new Date();
+          checkDate.setDate(today.getDate() - i);
+          const dateStr = checkDate.toISOString().slice(0, 10);
+          const spent = dailySpendMap[dateStr] || 0;
+          if (spent < 30) {
+            streak++;
+          } else {
+            break;
+          }
+        }
+        streakEl.textContent = `${streak} Day${streak === 1 ? '' : 's'} 🔥`;
+      }
     }
 
     function renderBudgets() {
@@ -3122,64 +3142,75 @@
       const rList = document.getElementById('recurringBillsList');
 
       if (bList) {
-        bList.innerHTML = Object.entries(state.budgets).map(([cat, b]) => {
-          const pct = Math.min(100, Math.round((b.spent / b.limit) * 100));
-          const isWarning = pct >= 80;
-          return `
-            <div style="margin-bottom: 14px;">
-              <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px;">
-                <span>${cat}</span>
-                <span class="mono">${formatBDT(b.spent)} / ${formatBDT(b.limit)} (${pct}%)</span>
+        const entries = Object.entries(state.budgets || {});
+        if (entries.length === 0) {
+          bList.innerHTML = '<div style="text-align: center; padding: 24px 0; color: var(--text-muted); font-size: 13px;">No category budgets set yet. Click "Configure Monthly Budget" above to set spending limits.</div>';
+        } else {
+          bList.innerHTML = entries.map(([cat, b]) => {
+            const limit = Number(b.limit || 0);
+            const spent = Number(b.spent || 0);
+            const pct = limit > 0 ? Math.min(100, Math.round((spent / limit) * 100)) : 0;
+            const isWarning = pct >= 80;
+            return `
+              <div style="margin-bottom: 14px;">
+                <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 4px;">
+                  <span>${escapeHtml(cat)}</span>
+                  <span class="mono">${formatBDT(spent)} / ${formatBDT(limit)} (${pct}%)</span>
+                </div>
+                <div style="width: 100%; height: 8px; background: var(--bg-surface-elevated); border-radius: 999px; overflow: hidden;">
+                  <div style="width: ${pct}%; height: 100%; background: ${isWarning ? 'var(--danger-red)' : 'var(--soft-blue)'}; border-radius: 999px;"></div>
+                </div>
               </div>
-              <div style="width: 100%; height: 8px; background: var(--bg-surface-elevated); border-radius: 999px; overflow: hidden;">
-                <div style="width: ${pct}%; height: 100%; background: ${isWarning ? 'var(--danger-red)' : 'var(--soft-blue)'}; border-radius: 999px;"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
+            `;
+          }).join('');
+        }
       }
 
-      if (rList) {
+      if (rList && (!state.recurringBills || state.recurringBills.length === 0)) {
+        rList.innerHTML = '<div style="font-size: 12px; color: var(--text-muted); padding: 8px 0;">No bills yet. Add rent, Wi-Fi, phone… and pay them in one tap each month.</div>';
+      } else if (rList) {
         rList.innerHTML = state.recurringBills.map(b => `
           <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-subtle);">
             <div>
-              <div style="font-size: 13px; font-weight: 700;">${b.name}</div>
+              <div style="font-size: 13px; font-weight: 700;">${escapeHtml(b.name)}</div>
               <div style="font-size: 11px; color: var(--danger-red);">Due: ${b.dueDate}</div>
             </div>
             <div style="text-align: right;">
               <div style="font-size: 14px; font-weight: 800; font-family: 'JetBrains Mono', monospace;">${formatBDT(b.amount)}</div>
               <button class="btn btn-outline btn-sm" style="font-size: 11px; margin-top: 4px;" onclick="payRecurringBill(${b.id})">Pay Bill</button>
+              <button class="btn btn-ghost btn-sm" style="font-size: 11px; margin-top: 4px; color: var(--danger-red);" onclick="deleteRecurringBill(${b.id})" title="Remove">✕</button>
             </div>
           </div>
         `).join('');
       }
     }
 
-    function payRecurringBill(billId) {
+    async function payRecurringBill(billId) {
       const b = state.recurringBills.find(x => x.id === billId);
       if (!b) return;
-      if (state.wallets.bKash >= b.amount) {
-        state.wallets.bKash -= b.amount;
-      } else if (state.wallets.Cash >= b.amount) {
-        state.wallets.Cash -= b.amount;
-      } else {
-        alert('Insufficient wallet balance to pay bill!');
-        return;
-      }
-      state.todaySpent += b.amount;
-      state.transactions.unshift({
-        id: Date.now(),
-        title: b.name + ' Paid',
-        category: 'Accommodation',
-        account: 'bKash',
-        amount: b.amount,
-        type: 'expense',
-        date: 'Today'
-      });
-      state.recurringBills = state.recurringBills.filter(x => x.id !== billId);
-      saveToStorage();
-      renderAll();
-      showToast(`Paid ${b.name} (${formatBDT(b.amount)})!`);
+      const acc = prompt(`Pay "${b.name}" (${formatBDT(b.amount)}) from which account?\nCash, bKash, Nagad, Rocket or Bank`, 'bKash');
+      if (!acc) return;
+      const name = Object.keys(state.wallets).find(k => k.toLowerCase() === acc.trim().toLowerCase());
+      if (!name) { alert('Unknown account: ' + acc); return; }
+      const res = await API.request('/api/recurring-bills/pay', 'POST', { id: billId, account: name });
+      if (res.success) showToast(`Paid ${b.name} from ${name}. Next month's bill was added.`);
+    }
+
+    async function addRecurringBill() {
+      const name = prompt('Bill name (e.g. Rent, Wi-Fi, Phone recharge):');
+      if (!name || !name.trim()) return;
+      const amtStr = prompt(`Amount for "${name}" (৳):`);
+      const amount = parseFloat(amtStr);
+      if (!amount || amount <= 0) { alert('Please enter a valid amount.'); return; }
+      const due = prompt('Next due date (YYYY-MM-DD):', todayISO());
+      if (!due || !/^\d{4}-\d{2}-\d{2}$/.test(due.trim())) { alert('Use the format YYYY-MM-DD.'); return; }
+      const res = await API.request('/api/recurring-bills', 'POST', { name: name.trim(), amount, due_date: due.trim() });
+      if (res.success) showToast(`Added bill: ${name}`);
+    }
+
+    async function deleteRecurringBill(billId) {
+      if (!confirm('Remove this bill?')) return;
+      await API.request('/api/recurring-bills/' + billId, 'DELETE');
     }
 
     // ==========================================
@@ -3196,8 +3227,8 @@
         state.wallets.bKash -= amount;
         acc = 'bKash';
       } else {
-        showToast('Insufficient wallet balance!', '⚠️');
-        return;
+        state.wallets.Cash -= amount;
+        acc = 'Cash';
       }
 
       state.todaySpent += amount;
@@ -3237,13 +3268,14 @@
         return;
       }
 
-      if (state.wallets[acc] < amt) {
-        alert(`Insufficient balance in ${acc}! Current: ${formatBDT(state.wallets[acc])}`);
+      const dateVal = (document.getElementById('modalExpDate') || {}).value || todayISO();
+      if ((state.wallets[acc] || 0) < amt &&
+          !confirm(`${acc} only has ${formatBDT(state.wallets[acc] || 0)}. Log it anyway? (balance will go negative)`)) {
         return;
       }
 
-      state.wallets[acc] -= amt;
-      state.todaySpent += amt;
+      state.wallets[acc] = (state.wallets[acc] || 0) - amt;
+      if (dateVal === todayISO()) state.todaySpent += amt;
       state.transactions.unshift({
         id: Date.now(),
         title: title,
@@ -3257,17 +3289,18 @@
       closeModal('modalExpense');
       document.getElementById('modalExpAmount').value = '';
       document.getElementById('modalExpTitle').value = '';
+      document.getElementById('modalExpDate').value = '';
       saveToStorage();
       renderAll();
       showToast(`Logged expense of ${formatBDT(amt)}`);
 
-      // Sync to SQLite Database
       await API.request('/api/transactions', 'POST', {
         title: title,
         amount: amt,
         category: cat,
         account: acc,
-        type: 'expense'
+        type: 'expense',
+        date: dateVal
       });
     }
 
@@ -3276,17 +3309,18 @@
       const amt = parseFloat(document.getElementById('modalIncAmount').value);
       const title = document.getElementById('modalIncTitle').value.trim() || 'Income';
       const acc = document.getElementById('modalIncAccount').value;
+      const cat = document.getElementById('modalIncCategory')?.value || 'Family Allowance';
 
       if (!amt || amt <= 0) {
         alert('Please enter a valid amount.');
         return;
       }
 
-      state.wallets[acc] += amt;
+      state.wallets[acc] = (state.wallets[acc] || 0) + amt;
       state.transactions.unshift({
         id: Date.now(),
         title: title,
-        category: 'Income',
+        category: cat,
         account: acc,
         amount: amt,
         type: 'income',
@@ -3304,7 +3338,7 @@
       await API.request('/api/transactions', 'POST', {
         title: title,
         amount: amt,
-        category: 'Income',
+        category: cat,
         account: acc,
         type: 'income'
       });
@@ -3325,8 +3359,8 @@
         alert('Source and destination accounts must be different.');
         return;
       }
-      if (state.wallets[from] < amt) {
-        alert(`Insufficient balance in ${from}! Current: ${formatBDT(state.wallets[from])}`);
+      if ((state.wallets[from] || 0) < amt &&
+          !confirm(`${from} only has ${formatBDT(state.wallets[from] || 0)}. Transfer anyway?`)) {
         return;
       }
 
@@ -3362,65 +3396,6 @@
       });
     }
 
-    // SUBMIT MESS SPLIT
-    async function submitMessSplit() {
-      const title = document.getElementById('splitTitleInput').value.trim() || 'Mess Expense';
-      const total = parseFloat(document.getElementById('splitAmountInput').value);
-      const payer = document.getElementById('splitPayerSelect').value;
-
-      if (!total || total <= 0) {
-        alert('Please enter a valid total amount.');
-        return;
-      }
-
-      const roommateCount = state.roommates.length || 4;
-      const perShare = Math.round(total / roommateCount);
-
-      if (payer === 'Me') {
-        if (state.wallets.Cash >= total) {
-          state.wallets.Cash -= total;
-        } else if (state.wallets.bKash >= total) {
-          state.wallets.bKash -= total;
-        }
-
-        state.todaySpent += perShare;
-        state.transactions.unshift({
-          id: Date.now(),
-          title: `${title} (My Share 1/${roommateCount})`,
-          category: 'Accommodation',
-          account: 'bKash',
-          amount: perShare,
-          type: 'expense',
-          date: 'Today'
-        });
-
-        state.roommates.forEach(r => {
-          if (!r.name.includes('(Me)')) r.balance -= perShare;
-        });
-      }
-
-      state.messExpenses.unshift({
-        id: Date.now(),
-        title: title,
-        total: total,
-        payer: payer === 'Me' ? 'Nafis (Me)' : payer,
-        date: 'Today'
-      });
-
-      closeModal('modalSplit');
-      document.getElementById('splitTitleInput').value = '';
-      document.getElementById('splitAmountInput').value = '';
-      saveToStorage();
-      renderAll();
-      showToast(`Recorded shared split of ${formatBDT(total)}!`);
-
-      // Sync to SQLite Database
-      await API.request('/api/mess/split', 'POST', {
-        title: title,
-        total: total,
-        payer: payer
-      });
-    }
 
     // SUBMIT LOAN
     async function submitNewLoan() {
@@ -3567,7 +3542,7 @@
         return `
           <div class="card" style="border-top: 4px solid var(--purple-accent);">
             <div class="card-title">
-              <span>🎯 ${g.title}</span>
+              <span>🎯 ${escapeHtml(g.title)}</span>
               <span class="badge ${pct >= 100 ? 'badge-success' : 'badge-primary'}">${pct}%</span>
             </div>
             <div style="font-size: 24px; font-weight: 800; font-family: 'JetBrains Mono', monospace; margin: 10px 0 4px;">
@@ -3578,7 +3553,10 @@
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center;">
               <span style="font-size: 11px; color: var(--text-muted);">Target: ${g.target_date || 'Ongoing'}</span>
-              <button class="btn btn-outline btn-sm" onclick="contributeSavingsGoal(${g.id})">+ Deposit</button>
+              <span>
+                <button class="btn btn-ghost btn-sm" style="color: var(--danger-red);" onclick="deleteSavingsGoal(${g.id})" title="Delete goal">🗑️</button>
+                <button class="btn btn-outline btn-sm" onclick="contributeSavingsGoal(${g.id})">+ Deposit</button>
+              </span>
             </div>
           </div>
         `;
@@ -3595,32 +3573,27 @@
         return;
       }
 
-      if (!state.savingsGoals) state.savingsGoals = [];
-      state.savingsGoals.push({
-        id: Date.now(),
-        title: title,
-        target_amount: target,
-        current_amount: 0,
-        target_date: date || '2026-12-31'
-      });
-
-      closeModal('modalSavingsGoal');
-      saveToStorage();
-      renderSavingsGoals();
-      showToast(`Created savings goal: "${title}"!`);
+      const res = await API.request('/api/savings-goals', 'POST', { title, target_amount: target, target_date: date || null });
+      if (res.success) {
+        closeModal('modalSavingsGoal');
+        showToast(`Created savings goal: "${title}"!`);
+      }
     }
 
-    function contributeSavingsGoal(goalId) {
+    async function contributeSavingsGoal(goalId) {
       const g = (state.savingsGoals || []).find(x => x.id === goalId);
       if (!g) return;
       const amtStr = prompt(`Enter deposit amount for "${g.title}" (৳):`, '500');
       if (amtStr && !isNaN(amtStr) && parseFloat(amtStr) > 0) {
         const amt = parseFloat(amtStr);
-        g.current_amount = (g.current_amount || 0) + amt;
-        saveToStorage();
-        renderSavingsGoals();
-        showToast(`Deposited ${formatBDT(amt)} towards ${g.title}! 🎉`);
+        const res = await API.request('/api/savings-goals/contribute', 'POST', { id: goalId, amount: amt });
+        if (res.success) showToast(`Deposited ${formatBDT(amt)} towards ${g.title}! 🎉`);
       }
+    }
+
+    async function deleteSavingsGoal(goalId) {
+      if (!confirm('Delete this savings goal?')) return;
+      await API.request('/api/savings-goals/' + goalId, 'DELETE');
     }
 
     // ==========================================
@@ -3815,13 +3788,14 @@
         try { window._hishabSSE.close(); } catch(e) {}
       }
       try {
-        const es = new EventSource('/api/events');
+        if (!API.token) return;
+        const es = new EventSource('/api/events?token=' + encodeURIComponent(API.token));
         window._hishabSSE = es;
         es.onmessage = function(event) {
           try {
             const data = JSON.parse(event.data);
             if (data && data.type === 'sync' && currentUser && data.user_id === currentUser.id) {
-              checkAuthAndSync(false);
+              scheduleSync();
             }
           } catch(e) {}
         };
@@ -3856,10 +3830,10 @@
     function editWalletBalance(accName) {
       const curr = state.wallets[accName];
       const newBalStr = prompt(`Set new balance for ${accName} (Current: ${formatBDT(curr)}):`, curr);
-      if (newBalStr && !isNaN(newBalStr) && parseFloat(newBalStr) >= 0) {
+      if (newBalStr !== null && newBalStr.trim() !== '' && !isNaN(newBalStr)) {
         state.wallets[accName] = parseFloat(newBalStr);
-        saveToStorage();
         renderAll();
+        API.request('/api/wallets/reconcile', 'POST', { name: accName, balance: parseFloat(newBalStr) });
         showToast(`Updated ${accName} balance to ${formatBDT(state.wallets[accName])}`);
       }
     }
@@ -3869,46 +3843,36 @@
       const newReserve = prompt('Enter Emergency Fund Reserve (৳):', curr);
       if (newReserve && !isNaN(newReserve) && parseFloat(newReserve) >= 0) {
         state.emergencyReserve = parseFloat(newReserve);
-        saveToStorage();
         renderAll();
+        API.request('/api/profile', 'POST', { emergency_reserve: state.emergencyReserve });
         showToast(`Emergency reserve set to ${formatBDT(state.emergencyReserve)}`);
       }
     }
 
-    async function settleRoommate(rmId) {
-      const rm = state.roommates.find(r => r.id === rmId);
-      if (!rm) return;
-      const debt = Math.abs(rm.balance);
-      if (confirm(`Confirm settlement: ${rm.name} paid back ${formatBDT(debt)}? Deposit into Cash?`)) {
-        state.wallets.Cash += debt;
-        rm.balance = 0;
-        saveToStorage();
-        renderAll();
-        showToast(`${rm.name}'s balance marked as settled.`);
-
-        // Sync to SQLite Database
-        await API.request('/api/roommates/settle', 'POST', { id: rmId });
-      }
-    }
 
     // PROFILE SETTINGS & UI
     function renderProfileUI() {
       document.getElementById('sidebarStudentName').innerText = state.studentName;
-      document.getElementById('sidebarMessName').innerText = state.messName;
+      document.getElementById('sidebarSubtitle').innerText = state.university || 'Saved on this PC';
       document.getElementById('sidebarAvatar').innerText = state.studentName ? state.studentName[0].toUpperCase() : 'N';
       document.getElementById('cfgStudentName').value = state.studentName;
       document.getElementById('cfgUniversity').value = state.university;
-      document.getElementById('cfgMessName').value = state.messName;
       document.getElementById('cfgMonthlyAllowance').value = state.monthlyAllowance;
       document.getElementById('cfgEmergencyReserve').value = state.emergencyReserve;
+      fillCycleDaySelect('cfgCycleDay', state.cycleDay || 1);
+      const cl = document.getElementById('cfgLogin');
+      if (cl && document.activeElement !== cl) cl.value = state.loginName || '';
+      updateCyclePreview();
     }
 
     async function saveProfileSettings() {
-      state.studentName = document.getElementById('cfgStudentName').value.trim() || 'Nafis Iqbal';
-      state.university = document.getElementById('cfgUniversity').value.trim() || 'University of Dhaka';
-      state.messName = document.getElementById('cfgMessName').value.trim() || 'Green View Mess';
-      state.monthlyAllowance = parseFloat(document.getElementById('cfgMonthlyAllowance').value) || 8000;
-      state.emergencyReserve = parseFloat(document.getElementById('cfgEmergencyReserve').value) || 1000;
+      state.studentName = document.getElementById('cfgStudentName').value.trim() || state.studentName;
+      state.university = document.getElementById('cfgUniversity').value.trim();
+      state.monthlyAllowance = parseFloat(document.getElementById('cfgMonthlyAllowance').value) || 0;
+      state.emergencyReserve = parseFloat(document.getElementById('cfgEmergencyReserve').value) || 0;
+      const newPw = document.getElementById('cfgNewPassword').value;
+      const newLogin = (document.getElementById('cfgLogin').value || '').trim().toLowerCase();
+      state.cycleDay = Math.min(31, Math.max(1, parseInt(document.getElementById('cfgCycleDay').value) || 1));
       saveToStorage();
       renderAll();
       showToast('Profile and allowances updated successfully!');
@@ -3917,10 +3881,13 @@
       await API.request('/api/profile', 'POST', {
         name: state.studentName,
         university: state.university,
-        mess_name: state.messName,
         monthly_allowance: state.monthlyAllowance,
-        emergency_reserve: state.emergencyReserve
+        emergency_reserve: state.emergencyReserve,
+        new_password: newPw || undefined,
+        login: newLogin || undefined,
+        budget_cycle_start_day: state.cycleDay
       });
+      if (newPw) { document.getElementById('cfgNewPassword').value = ''; showToast('Password changed.'); }
     }
 
     // DATA BACKUP & EXPORTS
@@ -3939,50 +3906,65 @@
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         try {
           const imported = JSON.parse(e.target.result);
-          if (imported.wallets && imported.transactions) {
-            state = imported;
-            saveToStorage();
-            renderAll();
-            showToast('Backup data successfully restored!');
-          } else {
-            alert('Invalid backup file format.');
-          }
+          if (!imported.transactions) { alert('Invalid backup file format.'); return; }
+          if (!confirm(`Import ${imported.transactions.length} transactions into your database? Duplicates are skipped and wallet balances are set from the file.`)) return;
+          const res = await API.request('/api/import', 'POST', { transactions: imported.transactions, wallets: imported.wallets || {} });
+          if (res.success) showToast(`Imported ${res.added} new transaction(s).`);
         } catch (err) {
-          alert('Failed to parse JSON file.');
+          alert('Failed to read JSON file.');
+        } finally {
+          event.target.value = '';
         }
       };
       reader.readAsText(file);
     }
 
-    function exportTransactionsCSV() {
-      let csv = 'ID,Title,Category,Account,Amount,Type,Date\n';
-      state.transactions.forEach(t => {
-        csv += `"${t.id}","${t.title}","${t.category}","${t.account}",${t.amount},"${t.type}","${t.date}"\n`;
-      });
-      const blob = new Blob([csv], { type: 'text/csv' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `hishab-transactions-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('CSV Exported!');
+    async function downloadFromApi(path, fallbackName) {
+      try {
+        const res = await fetch(path, { headers: { 'Authorization': 'Bearer ' + API.token } });
+        if (!res.ok) { showToast('Download failed (' + res.status + ')', '⚠️'); return; }
+        const blob = await res.blob();
+        const cd = res.headers.get('Content-Disposition') || '';
+        const m = cd.match(/filename="([^"]+)"/);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = m ? m[1] : fallbackName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        showToast('Downloaded ' + a.download);
+      } catch (e) {
+        setOffline(true);
+      }
     }
+    function copyInvite() {
+      const code = window._inviteCode || '';
+      const text = `Join me on Hishab, a simple expense tracker.\nOpen ${location.origin} and tap "Create an account".\nInvite code: ${code}`;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
+        () => showToast('Invite copied — paste it to your friend.'),
+        () => prompt('Copy this invite:', text));
+    }
+    async function regenerateInvite() {
+      if (!confirm('Make a new invite code? The old code will stop working (existing accounts are not affected).')) return;
+      const r = await API.request('/api/invite/regenerate', 'POST');
+      if (r.code) { window._inviteCode = r.code; document.getElementById('inviteCodeVal').innerText = r.code; showToast('New invite code made.'); }
+    }
+    function exportTransactionsCSV() { downloadFromApi('/api/export/csv', 'hishab-transactions.csv'); }
+    function downloadDatabaseBackup() { downloadFromApi('/api/backup/download', 'hishab-backup.db'); }
 
     async function resetAllToZero() {
-      if (confirm('Reset all amounts to ৳0? All wallets, transactions, loans, and mess records will be set to ৳0 for manual entry.')) {
+      if (confirm('Erase ALL your transactions, loans, goals and bills and set every balance to ৳0?\n\nA backup of the database is saved first in data/backups/.')) {
         state.monthlyAllowance = 0;
         state.emergencyReserve = 0;
         state.unpaidBills = 0;
         state.todaySpent = 0;
         state.wallets = { Cash: 0, bKash: 0, Nagad: 0, Rocket: 0, Bank: 0 };
         state.transactions = [];
-        state.roommates = [];
-        state.messExpenses = [];
-        state.messBazaarTotal = 0;
         state.loans = [];
         state.budgets = {
           Food: { limit: 0, spent: 0 },
