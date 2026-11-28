@@ -15,13 +15,26 @@ The development team strictly adhered to a standardized Git branching convention
 - `bugfix/<issue-name>`: Isolated bug resolution branches (e.g., `bugfix/sqlite-wal-locking`).
 - `test/<suite-name>`: Dedicated test suite refactoring (e.g., `test/pytest-cov-integration`).
 
-### Active Branch State:
+### Active Local & Remote GitHub Branch State:
+- **GitHub Remote Repository:** `https://github.com/nafisahammedjishan/Hisab.git`
+
 ```bash
 $ git branch -a
   feature/experimental-crypto-payments
   feature/peer-loan-ledger
   feature/safe-to-spend-advisor
 * main
+  remotes/origin/feature/experimental-crypto-payments
+  remotes/origin/feature/peer-loan-ledger
+  remotes/origin/feature/safe-to-spend-advisor
+  remotes/origin/main
+
+$ git push -u origin main feature/safe-to-spend-advisor feature/peer-loan-ledger feature/experimental-crypto-payments
+To https://github.com/nafisahammedjishan/Hisab.git
+ * [new branch]      main -> main
+ * [new branch]      feature/safe-to-spend-advisor -> feature/safe-to-spend-advisor
+ * [new branch]      feature/peer-loan-ledger -> feature/peer-loan-ledger
+ * [new branch]      feature/experimental-crypto-payments -> feature/experimental-crypto-payments
 ```
 
 ---

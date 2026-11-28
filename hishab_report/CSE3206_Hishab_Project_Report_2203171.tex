@@ -446,6 +446,40 @@ A complete CI pipeline was established in \texttt{.github/workflows/ci.yml}. On 
     \item Launches the background server and runs the 10 acceptance tests to verify zero regressions.
 \end{enumerate}
 
+\subsection{GitHub Remote Synchronization and Verified Commit Log}
+The entire repository—including the production \texttt{main} branch and all feature branches—is synchronized live with the remote GitHub repository at \url{https://github.com/nafisahammedjishan/Hisab.git}:
+\begin{lstlisting}[caption={Verified Remote Push Log to GitHub Repository}]
+$ git remote -v
+origin  https://github.com/nafisahammedjishan/Hisab.git (fetch)
+origin  https://github.com/nafisahammedjishan/Hisab.git (push)
+
+$ git push -u origin main feature/safe-to-spend-advisor feature/peer-loan-ledger feature/experimental-crypto-payments
+To https://github.com/nafisahammedjishan/Hisab.git
+ * [new branch]      main -> main
+ * [new branch]      feature/safe-to-spend-advisor -> feature/safe-to-spend-advisor
+ * [new branch]      feature/peer-loan-ledger -> feature/peer-loan-ledger
+ * [new branch]      feature/experimental-crypto-payments -> feature/experimental-crypto-payments
+\end{lstlisting}
+
+\begin{table}[h!]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\textwidth}{|l|l|Y|}
+        \hline
+        \textbf{Commit Hash} & \textbf{Branch} & \textbf{Conventional Commit Message Summary} \\
+        \hline
+        \texttt{20de072} & \texttt{origin/main} & \texttt{docs: Update README with CSE 3206 Design Patterns, TDD, PyTest, and CI/CD architecture} \\
+        \texttt{7997e94} & \texttt{origin/main} & \texttt{feat(lab6): Complete CSE 3206 Lab 6 criteria: CI/CD workflow, Selenium testing, Git conflict resolution, and Reflection Essay} \\
+        \texttt{7b9d2a7} & \texttt{origin/main} & \texttt{feat(test): Add pytest test suite with fixtures, parametrized testing, and pytest-cov support (50 passed)} \\
+        \texttt{e7437c0} & \texttt{origin/main} & \texttt{feat(swe): Add 6 GoF design patterns, TDD unit tests with external mocks (98\% coverage), and project report} \\
+        \texttt{adef57d} & \texttt{origin/main} & \texttt{Reset all amounts to 0 for clean manual entry and add workspace reset endpoint} \\
+        \texttt{02afc78} & \texttt{origin/main} & \texttt{Transform Hishab into a multi-user real-time SaaS platform with SQLite ACID persistence and IDOR protection} \\
+        \hline
+    \end{tabularx}
+    \caption{Verified Commit History Pushed to GitHub Remote}
+\end{table}
+
 % =========================================================================
 % SECTION 5: NEW TOOL OR TECHNIQUE (SELF-DIRECTED LEARNING)
 % =========================================================================
