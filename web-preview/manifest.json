@@ -1,10 +1,10 @@
 {
-  "name": "Hishab — Smart Student Expense Tracker",
+  "name": "Hishab — Personal Expense Tracker",
   "short_name": "Hishab",
-  "description": "Smart native expense management designed for Bangladeshi university students.",
-  "start_url": "./index.html",
+  "description": "Your personal expense tracker.",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#0B0E17",
+  "background_color": "#F8FAFC",
   "theme_color": "#2E3361",
   "orientation": "portrait-primary",
   "icons": [
@@ -26,6 +26,10 @@
       "type": "image/png"
     }
   ],
-  "categories": ["finance", "productivity", "utilities"]
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "scope": "./"
 }
-

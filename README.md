@@ -12,15 +12,30 @@
 
 ---
 
+## 🚀 Personal use — quick start
+
+1. Install Python 3 (tick **"Add to PATH"**). No other packages are needed.
+2. Double-click **`start-server.bat`**. It starts the server and opens http://localhost:8080.
+3. First visit: enter your name, a password and what you have in Cash/bKash/Nagad/Bank right now. That's it.
+4. On your phone (same Wi-Fi): open the "On your phone" address the server window prints, then *Add to Home Screen*.
+
+**Where your data lives:** `data/hishab.db` (SQLite). A copy is saved every day to `data/backups/` (last 30 days kept),
+and before any "Reset to ৳0". Settings → *Download Database Backup* gives you a copy any time; *Export CSV* opens in Excel.
+
+**Forgot your password?** Run `python server.py --reset-password` on the PC.
+
+> The server must be running on your PC for the app to save anything. If it isn't, the app shows a "server not running" notice.
+
+---
+
 ## 📖 Overview
 
-**Hishab (হিসাব)** is a production-quality financial operating system engineered specifically for Bangladeshi university and college students living in university halls (হল), private hostels, mess accommodations (ছাত্র মেস), and shared apartments.
+**Hishab (হিসাব)** is a production-quality financial operating system engineered specifically for Bangladeshi university and college students living in university halls (হল), private hostels, and shared apartments.
 
 It bridges both **native iOS (Swift 6, SwiftUI, SwiftData, Swift Charts)** and a **production-grade responsive Web Application & PWA** backed by an ACID-compliant **SQLite 3 database backend**.
 
 Unlike generic expense trackers, Hishab understands the authentic financial lifestyle of Bangladeshi students:
 - Limited and irregular monthly allowances sent from home.
-- Shared mess bazaar (মেস বাজার) and dining meal calculations (মিল রেট).
 - Student loans and debts with classmates and canteen managers (দেনা-পাওনা).
 - Daily local transportation costs (রিকশা, লোকাল বাস, সিএনজি, লেগুনা).
 - Mobile financial services (**bKash**, **Nagad**, **Rocket**, **Cash**, and Student Bank Accounts).
@@ -40,21 +55,8 @@ $$\text{Daily Safe-to-Spend} = \frac{\text{Total Available Balance} - \text{Emer
 
 ---
 
-### 2. 🍲 Hostel & Mess Expense Manager + Dining Meal Rate Counter
-- **Roommate Balances Ledger:** Tracks individual member balances (e.g. Tanvir, Sakib, Rahim) and who owes whom.
-- **Mess Meal Rate Tracker & Dining Counter:**
-  - Tracks daily breakfast, lunch, dinner, and guest meals consumed per roommate.
-  - Computes the live Mess Meal Rate:
-    $$\text{Mess Meal Rate} = \frac{\text{Total Mess Bazaar Expenses}}{\text{Total Meals Consumed}}$$
-  - Calculates individual meal costs and net deposit balance (Credit / Due).
-  - **1-Tap WhatsApp / Messenger Sheet:** Formats and copies a complete formatted Bengali mess dining sheet to the clipboard.
-- **Zero Double-Counting Rule:** When a student purchases groceries worth `৳1,200` for 4 roommates, their personal expense analytics records only their personal share (`৳300`). The remaining `৳900` is recorded as a receivable debt without distorting personal budgets.
-- **One-Tap Settle Up:** When a roommate pays back in cash or bKash, one tap reconciles the debt and credits the student's chosen wallet.
-
----
-
 ### 3. 🤝 Student Loans & Debts Management (দেনা-পাওনা)
-Bangladeshi campus life involves frequent micro-borrowing from friends, mess managers, and canteens:
+Bangladeshi campus life involves frequent micro-borrowing from friends and canteens:
 - **I Borrowed (আমার দেনা):** Liability ledger of money owed to classmates, seniors, or campus shops.
 - **I Lent (আমার পাওনা):** Receivables ledger of money lent out to friends.
 - **Partial & Full Repayments:** Supports incremental debt repayment with atomic wallet deductions or crediting.
@@ -64,7 +66,7 @@ Bangladeshi campus life involves frequent micro-borrowing from friends, mess man
 ### 4. ⏳ Allowance Countdown & Financial Survival Mode
 - **Custom Allowance Cycles:** Designed for irregular family remittance dates (e.g. 5th, 10th, or 20th of the month).
 - **Financial Survival Mode:** When funds drop below a safe threshold (or when manually engaged), Hishab:
-  - Prioritizes essential expenses (mess meals, campus transport, medicine).
+  - Prioritizes essential expenses (meals, campus transport, medicine).
   - Pauses discretionary outside restaurant treats.
   - Surfaces student cost-saving tips tailored for Bangladeshi campus life.
 
@@ -151,36 +153,69 @@ The project includes an integrated SQLite 3 database and REST API backend.
 
 ### Option D: Automated Cloud CI via GitHub Actions
 
-Two automated GitHub Actions workflows are provided:
-1. [`.github/workflows/ios-test.yml`](.github/workflows/ios-test.yml): Runs unit test suites and compiles the release `.app` bundle on **macOS-14 with Xcode 16**.
-2. [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml): Deploys the web application to **GitHub Pages** for free 24/7 online hosting.
+Three automated GitHub Actions workflows are provided:
+1. [`.github/workflows/ci.yml`](.github/workflows/ci.yml): Executes the **50 PyTest & TDD unit tests with external mocks**, measures code coverage (`98%` statement coverage), and verifies the **10/10 multi-tenant acceptance tests** on every push and Pull Request.
+2. [`.github/workflows/ios-test.yml`](.github/workflows/ios-test.yml): Runs unit test suites and compiles the release `.app` bundle on **macOS-14 with Xcode 16**.
+3. [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml): Deploys the web application to **GitHub Pages** for free 24/7 online hosting.
+
+---
+
+## 🎓 Software Engineering Architecture, Design Patterns & Testing (CSE 3206)
+
+**Author:** Nafis A Jishan (Roll: 2203171, Section: C, Series: 22, Dept. of CSE, RUET)
+
+### 1. Implemented GoF Design Patterns (`core/patterns.py`)
+Hishab implements **six classic Gang of Four (GoF) Design Patterns** across all three categories:
+- **Creational Patterns:**
+  - **Factory Method Pattern (`TransactionFactory`):** Encapsulates polymorphic transaction instantiation (Expense debits, Income credits, and atomic double-entry Transfer mutations).
+  - **Singleton Pattern (`DatabaseManager`, `AppConfig`):** Thread-safe SQLite connection pool enforcing WAL mode and foreign key constraints.
+- **Structural Patterns:**
+  - **Adapter Pattern (`BKashAdapter`, `NagadAdapter`):** Normalizes heterogeneous Bangladeshi MFS merchant SDK payloads into the unified `PaymentGateway` interface.
+  - **Facade Pattern (`FinancialReportingFacade`):** Unified analytical engine aggregating balances, monthly summaries, savings rates, and safe-to-spend pacing across 5+ database tables.
+- **Behavioral Patterns:**
+  - **Observer Pattern (`FinancialEventSubject`, `SSELiveStreamObserver`, `BudgetAlertObserver`, `AuditLogObserver`):** Decouples transaction commits from real-time SSE broadcasts and 80%/100% budget alert dispatching.
+  - **Strategy Pattern (`SafeToSpendStrategy`):** Interchangeable daily allowance pacing algorithms (`DailyProratedStrategy`, `ConservativeBufferStrategy`, `WeekendWeightedStrategy`).
+
+### 2. Test-Driven Development (TDD), Mocks & PyTest Coverage
+Run the complete automated test suite with coverage reporting:
+```bash
+pytest -v --cov=core --cov-report=term-missing
+```
+- **50 Automated Unit Tests Passed in 1.55s** ([`Tests/test_hishab_pytest.py`](Tests/test_hishab_pytest.py) & [`Tests/test_hishab_tdd_and_mocks.py`](Tests/test_hishab_tdd_and_mocks.py)).
+- **External Dependency Isolation (`unittest.mock`):** Isolates SQLite database cursors, bKash/Nagad payment SDKs, and SSE network broadcast streams.
+- **98% Statement Coverage** on core architecture (`100%` of executable statements).
+- **10/10 End-to-End Multi-Tenant Acceptance Tests** ([`test_saas_acceptance.py`](test_saas_acceptance.py)) verifying strict user isolation and IDOR protection.
+- **Automated Selenium Browser Tests** ([`Tests/test_selenium_e2e.py`](Tests/test_selenium_e2e.py)).
+- **Git Workflow & Merge Conflict Resolution Log:** Documented in [`docs/GIT_WORKFLOW_AND_MERGE_CONFLICT.md`](docs/GIT_WORKFLOW_AND_MERGE_CONFLICT.md).
 
 ---
 
 ## 📁 Repository Structure
 
 ```text
-d:\Hisab\
-├── Sources\Hishab\             # Native Swift 6 Application
-│   ├── Core\                   # Design Tokens, Extensions, Currency Formatter
-│   │   └── Services\           # SafeToSpend, MessSplit, MessMealEngine, Analytics
-│   ├── Models\                 # SwiftData Relational Entities
-│   └── Views\                  # SwiftUI Views (Dashboard, Mess, Wallets, Loans)
-├── Tests\HishabTests\          # 5 Comprehensive Unit Test Suites
-├── web-preview\                # Full Responsive Web Application & PWA
-│   ├── index.html              # Modern Web Application (Desktop & Mobile)
-│   ├── manifest.json           # Progressive Web App Configuration
-│   ├── sw.js                   # Offline Service Worker Caching
-│   ├── apple-touch-icon.png    # High-resolution iOS App Icon
-│   └── icon-192.png / 512.png  # PWA Icons
-├── data\                       # SQLite Database Storage
-│   └── hishab.db               # Live ACID SQLite Database (WAL Mode)
-├── server.py                   # Python SQLite REST API Backend Server
-├── open-preview.bat            # One-click browser & server launcher
-├── start-server.bat            # Dedicated backend server launcher
-├── Package.swift               # Swift 6 Package Definition
-├── project.yml                 # XcodeGen Configuration
-└── .github\workflows\          # Cloud CI & Pages Deployment
+Hisab/
+├── core/                                # Software Engineering Design Patterns Core
+│   ├── __init__.py
+│   └── patterns.py                      # 6 GoF Design Patterns (Factory, Singleton, Adapter, Facade, Observer, Strategy)
+├── Tests/                               # Automated Verification Suites
+│   ├── test_hishab_pytest.py            # PyTest Fixtures & Parametrized BVA Suite
+│   ├── test_hishab_tdd_and_mocks.py     # TDD Unit Tests with External Mocks (DB, Payment, SSE)
+│   ├── test_selenium_e2e.py             # Selenium WebDriver Automated UI Tests
+│   └── HishabTests/                     # Swift Unit Tests
+├── docs/
+│   └── GIT_WORKFLOW_AND_MERGE_CONFLICT.md # Branching, PR Reviews & Merge Conflict Resolution
+├── hishab_report/                       # Academic Project Report & 300 DPI Architectural Figures
+│   ├── CSE3206_Hishab_Project_Report_2203171.tex
+│   ├── CSE3206_Hishab_Project_Report_2203171.zip
+│   └── fig1..fig5_*.png                 # Agile Scrum, UI Mockup, UML Class Diagram, TDD & Git Workflow
+├── web-preview/                         # Full Responsive Web Application & PWA
+│   ├── index.html                       # Single-Page Real-Time Financial Workspace
+│   ├── manifest.json                    # Progressive Web App Configuration
+│   └── sw.js                            # Offline Service Worker Caching
+├── server.py                            # Pure Python 3 SQLite WAL Backend + SSE Real-Time Bus
+├── test_saas_acceptance.py              # 10/10 Multi-Tenant E2E Acceptance Test Suite
+├── pytest.ini                           # PyTest & Coverage Configuration
+└── .github/workflows/ci.yml             # Automated GitHub Actions CI/CD Pipeline
 ```
 
 ---

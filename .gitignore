@@ -33,4 +33,11 @@ data/backups/
 _backup_before_personal/
 .coverage
 htmlcov/
+.pytest_cache/
 data/.fuse_hidden*
+deploy/
+CSE3204_*
+CSE3205_SUAMS_*
+CSE3206_Lab5_*
+lab5_gtest_report/
+suams_assignment/
