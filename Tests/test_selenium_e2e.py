@@ -81,6 +81,7 @@ def test_selenium_income_modal_has_category_options(driver):
     driver.get(BASE_URL)
     category_select = driver.find_elements(By.ID, "modalIncCategory")
     if category_select:
-        opts = [o.text for o in category_select[0].find_elements(By.TAG_NAME, "option")]
+        # .text is empty for options inside a hidden modal, so read the DOM textContent
+        opts = [o.get_attribute("textContent") for o in category_select[0].find_elements(By.TAG_NAME, "option")]
         assert any("Tuition" in opt for opt in opts)
         assert any("Allowance" in opt for opt in opts)
