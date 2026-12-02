@@ -37,3 +37,21 @@ jobs:
           python server.py &
           sleep 3
           python test_saas_acceptance.py
+
+  selenium-e2e:
+    name: Selenium End-to-End UI Tests
+    needs: test-and-coverage          # browser tests only after unit tests pass
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Selenium
+        run: pip install pytest selenium
+      - name: Start Hishab server
+        run: |
+          python server.py &
+          sleep 3
+      - name: Run Selenium suite (headless Chrome)
+        run: pytest Tests/test_selenium_e2e.py -v -o addopts=""
