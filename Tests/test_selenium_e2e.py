@@ -14,6 +14,10 @@ import os
 import sys
 import time
 import pytest
+
+pytest.importorskip("selenium")      # unit-test job has no Selenium: skip, do not crash
+pytestmark = pytest.mark.e2e         # run only in the e2e job (pytest.ini: -m "not e2e")
+
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options as ChromeOptions
