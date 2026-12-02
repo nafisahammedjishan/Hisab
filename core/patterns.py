@@ -619,6 +619,23 @@ class WeekendWeightedStrategy(SafeToSpendStrategy):
         return round(min(available_balance, daily), 2)
 
 
+class SurvivalModeStrategy(SafeToSpendStrategy):
+    """Month-end survival mode: keeps a 25% reserve and caps the daily limit
+    at a fixed amount for essentials only (meals, transport, medicine)."""
+    def __init__(self, daily_cap: float = 150.0, reserve_ratio: float = 0.25):
+        self.daily_cap = daily_cap
+        self.reserve_ratio = reserve_ratio
+
+    def get_strategy_name(self) -> str:
+        return f"Survival Mode (cap {int(self.daily_cap)} BDT/day)"
+
+    def calculate_daily_allowance(self, available_balance: float, days_remaining: int, is_weekend: bool = False) -> float:
+        if days_remaining <= 0 or available_balance <= 0:
+            return 0.0
+        spendable = available_balance * (1.0 - self.reserve_ratio)
+        return round(min(self.daily_cap, spendable / days_remaining), 2)
+
+
 class BudgetAdvisorContext:
     """Context object utilizing a SafeToSpendStrategy."""
     def __init__(self, strategy: Optional[SafeToSpendStrategy] = None):
