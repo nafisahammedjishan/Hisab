@@ -3695,7 +3695,9 @@
 
       document.getElementById('sumMonthIncome').innerText = formatBDT(res.income || 0);
       document.getElementById('sumMonthExpense').innerText = formatBDT(res.expenses || 0);
-      document.getElementById('sumMonthSavings').innerText = formatBDT(res.net_savings || 0);
+      const savEl = document.getElementById('sumMonthSavings');
+      savEl.innerText = formatBDT(res.net_savings || 0);
+      savEl.style.color = (res.net_savings || 0) < 0 ? 'var(--danger-red)' : '';
       document.getElementById('sumMonthRate').innerText = (res.savings_rate !== undefined ? res.savings_rate.toFixed(1) : '0.0') + '%';
 
       // Category breakdown
