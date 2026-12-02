@@ -3,8 +3,9 @@
 > **"Your Money, Your Control."**  
 > *(তোমার টাকা, তোমার নিয়ন্ত্রণ।)*
 
-[![iOS CI](https://github.com/nafis/Hisab/actions/workflows/ios-test.yml/badge.svg)](https://github.com/nafis/Hisab/actions/workflows/ios-test.yml)
-[![Pages Deployment](https://github.com/nafis/Hisab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/nafis/Hisab/actions/workflows/deploy-pages.yml)
+[![CI](https://github.com/nafisahammedjishan/Hisab/actions/workflows/ci.yml/badge.svg)](https://github.com/nafisahammedjishan/Hisab/actions/workflows/ci.yml)
+[![iOS CI](https://github.com/nafisahammedjishan/Hisab/actions/workflows/ios-test.yml/badge.svg)](https://github.com/nafisahammedjishan/Hisab/actions/workflows/ios-test.yml)
+[![Pages Deployment](https://github.com/nafisahammedjishan/Hisab/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/nafisahammedjishan/Hisab/actions/workflows/deploy-pages.yml)
 ![Platform](https://img.shields.io/badge/Platform-iOS%2017%2B%20%7C%20Web%20PWA-blue)
 ![Language](https://img.shields.io/badge/Swift-6.0-orange)
 ![Database](https://img.shields.io/badge/Database-SQLite%203%20%28WAL%29-green)
@@ -154,7 +155,7 @@ The project includes an integrated SQLite 3 database and REST API backend.
 ### Option D: Automated Cloud CI via GitHub Actions
 
 Three automated GitHub Actions workflows are provided:
-1. [`.github/workflows/ci.yml`](.github/workflows/ci.yml): Executes the **50 PyTest & TDD unit tests with external mocks**, measures code coverage (`98%` statement coverage), and verifies the **10/10 multi-tenant acceptance tests** on every push and Pull Request.
+1. [`.github/workflows/ci.yml`](.github/workflows/ci.yml): Executes the **55 PyTest & TDD unit tests with external mocks**, measures code coverage (`98%` statement coverage), verifies the **10/10 multi-tenant acceptance tests**, and then runs the **Selenium end-to-end UI tests** in headless Chrome on every push and Pull Request.
 2. [`.github/workflows/ios-test.yml`](.github/workflows/ios-test.yml): Runs unit test suites and compiles the release `.app` bundle on **macOS-14 with Xcode 16**.
 3. [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml): Deploys the web application to **GitHub Pages** for free 24/7 online hosting.
 
@@ -174,19 +175,20 @@ Hishab implements **six classic Gang of Four (GoF) Design Patterns** across all 
   - **Facade Pattern (`FinancialReportingFacade`):** Unified analytical engine aggregating balances, monthly summaries, savings rates, and safe-to-spend pacing across 5+ database tables.
 - **Behavioral Patterns:**
   - **Observer Pattern (`FinancialEventSubject`, `SSELiveStreamObserver`, `BudgetAlertObserver`, `AuditLogObserver`):** Decouples transaction commits from real-time SSE broadcasts and 80%/100% budget alert dispatching.
-  - **Strategy Pattern (`SafeToSpendStrategy`):** Interchangeable daily allowance pacing algorithms (`DailyProratedStrategy`, `ConservativeBufferStrategy`, `WeekendWeightedStrategy`).
+  - **Strategy Pattern (`SafeToSpendStrategy`):** Interchangeable daily allowance pacing algorithms (`DailyProratedStrategy`, `ConservativeBufferStrategy`, `WeekendWeightedStrategy`, `SurvivalModeStrategy`).
 
 ### 2. Test-Driven Development (TDD), Mocks & PyTest Coverage
 Run the complete automated test suite with coverage reporting:
 ```bash
 pytest -v --cov=core --cov-report=term-missing
 ```
-- **50 Automated Unit Tests Passed in 1.55s** ([`Tests/test_hishab_pytest.py`](Tests/test_hishab_pytest.py) & [`Tests/test_hishab_tdd_and_mocks.py`](Tests/test_hishab_tdd_and_mocks.py)).
+- **55 Automated Unit Tests Passed** ([`Tests/test_hishab_pytest.py`](Tests/test_hishab_pytest.py), [`Tests/test_hishab_tdd_and_mocks.py`](Tests/test_hishab_tdd_and_mocks.py) & [`Tests/test_survival_strategy.py`](Tests/test_survival_strategy.py)).
 - **External Dependency Isolation (`unittest.mock`):** Isolates SQLite database cursors, bKash/Nagad payment SDKs, and SSE network broadcast streams.
 - **98% Statement Coverage** on core architecture (`100%` of executable statements).
 - **10/10 End-to-End Multi-Tenant Acceptance Tests** ([`test_saas_acceptance.py`](test_saas_acceptance.py)) verifying strict user isolation and IDOR protection.
 - **Automated Selenium Browser Tests** ([`Tests/test_selenium_e2e.py`](Tests/test_selenium_e2e.py)).
-- **Git Workflow & Merge Conflict Resolution Log:** Documented in [`docs/GIT_WORKFLOW_AND_MERGE_CONFLICT.md`](docs/GIT_WORKFLOW_AND_MERGE_CONFLICT.md).
+- **Git Workflow, Pull Requests & Merge Conflict:** see [`docs/GIT_WORKFLOW_AND_MERGE_CONFLICT.md`](docs/GIT_WORKFLOW_AND_MERGE_CONFLICT.md) and the repository's Pull Requests tab.
+- **Note on the design-pattern layer:** `core/patterns.py` is the tested domain layer. `server.py` still contains its own inline versions of these rules; routing the REST handlers through `core/` is the next refactoring step.
 
 ---
 
