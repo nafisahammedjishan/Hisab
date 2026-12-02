@@ -3694,9 +3694,9 @@
       if (!res || res.error) return;
 
       document.getElementById('sumMonthIncome').innerText = formatBDT(res.income || 0);
-      document.getElementById('sumMonthExpense').innerText = formatBDT(res.expenses || 0);
-      document.getElementById('sumMonthSavings').innerText = formatBDT(res.net_savings || 0);
-      document.getElementById('sumMonthRate').innerText = (res.savings_rate !== undefined ? res.savings_rate.toFixed(1) : '0.0') + '%';
+      document.getElementById('sumMonthExpense').innerText = formatBDT(res.expense || 0);
+      document.getElementById('sumMonthSavings').innerText = formatBDT(res.netSavings || 0);
+      document.getElementById('sumMonthRate').innerText = (res.savingsRate !== undefined ? res.savingsRate.toFixed(1) : '0.0') + '%';
 
       // Category breakdown
       const catBox = document.getElementById('summaryCategoryContainer');
@@ -3708,7 +3708,7 @@
             <div style="margin-bottom: 12px;">
               <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px;">
                 <span>${c.category}</span>
-                <span class="mono">${formatBDT(c.amount)} (${c.percentage.toFixed(1)}%)</span>
+                <span class="mono">${formatBDT(c.total)} (${c.percentage.toFixed(1)}%)</span>
               </div>
               <div style="width: 100%; height: 8px; background: var(--bg-surface-elevated); border-radius: 999px; overflow: hidden;">
                 <div style="width: ${Math.min(100, c.percentage)}%; height: 100%; background: var(--soft-blue); border-radius: 999px;"></div>
@@ -3763,13 +3763,13 @@
           <div style="padding: 8px; background: var(--bg-surface); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
             <div style="font-weight: 700;">${res.month1.name}</div>
             <div>Income: <b>${formatBDT(res.month1.income)}</b></div>
-            <div>Expense: <b>${formatBDT(res.month1.expenses)}</b></div>
+            <div>Expense: <b>${formatBDT(res.month1.expense)}</b></div>
             <div>Savings: <b>${formatBDT(res.month1.net_savings)}</b> (${res.month1.savings_rate.toFixed(1)}%)</div>
           </div>
           <div style="padding: 8px; background: var(--bg-surface); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);">
             <div style="font-weight: 700;">${res.month2.name}</div>
             <div>Income: <b>${formatBDT(res.month2.income)}</b></div>
-            <div>Expense: <b>${formatBDT(res.month2.expenses)}</b></div>
+            <div>Expense: <b>${formatBDT(res.month2.expense)}</b></div>
             <div>Savings: <b>${formatBDT(res.month2.net_savings)}</b> (${res.month2.savings_rate.toFixed(1)}%)</div>
           </div>
         </div>
