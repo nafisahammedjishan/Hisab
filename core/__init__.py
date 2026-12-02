@@ -21,6 +21,7 @@ from core.patterns import (
     DailyProratedStrategy,
     ConservativeBufferStrategy,
     WeekendWeightedStrategy,
+    SurvivalModeStrategy,
     BudgetAdvisorContext
 )
 
@@ -45,5 +46,6 @@ __all__ = [
     "DailyProratedStrategy",
     "ConservativeBufferStrategy",
     "WeekendWeightedStrategy",
+    "SurvivalModeStrategy",
     "BudgetAdvisorContext"
 ]
